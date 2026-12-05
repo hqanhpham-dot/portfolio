@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giờ Vàng prototype</title>
+<link rel="stylesheet" href="site.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+body{font-size:15px;line-height:1.5}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:18px 0}
+.bar .t{font-weight:600;margin-right:auto}
+.bar .t a{color:var(--mute);text-decoration:none;font-weight:400}
+.seg{display:inline-flex;gap:2px;background:#E9ECE7;border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;font:500 14px var(--f);color:var(--mute);padding:0 14px;min-height:38px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(23,32,27,.08)}
+.hint{font-size:13px;color:var(--mute);max-width:none}
+details.how{margin:0 0 20px;font-size:14px;color:var(--mute)}
+details.how summary{cursor:pointer;color:var(--ink);font-weight:500}
+details.how ol{margin:8px 0 0;padding-left:20px}
+.stage{display:grid;grid-template-columns:392px minmax(0,1fr);gap:40px;align-items:start;padding-bottom:56px}
+.stage.app{grid-template-columns:392px}.stage.app{justify-content:center}.stage.app .opscol{display:none}
+.stage.ops{grid-template-columns:minmax(0,1fr)}.stage.ops .appcol{display:none}
+/* ---------- phone ---------- */
+.phone{width:392px;height:800px;background:#1B1F1D;border-radius:52px;padding:11px;box-shadow:0 30px 60px -20px rgba(23,32,27,.35)}
+.screen{position:relative;height:100%;border-radius:42px;background:#FBFBFA;overflow:hidden;display:flex;flex-direction:column}
+.sb{height:44px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px 28px 0;font-size:13px;font-weight:600}
+.ab{flex:none;display:flex;align-items:center;gap:6px;padding:4px 14px 6px;min-height:48px}
+.ab h2{font-size:17px;flex:1;letter-spacing:-.01em}
+.icon-btn{width:40px;height:40px;border:0;background:transparent;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.icon-btn:hover{background:#EFF1EE}
+.steps{display:flex;gap:4px;padding:0 20px 10px}
+.steps i{height:3px;flex:1;border-radius:3px;background:#E3E7E2}.steps i.on{background:var(--pine)}
+.body{flex:1;overflow-y:auto;padding:6px 20px 20px}
+.foot{flex:none;padding:12px 20px 24px;border-top:1px solid #EEF0EC;background:#FBFBFA}
+.btn{width:100%;min-height:52px;border:0;border-radius:14px;font:600 16px var(--f);cursor:pointer}
+.btn.p{background:var(--pine);color:#fff}.btn.r{background:var(--rust);color:#fff}
+.btn.q{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font-weight:500;font-size:15px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.lead{font-size:14px;color:var(--mute);margin:0 0 16px}
+h3.s{font-size:15px;margin:18px 0 8px}
+/* wallet home */
+.bal{background:var(--pine);color:#fff;border-radius:22px;padding:18px 20px}
+.bal small{color:#BFD6CB;font-size:13px}
+.bal .v{font-size:30px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
+.bal .lk{font-size:12px;color:#E9DDBF;margin-top:6px}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.qa div{display:grid;justify-items:center;gap:6px;font-size:12px;color:var(--mute)}
+.qa span{width:46px;height:46px;border-radius:14px;background:#EEF2EE;display:grid;place-items:center;color:var(--pine)}
+.help{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:16px;padding:14px;cursor:pointer;font:inherit;color:var(--ink)}
+.help .ic{width:40px;height:40px;border-radius:12px;background:var(--rust-soft);color:var(--rust);display:grid;place-items:center;flex:none}
+.help b{display:block;font-weight:600;font-size:15px}.help small{color:var(--mute);font-size:13px}
+.help.case .ic{background:var(--gold-soft);color:#9A6512}
+.list{margin-top:18px}
+.tx{display:flex;gap:12px;align-items:center;padding:11px 0}
+.tx+.tx{border-top:1px solid #EEF0EC}
+.av{width:38px;height:38px;border-radius:50%;background:#EDEFEB;display:grid;place-items:center;font-weight:600;font-size:13px;color:var(--mute);flex:none}
+.tx .n{flex:1;font-size:14px}.tx .n small{display:block;font-size:12px;color:var(--mute)}
+.tx .a{font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+.new{font-size:11px;color:#9A6512;font-weight:500}
+/* golden ring */
+.ringwrap{display:flex;gap:16px;align-items:center;padding:6px 0 18px}
+.ring{width:84px;height:84px;flex:none}
+.ringtxt b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ringtxt span{font-size:13px;color:var(--mute)}
+/* options */
+.opt{display:flex;gap:12px;align-items:flex-start;padding:14px 0;cursor:pointer}
+.opt+.opt{border-top:1px solid #EEF0EC}
+.opt b{display:block;font-size:15px;font-weight:500}.opt small{font-size:13px;color:var(--mute)}
+.sw{appearance:none;flex:none;width:44px;height:26px;border-radius:99px;background:#D7DCD6;position:relative;margin-top:2px;cursor:pointer;transition:background .15s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.sw:checked{background:var(--pine)}.sw:checked::after{left:21px}
+.cb{appearance:none;flex:none;width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 1.5px #B8C0B9;margin-top:1px;cursor:pointer;display:grid;place-items:center}
+.cb:checked{background:var(--pine);box-shadow:none}
+.cb:checked::after{content:"";width:10px;height:6px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.warn{border-left:3px solid var(--rust);padding:2px 0 2px 12px;font-size:14px;margin:0 0 14px}
+.warn b{color:var(--rust);font-weight:600}
+.info{border-left:3px solid var(--line);padding:2px 0 2px 12px;font-size:13px;color:var(--mute);margin:8px 0 14px}
+.flag{display:inline-block;font-size:11px;font-weight:500;color:var(--rust);margin-left:4px}
+/* chips */
+.q{font-size:15px;font-weight:500;margin:4px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chips button{border:0;box-shadow:inset 0 0 0 1px var(--line);background:#fff;border-radius:12px;padding:0 14px;min-height:42px;font:14px var(--f);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--pine-soft);box-shadow:inset 0 0 0 1.5px var(--pine);color:var(--pine);font-weight:500}
+/* review */
+.rv{background:#fff;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);padding:4px 16px;margin-bottom:14px}
+.rv div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:14px}
+.rv div+div{border-top:1px solid #EEF0EC}
+.rv span{color:var(--mute);flex:none}.rv b{font-weight:500;text-align:right}
+.rv .tot b{font-weight:600;font-size:16px}
+.decl{display:flex;gap:12px;font-size:13px;color:var(--mute);align-items:flex-start;cursor:pointer}
+/* tracker */
+.shield{display:flex;gap:10px;background:var(--pine);color:#E4EEE8;border-radius:16px;padding:14px;font-size:13px;margin-bottom:18px}
+.shield b{color:#fff;font-weight:600}
+.tl{list-style:none;margin:0 0 8px;padding:0}
+.tl li{position:relative;padding:0 0 18px 30px}
+.tl li::before{content:"";position:absolute;left:5px;top:5px;width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px #C9D0CA;background:#fff}
+.tl li::after{content:"";position:absolute;left:10px;top:21px;bottom:2px;width:2px;background:#E5E9E4}
+.tl li:last-child::after{display:none}
+.tl li.done::before{background:var(--pine);box-shadow:none}
+.tl li.now::before{background:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
+.tl li.bad::before{background:var(--rust);box-shadow:none}
+.tl b{display:block;font-size:14px;font-weight:500}.tl span{font-size:13px;color:var(--mute)}
+.ev{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:14px}
+.ev+.ev{border-top:1px solid #EEF0EC}
+.ev button{border:0;background:transparent;color:var(--pine);font:500 14px var(--f);cursor:pointer;min-height:36px;padding:0 6px}
+.ev .ok{color:var(--mute);font-size:13px}
+.sum{background:#F2F4F1;border-radius:12px;padding:12px;font-size:12.5px;color:#3C4741;margin:10px 0 12px;white-space:pre-wrap}
+.sheet-bg{position:absolute;inset:0;background:rgba(23,32,27,.4);display:flex;align-items:flex-end;z-index:9}
+.sheet{background:#fff;width:100%;border-radius:26px 26px 0 0;padding:22px 20px 26px}
+.sheet h4{font-size:18px;margin:0 0 8px}
+.toast{position:absolute;left:20px;right:20px;bottom:100px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px;font-size:13px;z-index:8}
+/* ---------- ops console ---------- */
+.ops{container-type:inline-size;background:var(--surface);border-radius:var(--r-l);box-shadow:0 0 0 1px var(--line)}
+.ops-h{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between;padding:20px 24px 4px}
+.ops-h h2{font-size:18px}
+.ops-h p{margin:0;font-size:13px;color:var(--mute)}
+.k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:16px 24px 20px;border-bottom:1px solid var(--line)}
+.k div span{display:block;font-size:12px;color:var(--mute)}
+.k div b{font-size:20px;white-space:nowrap;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ob{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.qtab{border-right:1px solid var(--line);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{white-space:nowrap;text-align:left;font-weight:500;font-size:12px;color:var(--mute);padding:12px 16px 8px}
+td{padding:12px 16px;border-top:1px solid #EEF0EC;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr[data-id]{cursor:pointer}
+td:last-child,th:last-child{padding-right:24px}
+tr[data-id]:hover td{background:#F7F9F6}
+tr.sel td{background:var(--pine-soft)}
+tr.fresh td{animation:fl 2.5s ease}
+@keyframes fl{from{background:var(--gold-soft)}to{background:transparent}}
+.dot{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,#999)}
+.meter{width:72px;height:4px;border-radius:4px;background:#ECEFEB;overflow:hidden}.meter i{display:block;height:100%;background:var(--gold)}
+.you{font-size:11px;color:#9A6512;margin-left:6px;font-weight:500}
+.dt{padding:20px 24px}
+.dt h3{font-size:18px}
+.dt .sub{font-size:13px;color:var(--mute);margin-top:2px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.acts button{min-height:40px;border:0;border-radius:10px;font:500 14px var(--f);padding:0 14px;cursor:pointer;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+.acts button.p{background:var(--pine);color:#fff;box-shadow:none}
+.acts button:disabled{opacity:.35;cursor:not-allowed}
+.fl{list-style:none;padding:0;margin:0 0 14px;font-size:14px}
+.fl li{padding:6px 0 6px 16px;position:relative}
+.fl li::before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.fl li.ds::before{background:var(--faint)}
+.flow{border-radius:14px;background:#F6F8F5;padding:10px;margin-bottom:12px}
+.est{font-size:14px;margin-bottom:16px}
+.est b{font-weight:600}
+.log{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.log div{padding:2px 0}
+@container (max-width:980px){.ob{grid-template-columns:minmax(0,1fr)}.qtab{border-right:0;border-bottom:1px solid var(--line)}}
+.flow svg{max-width:520px;display:block;margin:0 auto}
+@media(max-width:1160px){.stage{grid-template-columns:minmax(0,1fr)}.appcol{justify-self:center}.ob{grid-template-columns:minmax(0,1fr)}.qtab{border-right:0;border-bottom:1px solid var(--line)}.k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){.phone{width:100%;height:780px;padding:8px;border-radius:44px}.screen{border-radius:36px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="bar">
+    <div class="t">Giờ Vàng prototype <a href="/work/gio-vang/">· đọc case study</a></div>
+    <div class="seg" role="group" aria-label="Chế độ xem">
+      <button type="button" data-v="both" aria-pressed="true">Cả hai phía</button>
+      <button type="button" data-v="app" aria-pressed="false">App người dùng</button>
+      <button type="button" data-v="ops" aria-pressed="false">Console vận hành</button>
+    </div>
+  </div>
+  <details class="how"><summary>Cách dùng bản demo</summary>
+    <ol><li>Trong app, bấm "Tôi vừa bị lừa chuyển tiền" và đi hết 4 bước.</li><li>Ở console, chọn hồ sơ mới ở đầu bảng, bấm "Gửi yêu cầu", rồi "Ngân hàng đã khóa tiền".</li><li>Quay lại app: trang theo dõi đã cập nhật. Về màn hình chính và thử chuyển tiền cho "dịch vụ thu hồi".</li></ol>
+    <p style="margin:8px 0 0">Ví Sen là ví giả định. Mọi tên, số tài khoản và số tiền đều là dữ liệu demo.</p></details>
+  <main class="stage" id="stage">
+    <section class="appcol" aria-label="App người dùng"><div class="phone"><div class="screen" id="screen"></div></div></section>
+    <section class="opscol" aria-label="Console vận hành">
+      <div class="ops">
+        <div class="ops-h"><h2>Hàng đợi Giờ Vàng</h2><p>Xếp theo số tiền còn có thể cứu, ước tính theo mô hình</p></div>
+        <div class="k" id="kpis"></div>
+        <div class="ob">
+          <div class="qtab"><table><thead><tr><th>Hồ sơ</th><th>Đã trôi qua</th><th>Số tiền</th><th>Trạng thái</th><th>Còn cứu được</th></tr></thead><tbody id="q"></tbody></table></div>
+          <div class="dt" id="detail"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const vnd=n=>n.toLocaleString("vi-VN")+" đ";
+const now=()=>Date.now();
+const mil=n=>(Math.round(n/1e5)/10).toLocaleString("vi-VN")+" triệu đ";
+const clock=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+":":"")+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")};
+const hhmm=t=>new Date(t).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});
+const SCEN=["Giả công an, cơ quan nhà nước","Người quen nhờ chuyển gấp","Đầu tư, việc làm online","Mua hàng, đặt cọc","Khác"];
+const recov=min=>Math.max(.03,.9*Math.exp(-min/38)+.06*Math.exp(-min/400));
+const I={
+ back:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ send:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ plus:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ bill:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>',
+ qr:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2z"/></svg>',
+ sos:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16v.5"/></svg>',
+ sh:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D99A2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>'};
+
+const S={step:"home",locked:false,picked:new Set(["t1","t2"]),scen:null,contact:null,app:null,consent:false,evidence:{},caseId:null,toast:null,modal:null};
+const TX=[
+ {id:"t1",name:"NGUYEN VAN KHANH",bank:"Ngân hàng B",acct:"0071 0042 3381",amt:45000000,at:now()-8*60e3,note:"chuyen tien xac minh ho so",first:true,flag:true},
+ {id:"t2",name:"NGUYEN VAN KHANH",bank:"Ngân hàng B",acct:"0071 0042 3381",amt:5000000,at:now()-21*60e3,note:"phi ho so",first:true},
+ {id:"t3",name:"Điện lực",bank:"Hóa đơn",amt:412000,at:now()-26*3600e3,note:"Tiền điện tháng 11"},
+ {id:"t4",name:"TRAN THI MAI",bank:"Ngân hàng D",amt:185000,at:now()-30*3600e3,note:"tien an toi"}];
+const OPS=[
+ {id:"GV-2041",mins:6,amt:120000000,scen:0,bank:"Ngân hàng C",st:"new",hops:1,flags:["Tài khoản nhận mới mở 9 ngày","Nội dung chuyển khoản có chữ 'xác minh'"]},
+ {id:"GV-2039",mins:24,amt:38000000,scen:2,bank:"Ngân hàng B",st:"sent",hops:2,flags:["Nạn nhân chuyển 3 lần trong 40 phút"]},
+ {id:"GV-2036",mins:52,amt:250000000,scen:0,bank:"Ngân hàng E",st:"sent",hops:3,flags:["Tài khoản nhận đang bị cảnh báo"]},
+ {id:"GV-2033",mins:95,amt:9500000,scen:3,bank:"Ngân hàng B",st:"held",held:9500000,hops:1,flags:[]},
+ {id:"GV-2030",mins:140,amt:16000000,scen:1,bank:"Ngân hàng D",st:"rev",hops:1,flags:["Hai bên có 14 giao dịch qua lại trong 6 tháng, nhiều khả năng là tranh chấp mua bán"],ds:true},
+ {id:"GV-2027",mins:310,amt:70000000,scen:2,bank:"Ngân hàng A",st:"gone",hops:4,flags:["Tiền đã qua 4 tầng, tầng cuối là sàn tài sản số"]},
+].map(c=>{const at=now()-c.mins*60e3,d={"GV-2039":4,"GV-2036":38,"GV-2033":12,"GV-2027":190}[c.id];return{...c,at,sentAt:d?at+d*60e3:undefined,log:[]}});
+let sel="GV-2041";
+const total=()=>[...S.picked].reduce((a,id)=>a+TX.find(t=>t.id===id).amt,0);
+
+function head(title,back,step){
+ return `<div class="sb"><span>${hhmm(now())}</span><span>●●● 5G</span></div>
+ <div class="ab">${back?`<button class="icon-btn" data-go="${back}" aria-label="Quay lại">${I.back}</button>`:'<span style="width:8px"></span>'}<h2>${title}</h2></div>
+ ${step?`<div class="steps" aria-label="Bước ${step} trên 4">${[1,2,3,4].map(i=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div>`:""}`;
+}
+function ring(){const m=(now()-TX[0].at)/60e3,f=Math.min(1,m/60),r=36,c=2*Math.PI*r;
+ return `<div class="ringwrap"><svg class="ring" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="${r}" fill="none" stroke="#F1E6CF" stroke-width="7"/><circle id="arc" cx="42" cy="42" r="${r}" fill="none" stroke="#D99A2B" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-f)}" transform="rotate(-90 42 42)"/></svg>
+ <div class="ringtxt"><b data-since="${TX[0].at}">${clock(now()-TX[0].at)}</b><span>kể từ giao dịch. Trong giờ đầu, ngân hàng nhận còn nhiều cơ hội giữ được tiền.</span></div></div>`}
+
+function home(){return `${head("Ví Sen")}
+<div class="body">
+ <div class="bal"><small>Số dư ví</small><div class="v">2.140.000 đ</div>${S.locked?'<div class="lk">Chuyển tiền đi đang tạm khóa</div>':""}</div>
+ <div class="qa"><div><span>${I.send}</span>Chuyển tiền</div><div><span>${I.plus}</span>Nạp tiền</div><div><span>${I.bill}</span>Hóa đơn</div><div><span>${I.qr}</span>Quét QR</div></div>
+ ${S.caseId?`<button class="help case" data-go="track"><span class="ic">${I.sos}</span><span><b>Hồ sơ ${S.caseId} đang được xử lý</b><small>Xem tiến độ</small></span></button>`:
+ `<button class="help" data-go="lock"><span class="ic">${I.sos}</span><span><b>Tôi vừa bị lừa chuyển tiền</b><small>Báo càng sớm, càng nhiều cơ hội giữ lại tiền</small></span></button>`}
+ <div class="list"><h3 class="s">Giao dịch gần đây</h3>
+ ${TX.map(t=>`<div class="tx"><div class="av">${esc(t.name.split(" ").pop()[0])}</div><div class="n">${esc(t.name)}<small>${hhmm(t.at)}, ${esc(t.note)}${t.first?' <span class="new">người nhận mới</span>':""}</small></div><div class="a">−${vnd(t.amt)}</div></div>`).join("")}</div>
+ ${S.caseId?`<button class="btn q" data-act="recov" style="margin-top:10px">Thử chuyển 5 triệu cho "dịch vụ thu hồi"</button>`:""}
+</div>`}
+
+function lock(){return `${head("Khóa khẩn cấp","home",1)}
+<div class="body">
+ ${ring()}
+ <p class="warn"><b>Đừng chuyển thêm tiền, dù ai yêu cầu.</b> Kẻ gian hay quay lại với lý do "sai cú pháp" hoặc "phí giải ngân".</p>
+ <label class="opt"><input class="sw" type="checkbox" checked><span><b>Tạm khóa chuyển tiền đi</b><small>Nạp tiền và trả hóa đơn vẫn dùng được. Mở lại bằng khuôn mặt bất cứ lúc nào.</small></span></label>
+ <label class="opt"><input class="sw" type="checkbox" checked><span><b>Khóa thẻ và tài khoản liên kết</b><small>Chặn rút tiền nếu kẻ gian đã có mã OTP.</small></span></label>
+ <label class="opt"><input class="sw" type="checkbox"><span><b>Đăng xuất các thiết bị khác</b><small>Bật nếu bạn từng đọc OTP hoặc cài ứng dụng theo hướng dẫn của người lạ.</small></span></label>
+</div>
+<div class="foot"><button class="btn r" data-act="dolock">Khóa ngay</button></div>`}
+
+function pick(){const c=TX.filter(t=>t.first);return `${head("Chọn giao dịch bị lừa","lock",2)}
+<div class="body">
+ <p class="lead">${S.locked?"Đã khóa. Không ai rút thêm được từ ví của bạn. ":""}Chúng tôi chọn sẵn các giao dịch tới người nhận mới trong 24 giờ qua.</p>
+ ${c.map(t=>`<label class="opt"><input class="cb" type="checkbox" data-pick="${t.id}" ${S.picked.has(t.id)?"checked":""}><span style="flex:1"><b>${vnd(t.amt)}</b><small>Tới ${esc(t.name)}, ${esc(t.bank)}<br>${hhmm(t.at)}, "${esc(t.note)}"${t.flag?'<span class="flag">· tài khoản đang bị cảnh báo</span>':""}</small></span></label>`).join("")}
+ <p class="info">Không thấy giao dịch? Bạn có thể thêm giao dịch cũ hơn trong lịch sử.</p>
+</div>
+<div class="foot"><button class="btn p" data-go="triage" ${S.picked.size?"":"disabled"}>Tiếp tục với ${vnd(total())}</button></div>`}
+
+function triage(){const ch=(k,v,l)=>`<button type="button" data-ch="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${l}</button>`;
+return `${head("Ba câu hỏi nhanh","pick",3)}
+<div class="body">
+ <p class="q">Chuyện xảy ra giống tình huống nào nhất?</p>
+ <div class="chips">${SCEN.map((s,i)=>ch("scen",i,s)).join("")}</div>
+ <p class="q">Người đó còn đang gọi hoặc nhắn cho bạn không?</p>
+ <div class="chips">${ch("contact",1,"Có")}${ch("contact",0,"Không")}</div>
+ ${S.contact===1?'<p class="warn"><b>Đừng báo cho họ biết bạn đã báo cáo.</b> Công an không làm việc và không yêu cầu chuyển tiền qua điện thoại. Nhân viên Ví Sen sẽ gọi lại cho bạn trong vài phút.</p>':""}
+ <p class="q">Bạn có bấm link, cài ứng dụng hoặc đọc mã OTP cho họ không?</p>
+ <div class="chips">${ch("app",1,"Có")}${ch("app",0,"Không")}${ch("app",2,"Không chắc")}</div>
+ ${S.app>0?'<p class="info">Điện thoại có thể đang bị điều khiển từ xa. Sau bước này, chúng tôi hướng dẫn bạn gỡ ứng dụng lạ và đổi mật khẩu.</p>':""}
+</div>
+<div class="foot"><button class="btn p" data-go="confirm" ${S.scen!==null&&S.contact!==null&&S.app!==null?"":"disabled"}>Tiếp tục</button></div>`}
+
+function confirmS(){const t=TX.filter(x=>S.picked.has(x.id));
+return `${head("Gửi yêu cầu giữ tiền","triage",4)}
+<div class="body">
+ <p class="lead">Ví Sen gửi yêu cầu tới ngân hàng nhận theo quy trình phối hợp giữa các ngân hàng. Bạn không cần tự gọi cho họ.</p>
+ <div class="rv">
+  <div><span>Tài khoản nhận</span><b>${esc(t[0].name)}<br>${esc(t[0].bank)}, ${esc(t[0].acct)}</b></div>
+  ${t.map(x=>`<div><span>${hhmm(x.at)}</span><b>${vnd(x.amt)}<br><small style="color:var(--mute);font-weight:400">"${esc(x.note)}"</small></b></div>`).join("")}
+  <div><span>Tình huống</span><b>${esc(SCEN[S.scen])}</b></div>
+  <div class="tot"><span>Tổng</span><b>${vnd(total())}</b></div>
+ </div>
+ <p class="info">Ngân hàng nhận chỉ giữ được số tiền còn trong tài khoản lúc nhận yêu cầu. Chúng tôi sẽ báo đúng con số đó.</p>
+ <label class="decl"><input class="cb" type="checkbox" id="consent" ${S.consent?"checked":""}><span>Tôi xác nhận thông tin là đúng. Báo cáo sai sự thật để giữ tiền của người khác có thể bị xử lý theo pháp luật.</span></label>
+</div>
+<div class="foot"><button class="btn p" data-act="submit" ${S.consent?"":"disabled"}>Gửi yêu cầu</button></div>`}
+
+function track(){const c=OPS.find(x=>x.id===S.caseId);if(!c)return home();
+ const st=[["Đã nhận báo cáo",hhmm(c.at),"done"],
+  ["Đã gửi yêu cầu tới "+c.bank,c.sentAt?hhmm(c.sentAt):"Đang gửi",c.sentAt?"done":"now"],
+  ["Ngân hàng nhận trả lời",c.st==="held"?"Đã giữ "+vnd(c.held)+" còn trong tài khoản":c.st==="gone"?"Tiền đã bị chuyển tiếp trước khi giữ. Đang lần theo tài khoản tiếp theo.":"Thường trong vòng 2 giờ",c.st==="held"?"done":c.st==="gone"?"bad":c.sentAt?"now":""],
+  ["Nộp tin báo cho công an",S.evDone?"Đã nộp qua VNeID":"Hạn chót "+new Date(c.at+3*864e5).toLocaleDateString("vi-VN"),S.evDone?"done":c.sentAt?"now":""],
+  ["Xác minh và hoàn trả","Do ngân hàng nhận và cơ quan điều tra quyết định",""]];
+ const n=Object.keys(S.evidence).length;
+ return `${head("Hồ sơ "+c.id,"home")}
+<div class="body">
+ <div class="shield">${I.sh}<span><b>Không ai thu phí để lấy lại tiền cho bạn.</b> Tiến độ hồ sơ chỉ hiện ở đây. Người nhắn tin hứa "thu hồi tiền" là kẻ lừa đảo.</span></div>
+ <ul class="tl">${st.map(s=>`<li class="${s[2]}"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join("")}</ul>
+ <h3 class="s">Bằng chứng cho công an <span style="color:var(--mute);font-weight:400">${n}/4</span></h3>
+ ${["Ảnh chụp tin nhắn, cuộc gọi","Số điện thoại, tài khoản mạng xã hội","Đường link hoặc ứng dụng đã cài","Diễn biến sự việc"].map((e,i)=>`<div class="ev"><span>${e}</span>${S.evidence[i]?'<span class="ok">Đã thêm</span>':`<button data-ev="${i}">Thêm</button>`}</div>`).join("")}
+ <div class="sum">Bản tóm tắt soạn sẵn: Lúc ${hhmm(TX[0].at)} ngày ${new Date().toLocaleDateString("vi-VN")}, tôi chuyển ${vnd(total())} tới ${TX[0].name}, ${TX[0].bank}, theo yêu cầu của người tự xưng ${S.scen===0?"cán bộ công an":"người quen"}. Mã hồ sơ Ví Sen: ${c.id}.</div>
+ <button class="btn q" data-act="vneid" ${n<4&&!S.evDone?"disabled":""}>${S.evDone?"Đã nộp qua VNeID":"Mở VNeID để nộp tin báo"}</button>
+ <div style="height:10px"></div>
+ <button class="btn q" data-act="family">Cho người thân xem cùng</button>
+</div>`}
+
+function render(){
+ let h=({home,lock,pick,triage,confirm:confirmS,track}[S.step]||home)();
+ if(S.modal)h+=`<div class="sheet-bg"><div class="sheet" role="dialog" aria-label="Cảnh báo lừa đảo lần hai"><h4>Có thể đây là lừa đảo lần hai</h4>
+  <p style="font-size:14px">Bạn sắp chuyển <b>5.000.000 đ</b> cho "LUAT SU HO TRO THU HOI", nội dung "phi ho so thu hoi", trong khi hồ sơ ${esc(S.caseId)} đang mở.</p>
+  <p class="lead">Không cơ quan nào thu phí để lấy lại tiền bị lừa.</p>
+  <button class="btn p" data-act="closem">Hủy giao dịch</button><div style="height:8px"></div><button class="btn q" data-act="closem">Vẫn chuyển sau 24 giờ chờ</button></div></div>`;
+ if(S.toast)h+=`<div class="toast" role="status">${esc(S.toast)}</div>`;
+ const b=$("#screen .body"),y=b?b.scrollTop:0,same=render.last===S.step;
+ $("#screen").innerHTML=h;render.last=S.step;
+ if(same&&y){const nb=$("#screen .body");if(nb)nb.scrollTop=y}
+}
+function toast(t){S.toast=t;render();clearTimeout(toast.t);toast.t=setTimeout(()=>{S.toast=null;render()},2600)}
+$("#screen").addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g&&!g.disabled){S.step=g.dataset.go;render();return}
+ const ch=e.target.closest("[data-ch]");if(ch){S[ch.dataset.ch]=+ch.dataset.v;render();return}
+ const ev=e.target.closest("[data-ev]");if(ev){S.evidence[ev.dataset.ev]=1;render();return}
+ const a=e.target.closest("[data-act]");if(!a||a.disabled)return;
+ ({dolock(){S.locked=true;S.step="pick";toast("Đã khóa chuyển tiền đi")},submit,recov(){S.modal=1;render()},
+   closem(){S.modal=null;toast("Đã hủy. Không có tiền nào bị chuyển.")},vneid(){S.evDone=true;toast("Mở VNeID, mục Kiến nghị, phản ánh về ANTT (mô phỏng)")},
+   family(){toast("Đã gửi link chỉ xem cho người thân (mô phỏng)")}})[a.dataset.act]?.();
+});
+$("#screen").addEventListener("change",e=>{
+ if(e.target.dataset.pick){e.target.checked?S.picked.add(e.target.dataset.pick):S.picked.delete(e.target.dataset.pick);render()}
+ if(e.target.id==="consent"){S.consent=e.target.checked;render()}});
+
+function submit(){const t=TX.filter(x=>S.picked.has(x.id));
+ const c={id:"GV-2042",at:now(),amt:total(),scen:S.scen,bank:t[0].bank,st:"new",hops:1,mine:true,fresh:true,
+  flags:["Tài khoản nhận đang bị cảnh báo","Nạn nhân chuyển 2 lần trong 15 phút",S.contact===1?"Kẻ gian vẫn đang liên lạc: gọi lại cho nạn nhân":null,S.app>0?"Có thể bị chiếm quyền điện thoại":null].filter(Boolean),
+  log:[[now(),"Nạn nhân gửi báo cáo trong app và đã tự khóa chuyển tiền đi"]]};
+ OPS.unshift(c);S.caseId=c.id;S.step="track";sel=c.id;toast("Đã gửi. Mã hồ sơ "+c.id);drawOps()}
+const mins=c=>(now()-c.at)/60e3;
+const closed=c=>["held","rev","gone"].includes(c.st);
+const score=c=>closed(c)?0:c.amt*recov(mins(c));
+const ST={new:["Mới","#D99A2B"],sent:["Đã gửi yêu cầu","#2E6B52"],held:["Đã giữ tiền","#1F4D3A"],rev:["Chuyển khiếu nại","#8C968F"],gone:["Tiền đã đi tiếp","#B4432F"]};
+function drawOps(){
+ const open=OPS.filter(c=>!closed(c)),sent=OPS.filter(c=>c.sentAt).map(c=>(c.sentAt-c.at)/60e3).sort((a,b)=>a-b);
+ $("#kpis").innerHTML=[["Hồ sơ đang mở",open.length],["Báo cáo đến khi gửi yêu cầu, trung vị",sent.length?Math.round(sent[Math.floor(sent.length/2)])+" phút":"–"],["Đã giữ hôm nay",mil(OPS.reduce((a,c)=>a+(c.held||0),0))],["Còn có thể cứu",mil(open.reduce((a,c)=>a+score(c),0))]].map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b></div>`).join("");
+ $("#q").innerHTML=[...OPS].sort((a,b)=>score(b)-score(a)).map(c=>{const r=closed(c)?0:recov(mins(c));
+  return `<tr data-id="${c.id}" class="${c.id===sel?"sel":""} ${c.fresh?"fresh":""}"><td>${c.id}${c.mine?'<span class="you">từ app</span>':""}</td><td data-since="${c.at}">${clock(now()-c.at)}</td><td>${vnd(c.amt)}</td><td><span class="dot" style="--c:${ST[c.st][1]}">${ST[c.st][0]}</span></td><td><div class="meter" title="${Math.round(r*100)}%"><i style="width:${Math.round(r*100)}%"></i></div></td></tr>`}).join("");
+ OPS.forEach(c=>c.fresh=false);detail()}
+function flow(c){const h=Math.min(c.hops,4),X=[48,150,252,354];
+ const node=(x,y,l,fill,col="#17201B")=>`<rect x="${x-40}" y="${y-16}" width="80" height="32" rx="10" fill="${fill}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-family="Be Vietnam Pro,sans-serif" fill="${col}">${l}</text>`;
+ let s=`<svg viewBox="0 0 400 120" width="100%" role="img" aria-label="Dòng tiền qua ${h} tầng tài khoản">`+node(X[0],60,"Nạn nhân","#E4EEE8");
+ for(let k=1;k<=h;k++){const ys=k===1?[60]:[34,86];ys.forEach(y=>{const py=k<=2?60:y;s+=`<path d="M${X[k-1]+40} ${py} C ${X[k-1]+58} ${py}, ${X[k]-58} ${y}, ${X[k]-42} ${y}" fill="none" stroke="#B8C0B9" stroke-width="1.5"/>`;
+  const held=c.st==="held"&&k===1,last=c.st==="gone"&&k===h;s+=node(X[k],y,k===1?"TK nhận":"Tầng "+k,held?"#1F4D3A":last?"#F8E8E4":"#fff",held?"#fff":"#17201B")})}
+ return s+"</svg>"}
+function detail(){const c=OPS.find(x=>x.id===sel);if(!c)return;const r=closed(c)?0:recov(mins(c));
+ $("#detail").innerHTML=`<h3>${c.id}, ${vnd(c.amt)}</h3><div class="sub">${esc(SCEN[c.scen])}, ${esc(c.bank)}, đã trôi qua <span data-since="${c.at}">${clock(now()-c.at)}</span></div>
+ <div class="acts"><button class="p" data-op="send" ${c.st!=="new"?"disabled":""}>Gửi yêu cầu</button><button data-op="held" ${c.st!=="sent"?"disabled":""}>Ngân hàng đã giữ tiền</button><button data-op="gone" ${c.st!=="sent"?"disabled":""}>Tiền đã đi tiếp</button><button data-op="rev" ${closed(c)?"disabled":""}>Chuyển sang khiếu nại</button></div>
+ ${c.flags.length?`<ul class="fl">${c.flags.map(f=>`<li class="${c.ds?"ds":""}">${esc(f)}</li>`).join("")}</ul>`:""}
+ <div class="flow">${flow(c)}</div>
+ <p class="est">${closed(c)?"Hồ sơ đã đóng.":`Nếu yêu cầu tới ngân hàng nhận ngay lúc này, ước tính còn giữ được <b>${Math.round(r*100)}%</b>, khoảng ${vnd(Math.round(c.amt*r/1e5)*1e5)}.`}</p>
+ <div class="log">${(c.log.length?c.log:[[c.at,"Hồ sơ được tạo"]]).map(l=>`<div>${hhmm(l[0])}  ${esc(l[1])}</div>`).join("")}</div>`}
+$("#q").addEventListener("click",e=>{const t=e.target.closest("tr[data-id]");if(t){sel=t.dataset.id;drawOps()}});
+$("#detail").addEventListener("click",e=>{const b=e.target.closest("[data-op]");if(!b||b.disabled)return;const c=OPS.find(x=>x.id===sel);
+ ({send(){c.st="sent";c.sentAt=now();c.log.push([now(),"Gửi Mẫu 01 tới "+c.bank+" qua kết nối hệ thống"])},
+   held(){c.st="held";c.held=Math.round(c.amt*Math.min(.95,recov(mins(c)))/1e5)*1e5;c.log.push([now(),c.bank+" đã giữ "+vnd(c.held)])},
+   gone(){c.st="gone";c.hops=Math.max(c.hops,2);c.log.push([now(),c.bank+" báo tiền đã chuyển tiếp; mở yêu cầu tầng 2"])},
+   rev(){c.st="rev";c.log.push([now(),"Chuyển sang quy trình khiếu nại thường"])}})[b.dataset.op]();
+ drawOps();if(c.mine)render()});
+document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#stage").className="stage "+(b.dataset.v==="both"?"":b.dataset.v)});
+const v=new URLSearchParams(location.search).get("view");if(v)document.querySelector(`.seg [data-v="${v}"]`)?.click();
+render();drawOps();
+setInterval(()=>{document.querySelectorAll("[data-since]").forEach(el=>el.textContent=clock(now()-(+el.dataset.since)));
+ const a=document.getElementById("arc");if(a){const c=2*Math.PI*36;a.setAttribute("stroke-dashoffset",c*(1-Math.min(1,(now()-TX[0].at)/36e5)))}},1000);
+setInterval(drawOps,30000);
+</script>
+</body>
+</html>
