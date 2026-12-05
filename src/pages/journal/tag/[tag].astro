@@ -1,0 +1,41 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('journal', ({ data }) => !data.draft);
+  const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+  return tags.map((tag) => ({
+    params: { tag },
+    props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()) },
+  }));
+}
+const { tag, posts } = Astro.props;
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={`Journal: ${tag}`} description={`Journal entries about ${tag}.`} current="journal">
+  <section class="wrap head">
+    <a class="back" href="/journal/">All entries</a>
+    <h1>Entries about {tag}</h1>
+  </section>
+  <section class="wrap">
+    <ul class="list">
+      {posts.map((p) => (
+        <li><a href={`/journal/${p.id}/`}><time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time><span class="t">{p.data.title}</span></a></li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .head { padding-top: clamp(40px, 7vw, 96px); padding-bottom: 28px; }
+  .back { font-size: 14px; color: var(--mute); text-decoration: none; }
+  .back::before { content: '← '; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: var(--step-3); margin-top: 20px; }
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .list a { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  time { color: var(--mute); font-size: 14px; padding-top: 6px; }
+  .t { font-family: var(--serif); font-size: 24px; }
+  .list a:hover .t { color: var(--burgundy); }
+  @media (max-width: 760px) { .list a { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+</style>
