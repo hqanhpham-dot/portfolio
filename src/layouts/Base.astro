@@ -1,0 +1,66 @@
+---
+import '@fontsource/newsreader/400.css';
+import '@fontsource/newsreader/400-italic.css';
+import '@fontsource/newsreader/500.css';
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/500.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { profile } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  current?: string;
+}
+const { title, description = profile.description, image = '/og.png', type = 'website', current = '' } = Astro.props;
+const fullTitle = title ? `${title} | ${profile.name}` : `${profile.name}, business analyst and product owner`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.nameAscii,
+  alternateName: profile.name,
+  jobTitle: profile.role,
+  address: { '@type': 'PostalAddress', addressLocality: 'Hanoi', addressCountry: 'VN' },
+  alumniOf: 'Foreign Trade University',
+  email: `mailto:${profile.email}`,
+  sameAs: [profile.linkedin],
+  url: Astro.site?.toString(),
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta name="theme-color" content="#f6f3ec" />
+  <meta property="og:type" content={type} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify(person)} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header current={current} />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer />
+</body>
+</html>

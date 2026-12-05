@@ -1,0 +1,125 @@
+---
+import Base from './Base.astro';
+
+interface Fact { k: string; v: string }
+interface Props {
+  title: string;
+  seoTitle: string;
+  description: string;
+  lede: string;
+  facts: Fact[];
+  image?: string;
+  imageAlt?: string;
+  caption?: string;
+  prev?: { href: string; title: string };
+  next?: { href: string; title: string };
+  toc: { id: string; label: string }[];
+  imageW?: number;
+  imageH?: number;
+}
+const { title, seoTitle, description, lede, facts, image, imageAlt = '', caption, prev, next, toc, imageW = 1600, imageH = 1060 } = Astro.props;
+---
+<Base title={seoTitle} description={description} image={image || '/og.png'} type="article" current="work">
+  <article class="cs">
+    <header class="wrap cs-head">
+      <a class="back" href="/#work">All work</a>
+      <h1>{title}</h1>
+      <p class="lede">{lede}</p>
+      <dl class="facts">
+        {facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
+      </dl>
+    </header>
+    {image && (
+      <figure class="wrap hero-fig">
+        <img src={image} alt={imageAlt} width={imageW} height={imageH} />
+        {caption && <figcaption set:html={caption} />}
+      </figure>
+    )}
+    <div class="wrap cs-body">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>
+      </nav>
+      <div class="content">
+        <slot />
+      </div>
+    </div>
+    <nav class="wrap pager" aria-label="More case studies">
+      {prev ? <a href={prev.href}><span>Previous</span>{prev.title}</a> : <span></span>}
+      {next && <a class="nx" href={next.href}><span>Next</span>{next.title}</a>}
+    </nav>
+  </article>
+</Base>
+
+<style is:global>
+  .cs-head { padding-top: clamp(40px, 7vw, 96px); }
+  .cs-head .back { font-size: 14px; color: var(--mute); text-decoration: none; }
+  .cs-head .back::before { content: '← '; }
+  .cs-head .back:hover { color: var(--burgundy); }
+  .cs-head h1 { font-family: var(--serif); font-weight: 400; font-size: var(--step-4); letter-spacing: -0.025em; line-height: 1.02; max-width: 16ch; margin-top: 22px; }
+  .cs-head .lede { font-size: var(--step-1); line-height: 1.5; color: var(--ink-2); max-width: 36em; margin: 26px 0 0; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 40px 0 0; padding-top: 18px; border-top: 1px solid var(--ink); }
+  .facts dt { font-size: 13px; color: var(--faint); margin-bottom: 4px; }
+  .facts dd { margin: 0; font-size: 15px; }
+  .hero-fig { margin-top: clamp(36px, 5vw, 64px); margin-bottom: 0; }
+  .hero-fig img { width: 100%; border-radius: 4px; background: var(--paper); }
+  .hero-fig figcaption { font-size: 14px; color: var(--mute); margin-top: 12px; max-width: 46em; }
+
+  .cs-body { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); margin-top: clamp(48px, 7vw, 96px); }
+  .toc { position: sticky; top: 92px; align-self: start; font-size: 14px; }
+  .toc p { color: var(--faint); margin: 0 0 10px; }
+  .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+  .toc a { display: block; padding: 5px 0 5px 14px; color: var(--mute); text-decoration: none; margin-left: -1px; border-left: 1px solid transparent; }
+  .toc a:hover { color: var(--ink); }
+  .toc a.on { color: var(--ink); border-left-color: var(--burgundy); }
+
+  .content > section { padding-bottom: clamp(44px, 6vw, 72px); scroll-margin-top: 90px; }
+  .content h2 { font-family: var(--serif); font-weight: 400; font-size: var(--step-3); letter-spacing: -0.015em; margin-bottom: 20px; max-width: 20ch; }
+  .content h3 { font-size: 18px; font-weight: 600; margin: 28px 0 8px; }
+  .content p, .content li { max-width: 40em; color: var(--ink-2); }
+  .content ul, .content ol { padding-left: 20px; }
+  .content li { margin: 6px 0; }
+  .content strong { color: var(--ink); font-weight: 600; }
+  .content figure { margin: 28px 0; }
+  .content figure img { width: 100%; border-radius: 4px; }
+  .content figcaption { font-size: 14px; color: var(--mute); margin-top: 10px; max-width: 42em; }
+  .pullq { font-family: var(--serif); font-style: italic; font-size: var(--step-2); line-height: 1.35; color: var(--ink); border-left: 2px solid var(--burgundy); padding-left: 22px; margin: 28px 0; max-width: 30em; }
+  .figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 24px 0 8px; padding-top: 16px; border-top: 1px solid var(--ink); }
+  .figures b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.05; color: var(--ink); }
+  .figures span { font-size: 14px; color: var(--mute); }
+  .tablewrap { overflow-x: auto; margin: 20px 0; }
+  .content table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14.5px; }
+  .content th { text-align: left; font-weight: 500; font-size: 13px; color: var(--mute); padding: 10px 14px 10px 0; border-bottom: 1px solid var(--ink); }
+  .content td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-2); }
+  .content td strong { font-weight: 500; }
+  .pairs { margin: 16px 0; }
+  .pairs div { display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); gap: 24px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .pairs h3 { margin: 0; font-size: 16.5px; }
+  .pairs p { margin: 0; }
+  .pairs .to { color: var(--mute); }
+  .note { font-size: 14px; color: var(--mute); }
+
+  .pager { display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid var(--ink); padding-top: 24px; margin-top: 24px; }
+  .pager a { text-decoration: none; color: var(--ink); font-family: var(--serif); font-size: 24px; display: grid; gap: 4px; }
+  .pager a span { font-family: var(--sans); font-size: 13px; color: var(--mute); }
+  .pager a.nx { text-align: right; }
+  .pager a:hover { color: var(--burgundy); }
+
+  @media (max-width: 960px) {
+    .cs-body { grid-template-columns: minmax(0, 1fr); }
+    .toc { display: none; }
+    .facts, .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pairs div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  }
+</style>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const io = new IntersectionObserver((entries) => {
+    for (const en of entries) {
+      if (!en.isIntersecting) continue;
+      links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === `#${en.target.id}`));
+    }
+  }, { rootMargin: '-30% 0px -65% 0px' });
+  links.forEach((a) => { const el = document.querySelector(a.getAttribute('href')!); if (el) io.observe(el); });
+</script>
