@@ -1,0 +1,261 @@
+---
+import Base from '../layouts/Base.astro';
+import Intersection from '../components/Intersection.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { profile, jobs, skills, education, awards, work, moreWork } from '../data/site';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('journal', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="who">{profile.name}, {profile.location}</p>
+      <h1>Most problems I care about sit between finance, business and technology.</h1>
+      <p class="intro">I’m an emerging product professional. I work as a business analyst on a fintech platform at SmartOSC, and as Product Owner of an AI finance platform at ATNS, where I also run the month-end close. I graduate from Foreign Trade University in December 2026.</p>
+      <div class="cta">
+        <a class="btn" href="#work">See selected work</a>
+        <a class="btn line" href={profile.cv} download>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10" /></svg>
+          Download CV
+        </a>
+      </div>
+    </div>
+    <Intersection />
+  </section>
+
+  <section class="block wrap" id="work">
+    <div class="sec-head"><h2>Selected work</h2><p>Three case studies: one concept I researched and prototyped, one product I own at work, and one AI tool I built.</p></div>
+    <div class="cases">
+      {work.map((w, i) => (
+        <a class={`case ${i % 2 ? 'flip' : ''}`} href={`/work/${w.slug}/`}>
+          <div class="case-text">
+            <p class="kind">{w.kind}, {w.when}</p>
+            <h3>{w.title}</h3>
+            <p class="lead">{w.lead}</p>
+            <ul>{w.points.map((p) => <li>{p}</li>)}</ul>
+            <span class="more">Read the case study</span>
+          </div>
+          <div class="case-pic">
+            {w.image ? (
+              <img src={w.image} alt={w.imageAlt} width={w.slug === "shotlist" ? 1400 : 1600} height={w.slug === "shotlist" ? 897 : 1060} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+            ) : (
+              <div class="week" role="img" aria-label="Month-end close: five working days before, two hours now">
+                <div class="wk-row"><span>Before</span>{['Mon','Tue','Wed','Thu','Fri'].map((d) => <i class="full">{d}</i>)}</div>
+                <div class="wk-row"><span>Now</span><i class="part">2 h</i><i></i><i></i><i></i><i></i></div>
+                <p class="wk-big">1 week → 2 hours</p>
+                <p class="wk-cap">Month-end close at ATNS InfoTech</p>
+              </div>
+            )}
+          </div>
+        </a>
+      ))}
+    </div>
+    <div class="other">
+      <h3>More case studies and research</h3>
+      <dl>
+        {moreWork.map((m) => (
+          <div><dt>{m.title}<span>{m.note}</span></dt><dd>{m.text}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="block wrap" id="about">
+    <div class="sec-head"><h2>About</h2><p>How economics, finance and technology add up to the way I work.</p></div>
+    <div class="about">
+      <p class="pull">I came to product work through finance: first by studying where numbers come from, then by closing the books every month.</p>
+      <div class="about-text measure">
+        <p>Studying international economics taught me to look for the forces behind a number. Running the month-end close at ATNS showed me how much of a business still lives in manual checks and spreadsheets. When I became Product Owner of the platform that now does much of that close, I learned the other half: turning a pain I knew from the inside into requirements an engineering team can build.</p>
+        <p>Today I split my week between business analysis on a fintech platform at SmartOSC and finance and product work at ATNS. The thread is the same in both: understand the process, find where time or trust leaks, and fix it with a product rather than a workaround.</p>
+        <p>I am early in my career, and I want to grow into a product manager in financial services and enterprise technology. I learn best by building: case studies, prototypes, and small models that test an idea before I trust it. Outside work I write reflective notes, mostly in Vietnamese; the ones about work end up in the <a href="/journal/">journal</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="experience">
+    <div class="sec-head"><h2>Experience</h2><p>Open any role for what I did, the tools I used and the results.</p></div>
+    <ol class="tl">
+      {jobs.map((j) => (
+        <li>
+          <p class="when">{j.start} – {j.end}</p>
+          <details>
+            <summary>
+              <span class="org">{j.org}</span>
+              <span class="role">{j.role}</span>
+              <span class="sum">{j.summary}</span>
+              <span class="chev" aria-hidden="true"></span>
+            </summary>
+            <div class="detail">
+              <p class="ctx">{j.context}</p>
+              <ul>{j.did.map((d) => <li>{d}</li>)}</ul>
+              {j.tools && <p class="tools">Tools and methods: {j.tools}</p>}
+            </div>
+          </details>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="block wrap" id="skills">
+    <div class="sec-head"><h2>What I bring</h2><p>Grouped by what they are for, with where each one has been used.</p></div>
+    <div class="skills">
+      {skills.map((s) => (
+        <div class="skill">
+          <h3>{s.name}</h3>
+          <p>{s.items}</p>
+          <p class="where">Used in: {s.where}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="block wrap" id="education">
+    <div class="sec-head"><h2>Education and recognition</h2><p>Foreign Trade University, plus the competitions and certificates that shaped the work above.</p></div>
+    <div class="edu">
+      {education.map((e) => (
+        <div class="degree">
+          <h3>{e.title}</h3>
+          <p>{e.where}</p>
+          <p class="muted">{e.when}. {e.note}</p>
+        </div>
+      ))}
+      <ul class="awards">
+        {awards.map((a) => <li><strong>{a.title}</strong><span>{a.note}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="block wrap" id="journal">
+      <div class="sec-head"><h2>From the journal</h2><p>Notes on product, finance and what I learn while building. <a href="/journal/">All entries</a></p></div>
+      <ul class="posts">
+        {posts.map((p) => (
+          <li><a href={`/journal/${p.id}/`}><span class="date">{fmt(p.data.date)}</span><span class="t">{p.data.title}</span><span class="d">{p.data.description}</span></a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="block wrap" id="contact">
+    <div class="contact">
+      <div>
+        <h2>Let’s talk about a role, a problem or an idea.</h2>
+        <p class="muted">I’m looking for product, business analysis and fintech roles, in Hanoi or elsewhere. The fastest way to reach me is email.</p>
+        <ul class="direct">
+          <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href={profile.cv} download>Download CV (PDF)</a></li>
+        </ul>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 80px); align-items: center; padding-top: clamp(48px, 8vw, 110px); }
+  .who { font-size: 15px; color: var(--mute); margin-bottom: 22px; }
+  .hero h1 { font-family: var(--serif); font-weight: 400; font-size: var(--step-4); line-height: 1.02; letter-spacing: -0.025em; max-width: 13ch; }
+  .intro { font-size: var(--step-1); line-height: 1.5; color: var(--ink-2); max-width: 32em; margin: 28px 0 0; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+  .cases { border-top: 1px solid var(--line); }
+  .case { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 64px); align-items: center; padding: clamp(36px, 5vw, 64px) 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+  .case.flip .case-text { order: 2; }
+  .kind { font-size: 14px; color: var(--mute); margin-bottom: 10px; }
+  .case h3 { font-family: var(--serif); font-size: var(--step-3); letter-spacing: -0.015em; margin-bottom: 14px; }
+  .case:hover h3 { color: var(--burgundy); }
+  .lead { color: var(--ink-2); }
+  .case ul { list-style: none; padding: 0; margin: 0 0 20px; font-size: 15px; }
+  .case li { padding: 8px 0; border-top: 1px solid var(--line); }
+  .more { font-size: 15px; font-weight: 500; color: var(--navy); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+  .case:hover .more { color: var(--burgundy); }
+  .case-pic { border-radius: 4px; overflow: hidden; background: var(--paper); }
+  .case-pic img { width: 100%; transition: transform .6s ease; }
+  .case:hover .case-pic img { transform: scale(1.012); }
+  .week { background: var(--navy); color: #dfe5ee; padding: clamp(22px, 3vw, 36px); }
+  .wk-row { display: grid; grid-template-columns: 62px repeat(5, minmax(0, 1fr)); gap: 6px; align-items: center; font-size: 13px; }
+  .wk-row + .wk-row { margin-top: 10px; }
+  .wk-row i { height: 58px; border-radius: 3px; background: rgba(255, 255, 255, .1); font-style: normal; font-size: 12px; padding: 6px 8px; display: flex; align-items: flex-end; }
+  .wk-row i.full { background: #e9e4d8; color: var(--navy); }
+  .wk-row i.part { background: linear-gradient(90deg, var(--burgundy) 0 12%, rgba(255, 255, 255, .1) 12%); padding-left: 18%; }
+  .wk-big { font-family: var(--serif); font-size: clamp(30px, 3.4vw, 44px); color: #fff; margin: 26px 0 0; line-height: 1; }
+  .wk-cap { font-size: 13px; margin: 8px 0 0; color: #b9c4d4; }
+
+  .other { margin-top: clamp(40px, 6vw, 64px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px; }
+  .other h3 { font-family: var(--serif); font-size: var(--step-2); }
+  .other dl { margin: 0; }
+  .other dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 20px; padding: 16px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .other dt { font-weight: 500; }
+  .other dt span { display: block; font-weight: 400; color: var(--faint); font-size: 13.5px; margin-top: 2px; }
+  .other dd { margin: 0; color: var(--ink-2); }
+
+  .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 64px); }
+  .pull { font-family: var(--serif); font-style: italic; font-size: var(--step-2); line-height: 1.3; color: var(--ink); margin: 0; }
+  .about-text p { color: var(--ink-2); }
+
+  .tl { list-style: none; margin: 0; padding: 0; }
+  .tl > li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; border-top: 1px solid var(--line); }
+  .tl > li:last-child { border-bottom: 1px solid var(--line); }
+  .when { font-family: var(--serif); font-size: 17px; color: var(--mute); margin: 0; padding: 20px 0; }
+  details summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) 28px; gap: 4px 24px; padding: 20px 0; align-items: start; }
+  details summary::-webkit-details-marker { display: none; }
+  .org { font-family: var(--serif); font-size: 22px; line-height: 1.2; }
+  .role { grid-column: 1; grid-row: 2; font-size: 15px; color: var(--mute); }
+  .sum { grid-column: 2; grid-row: 1 / span 2; color: var(--ink-2); font-size: 15.5px; }
+  .chev { grid-column: 3; grid-row: 1; width: 28px; height: 28px; border: 1px solid var(--line-2); border-radius: 50%; position: relative; transition: transform .25s ease, border-color .2s; }
+  .chev::before, .chev::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; background: var(--ink); transform: translate(-50%, -50%); }
+  .chev::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .25s ease; }
+  details[open] .chev::after { transform: translate(-50%, -50%) rotate(0deg); }
+  summary:hover .chev { border-color: var(--burgundy); }
+  summary:hover .org { color: var(--burgundy); }
+  .detail { padding: 0 52px 24px 0; max-width: 46em; }
+  .ctx { font-size: 14px; color: var(--faint); margin-bottom: 8px; }
+  .detail ul { margin: 0 0 12px; padding-left: 18px; color: var(--ink-2); }
+  .detail li { margin: 6px 0; }
+  .tools { font-size: 14px; color: var(--mute); margin: 0; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 0 48px; }
+  .skill { border-top: 1px solid var(--line); padding: 20px 0 24px; }
+  .skill h3 { font-family: var(--serif); font-size: 22px; margin-bottom: 8px; }
+  .skill p { margin: 0 0 8px; color: var(--ink-2); font-size: 15.5px; }
+  .skill .where { color: var(--mute); font-size: 14px; }
+
+  .edu { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 64px); }
+  .degree h3 { font-family: var(--serif); font-size: var(--step-2); margin-bottom: 8px; }
+  .degree p { margin: 0 0 4px; }
+  .muted { color: var(--mute); }
+  .awards { list-style: none; margin: 0; padding: 0; }
+  .awards li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .awards strong { font-weight: 500; }
+  .awards span { color: var(--mute); }
+
+  .posts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .posts a { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 4px 24px; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  .posts .date { color: var(--mute); font-size: 14px; grid-row: span 2; padding-top: 6px; }
+  .posts .t { font-family: var(--serif); font-size: 24px; line-height: 1.2; }
+  .posts .d { color: var(--ink-2); font-size: 15px; }
+  .posts a:hover .t { color: var(--burgundy); }
+
+  .contact { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 80px); border-top: 1px solid var(--ink); padding-top: clamp(32px, 5vw, 56px); }
+  .contact h2 { font-family: var(--serif); font-weight: 400; font-size: var(--step-3); letter-spacing: -0.015em; max-width: 14ch; margin-bottom: 20px; }
+  .direct { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 8px; font-size: 17px; }
+
+  @media (max-width: 860px) {
+    .hero, .case, .other, .about, .edu, .contact { grid-template-columns: minmax(0, 1fr); }
+    .case.flip .case-text { order: 0; }
+    .case-pic { order: -1; }
+    .other dl div, .awards li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .tl > li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .when { padding: 18px 0 0; font-size: 15px; }
+    details summary { grid-template-columns: minmax(0, 1fr) 28px; padding-top: 4px; }
+    .sum { grid-column: 1; grid-row: 3; }
+    .detail { padding-right: 0; }
+    .posts a { grid-template-columns: minmax(0, 1fr); }
+    .posts .date { grid-row: auto; padding: 0; }
+  }
+</style>
