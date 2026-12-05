@@ -1,0 +1,216 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+
+const toc = [
+  { id: 'context', label: 'Context' },
+  { id: 'problem', label: 'Problem' },
+  { id: 'challenge', label: 'Business challenge' },
+  { id: 'role', label: 'My role' },
+  { id: 'approach', label: 'Approach' },
+  { id: 'solution', label: 'Solution' },
+  { id: 'results', label: 'Results and measures' },
+  { id: 'lessons', label: 'Lessons' },
+];
+
+const cases = [
+  ['SIM “4G upgrade” call', '346M ₫', 'Asked the receiving bank to freeze the money; told it needs a police document or a request from her own bank', 'Courier', 'https://plo.vn/vu-lua-nang-cap-sim-4g-mat-gan-350-trieu-co-lay-lai-duoc-tien-da-mat-post670930.html', 'Pháp Luật TP.HCM'],
+  ['Paid product-review tasks', '500M+ ₫', 'Bank said it could only trace or freeze after a request from the cyber police', 'Courier', 'https://nguoiquansat.vn/phat-hien-bi-lua-hon-500-trieu-nguoi-dan-ong-ta-hoa-yeu-cau-phong-toa-tai-khoan-nhung-ngan-hang-noi-khong-the-vi-sao-187840.html', 'Người Quan Sát'],
+  ['Online scam, then a “recovery” service', '1.89B + 1.25B ₫', 'Paid 1.25 billion ₫ to someone promising to get the first loss back', 'Recovery scam', 'https://baolaocai.vn/bi-lua-dao-189-ty-dong-nguoi-phu-nu-mat-tiep-125-ty-khi-nho-lay-lai-tien-post888849.html', 'Báo Lào Cai'],
+  ['Fake “lawyer” recovery page', '5M ₫ fee', 'Paid the fee; the “lawyer” blocked all contact straight after', 'Recovery scam', 'https://baolaocai.vn/canh-giac-dung-de-bi-lua-chong-lua-post383793.html', 'Báo Lào Cai'],
+  ['Fake police, then a fake lawyer', 'not stated', 'A student scammed by “police” was then targeted by a “lawyer” offering recovery', 'Recovery scam', 'https://vnexpress.net/nu-sinh-lien-tiep-mac-lua-cong-an-va-luat-su-ao-4832850.html', 'VnExpress'],
+  ['Fake police, repeated demands', '300M ₫ more', 'Borrowed money to pay a further 300M ₫; realised six days later', 'Repeat payment', 'https://vnexpress.net/nu-sinh-lien-tiep-mac-lua-cong-an-va-luat-su-ao-4832850.html', 'VnExpress'],
+  ['Father scammed, then scammed again', 'not stated', 'The family found out only after the second scam', 'Recovery scam', 'https://vnexpress.net/lua-dao-con-co-hau-mai-4880675.html', 'VnExpress'],
+  ['Impersonating a relative, two victims', '410M ₫', 'The younger brother forwarded 260M ₫ and added 150M ₫ of his own', 'Repeat payment', 'https://thitruongtaichinhtiente.vn/print/85628.html', 'Thị trường Tài chính Tiền tệ'],
+  ['Online investment', '60M ₫ paid', 'Told the transfer note was wrong; came to withdraw 350M ₫ of savings and was stopped by the teller and police', 'Repeat payment, teller', 'https://baomoi.com/ngan-hang-kip-thoi-chan-lua-dao-qua-mang-bao-ve-nguoi-dan-c55643426.epi', 'Báo Mới'],
+  ['Online friend, parcel “customs fee”', '16M ₫ asked', 'A teller persuaded her to pause and called the commune police', 'Teller', 'https://baomoi.com/ngan-hang-kip-thoi-chan-lua-dao-qua-mang-bao-ve-nguoi-dan-c55643426.epi', 'Báo Mới'],
+  ['Scam asking for a second payment', '100M ₫ asked', 'Told the first transfer had the “wrong syntax” and asked to pay again; the teller stopped it', 'Repeat payment, teller', 'https://baolaocai.vn/kip-thoi-ngan-chan-nguoi-phu-nu-chuyen-tien-lan-2-cho-ke-lua-dao-post648876.html', 'Báo Lào Cai'],
+  ['Laundered through bought accounts', '700M ₫', 'Money was forwarded through bought accounts continuously, within a short time', 'Fast dispersal', 'https://znews.vn/boc-tran-duong-day-tay-trang-tien-lua-dao-tu-campuchia-post1620033.html', 'Znews'],
+  ['Fake investigation agency', '200M ₫', 'A branch employee spotted it and the money was recovered before the scammers took it', 'Teller', 'https://vnba.org.vn/vi/kienlongbank-ngan-chan-giao-dich-200-trieu-dong-cua-khach-hang-nghi-bi-lua-dao-gia-danh-co-quan-dieu-tra-23965.htm', 'VNBA'],
+  ['Fake police', '80M ₫', 'Bank staff and ward police checked and explained the scam at the counter', 'Teller', 'https://thitruongtaichinhtiente.vn/print/87344.html', 'Thị trường Tài chính Tiền tệ'],
+];
+---
+<CaseStudy
+  title="Giờ Vàng: the first hour after a scam transfer"
+  seoTitle="Giờ Vàng case study"
+  description="A closed loop for the first hour after a scam transfer in Vietnamese e-wallets and banks: research, a dispersal model and a working prototype."
+  lede="Banks and e-wallets in Vietnam have become good at warning people before they send money. Very little helps them in the hour after. I designed a closed loop from the victim’s phone to the receiving bank and back, and built a working prototype of both sides."
+  facts={[
+    { k: 'My role', v: 'Solo and self-initiated: research, modelling, PRD, prototype' },
+    { k: 'When', v: 'December 2026, one week' },
+    { k: 'Status', v: 'Concept and working prototype, not shipped' },
+    { k: 'Made with', v: 'Public sources, a simulation, HTML and JavaScript' },
+  ]}
+  image="/img/gv-hero.jpg"
+  imageAlt="The Giờ Vàng prototype: a victim’s phone flow beside a fraud-operations queue"
+  caption='Both sides run in one page: a report sent from the phone appears in the ops queue, and the ops team’s actions update the victim’s tracker. <a href="/prototype/gio-vang/">Open the prototype</a>.'
+  next={{ href: '/work/intelligent-finance-platform/', title: 'Intelligent Finance Platform' }}
+  toc={toc}
+>
+  <section id="context">
+    <h2>Context</h2>
+    <p>The State Bank’s shared fraud database, SIMO, has changed what happens before a transfer. By 28 September 2026 it had warned customers more than 5.6 million times, and more than 1.9 million transfers were stopped or cancelled. MoMo alone runs dozens of risk models and says it warns more than 10,000 users a day before a risky transaction.</p>
+    <div class="figures">
+      <div><b>5.6M+</b><span>SIMO warnings to customers, to 28 Sep 2026</span></div>
+      <div><b>1.9M+</b><span>transfers stopped or cancelled after a warning</span></div>
+      <div><b>8,000 bn ₫+</b><span>still lost to online scams in 2025, per the Ministry of Public Security</span></div>
+    </div>
+    <p>Warnings cannot catch everything. The scam happens in a call or a chat, outside the app; MoMo’s CEO compares the wallet’s view to the 89th minute of a 90-minute film.</p>
+  </section>
+
+  <section id="problem">
+    <h2>Problem</h2>
+    <p>Once money has left, the victim meets a different system.</p>
+    <ul>
+      <li><strong>The receiving bank will not freeze money on a stranger’s request.</strong> A woman who lost 346 million ₫ of her retirement savings was told it needed a police document or a request from her own bank.</li>
+      <li><strong>There is a process, but the victim cannot see it.</strong> Since September 2025 the Vietnam Banks Association’s handbook lets the victim’s bank send a support request (Form 01) to the receiving bank, which decides and can trace onward transfers. The victim must provide a police report within T+3.</li>
+      <li><strong>Speed is the whole game.</strong> In July 2026 the police cybercrime unit said scam money scatters across layers of accounts within hours, while information exchange between institutions can take days to months.</li>
+    </ul>
+    <p class="pullq">In the first hour after a scam transfer, how might a wallet or bank get the money held before it moves on, without asking a panicked victim to run between institutions?</p>
+  </section>
+
+  <section id="challenge">
+    <h2>Business challenge</h2>
+    <p>Nobody publishes how long scam money sits in a mule account, so I built a small simulation to see which variables matter. Money lands in an account and sits there for a random time; then a share leaves the system (cash, crypto) and the rest moves on. A freeze catches only money still in an account when the request arrives.</p>
+    <p>Two systems are compared. Today, the receiving bank acts about two hours after a request and chasing each further layer takes four more. With Giờ Vàng, a 24/7 system link brings that to 10 minutes, and 15 minutes per layer.</p>
+    <div class="model">
+      <div class="ctrls">
+        <label>Average time money sits in each mule account <output id="om"></output><small>Not public. This is the number to ask fraud teams for.</small><input type="range" id="m" min="5" max="240" step="5" value="60" /></label>
+        <label>Share that leaves the system at each layer <output id="oe"></output><small>Cash withdrawal, crypto or transfers abroad.</small><input type="range" id="e" min="0" max="60" step="5" value="25" /></label>
+      </div>
+      <div class="key"><span><i style="background:#b9b3a7"></i>Today’s system</span><span><i style="background:#7b2335"></i>Giờ Vàng</span><span>Horizontal axis: time from transfer to report, log scale</span></div>
+      <svg id="chart" viewBox="0 0 720 300" width="100%" role="img" aria-label="Share of scam money frozen against time to report, for today’s system and Giờ Vàng"></svg>
+      <div class="quad" id="quad"></div>
+      <p class="note">These outputs come from assumptions, not data. The lesson holds across most settings: when mules move money within about an hour, a fast victim with a slow bank recovers little, and so does a slow victim with a fast bank. That argues for a closed loop rather than a better hotline.</p>
+    </div>
+  </section>
+
+  <section id="role">
+    <h2>My role</h2>
+    <p>This is a self-initiated project, done alone in one week. I did the desk research, the case coding, the simulation, the PRD and the prototype. I built the prototype with an AI coding assistant; the product decisions, the research and the writing are mine. I have not yet run interviews with victims or fraud teams.</p>
+  </section>
+
+  <section id="approach">
+    <h2>Approach</h2>
+    <h3>Published accounts first</h3>
+    <p>To start from evidence rather than guesses, I read Vietnamese press reports and coded 14 cases: what the scammer asked for, what the victim did next and what got in the way.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Case</th><th>Amount</th><th>What happened next</th><th>Pattern</th></tr></thead>
+      <tbody>{cases.map((c) => <tr><td>{c[0]}<br /><a href={c[4]} target="_blank" rel="noopener" style="font-size:13px">{c[5]}</a></td><td style="white-space:nowrap">{c[1]}</td><td>{c[2]}</td><td>{c[3]}</td></tr>)}</tbody>
+    </table></div>
+    <p class="note">Press coverage is biased: banks publicise the cases they stopped at the counter, and the rest are often the most dramatic losses. I use these for patterns, not frequencies.</p>
+    <h3>Four insights</h3>
+    <div class="pairs">
+      <div><h3>The victim is the courier</h3><p>Every handoff between hotline, police, own bank and receiving bank runs through the person least able to act fast.</p></div>
+      <div><h3>Loss is rarely one transfer</h3><p>Scammers come back with “wrong transfer note” or “processing fee” for a second and third payment.</p></div>
+      <div><h3>Silence feeds recovery scams</h3><p>When victims hear nothing, fake lawyers and fake procuracy pages step in. One woman lost 1.89 billion ₫, then 1.25 billion ₫ more.</p></div>
+      <div><h3>At the counter, a person breaks the spell</h3><p>Most stopped cases were stopped by a teller who asked questions and called the police. In the app, nobody plays that role.</p></div>
+    </div>
+    <h3>Options I weighed</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Option</th><th>Faster victim</th><th>Faster bank</th><th>Abuse risk</th><th>Decision</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Better guidance content</strong></td><td>Low</td><td>None</td><td>None</td><td>Keep as part of the flow, not the bet</td></tr>
+        <tr><td><strong>One hotline to your own bank</strong>, like the UK’s 159</td><td>Medium</td><td>None</td><td>Low</td><td>Reaches a human, but the bank step stays manual</td></tr>
+        <tr><td><strong>Auto-freeze on any report</strong></td><td>High</td><td>High</td><td>High</td><td>Rejected: honest sellers could be targeted, and the receiving bank must decide</td></tr>
+        <tr><td><strong>Closed loop in the app</strong></td><td>High</td><td>High, with a system link</td><td>Medium, managed</td><td><strong>Chosen</strong></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="solution">
+    <h2>Solution</h2>
+    <p>The prototype uses an invented wallet, Ví Sen. Four steps take about a minute, and each exists because of something in the research.</p>
+    <div class="phones">
+      <figure><img src="/img/gv-lock.png" alt="Emergency lock screen with a timer since the transfer" loading="lazy" width="560" height="1142" /><figcaption>Lock first; a ring counts the golden hour</figcaption></figure>
+      <figure><img src="/img/gv-triage.png" alt="Three quick questions with answer options" loading="lazy" width="560" height="1142" /><figcaption>Three questions, each changing the route</figcaption></figure>
+      <figure><img src="/img/gv-confirm.png" alt="Pre-filled interbank request before sending" loading="lazy" width="560" height="1142" /><figcaption>The interbank request, filled in</figcaption></figure>
+      <figure><img src="/img/gv-track.png" alt="Case tracker with a shield message and a timeline" loading="lazy" width="560" height="1142" /><figcaption>An honest tracker with a recovery-scam shield</figcaption></figure>
+    </div>
+    <figure class="opsfig"><img src="/img/gv-ops.png" alt="Fraud-ops console with a queue ranked by recoverable money" loading="lazy" width="1100" height="1934" /><figcaption>The ops console ranks cases by money still recoverable, not by arrival time.</figcaption></figure>
+    <h3>Decisions and trade-offs</h3>
+    <div class="pairs">
+      <div><h3>Lock before anything else</h3><p>Pausing outgoing transfers affects only the victim’s own account and can be undone, so it needs no verification, and it stops the second payment. <span class="to">Some people will lock by mistake, so unlocking uses face ID.</span></p></div>
+      <div><h3>Pre-select new recipients</h3><p>A panicked person should not hunt for transaction IDs, so the flow ticks transfers to first-time recipients from the last 24 hours.</p></div>
+      <div><h3>Say plainly when money moved on</h3><p>The tracker reports what the receiving bank held, or that the money was forwarded. An honest answer leaves less room for a fake one.</p></div>
+      <div><h3>Guard against abuse</h3><p>Reporters confirm that false reports can be prosecuted; a two-way payment history routes the case to an ordinary dispute. <span class="to">A real scam by someone the victim knows may be routed slower, so ops can override.</span></p></div>
+    </div>
+    <h3>From the PRD</h3>
+    <ul>
+      <li><strong>Emergency lock:</strong> outgoing transfers and linked-card withdrawals pause within 3 seconds; bills and top-ups still work.</li>
+      <li><strong>Auto-filled Form 01:</strong> after a consent declaration, every required field is filled from the transaction record and sent through the system link.</li>
+      <li><strong>Honest tracker:</strong> each step shows its time, the outcome and the T+3 police deadline.</li>
+      <li><strong>Recovery-scam shield:</strong> while a case is open, a transfer to a new recipient with words like “fee” or “recovery” needs a 24-hour wait.</li>
+    </ul>
+  </section>
+
+  <section id="results">
+    <h2>Results and how I would measure them</h2>
+    <p>Giờ Vàng is not shipped, so there are no user results to report. What exists is the evidence base, the model and a working prototype of both sides.</p>
+    <p>The north-star measure would be the share of reported scam value that gets held. Inputs: time from transfer to report, report to Form 01 sent (target under 2 minutes), and the receiving bank’s response time. Guardrails: false-report rate, complaints from wrongly held recipients and ops minutes per case. I would roll out to transfers to already-flagged accounts first, and compare cohorts before and after rather than withhold protection in an A/B test.</p>
+  </section>
+
+  <section id="lessons">
+    <h2>Lessons</h2>
+    <ul>
+      <li>My first idea was a message checker that warns before a transfer. Research showed the largest e-wallet already does this at scale; the work improved once I looked where nobody was looking.</li>
+      <li>A simple model was the most useful thing I built: it told me which number to ask a fraud team for first, which is how long money stays in a mule account.</li>
+      <li>Next: interviews with six to eight people who were targeted or lost money, and confirming whether an e-wallet can start a Form 01 request.</li>
+    </ul>
+    <p class="note">Sources: <a href="https://cafef.vn/hon-19-trieu-luot-khach-hang-dung-giao-dich-sau-canh-bao-gian-lan-18826100811053583.chn" target="_blank" rel="noopener">CafeF on SIMO</a>, <a href="https://www.momo.vn/tin-tuc/thong-cao-bao-chi/cach-lam-khac-biet-de-bao-ve-nguoi-dung-so-tu-8721" target="_blank" rel="noopener">MoMo</a>, <a href="https://vnba.org.vn/vi/hiep-hoi-ngan-hang-viet-nam-gop-y-du-thao-ke-hoach-phoi-hop-lien-nganh-cong-an---ngan-hang-phong--chong-lua-dao-truc-tuyen-21690.htm" target="_blank" rel="noopener">Vietnam Banks Association</a>, <a href="https://24hmoney.vn/news/giao-dich-nghi-lua-dao-sap-duoc-xu-ly-than-toc-hang-loat-ngan-hang-lon-tham-gia-co-che-phoi-hop-moi-c4a2658441.html" target="_blank" rel="noopener">24HMoney on the handbook</a>, <a href="https://www.mddi.gov.sg/newsroom/measures-to-protect-singaporeans-against-online-scams/" target="_blank" rel="noopener">Singapore government</a>, <a href="https://stopscamsuk.org.uk/wp-content/uploads/2026/06/SSUK-Highlights-2025-26.pdf" target="_blank" rel="noopener">Stop Scams UK</a>.</p>
+  </section>
+</CaseStudy>
+
+<style>
+  .model { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: clamp(18px, 3vw, 28px); margin-top: 24px; }
+  .ctrls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 8px; }
+  .ctrls label { display: block; font-size: 15px; font-weight: 500; color: var(--ink); }
+  .ctrls output { color: var(--burgundy); margin-left: 6px; }
+  .ctrls small { display: block; color: var(--mute); font-weight: 400; font-size: 13px; }
+  input[type='range'] { width: 100%; accent-color: var(--navy); min-height: 32px; }
+  .key { display: flex; flex-wrap: wrap; gap: 20px; font-size: 13px; color: var(--mute); margin: 8px 0 4px; }
+  .key i { display: inline-block; width: 20px; height: 3px; vertical-align: middle; margin-right: 8px; }
+  :global(.quad) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 18px 0; padding-top: 16px; border-top: 1px solid var(--line); }
+  :global(.quad b) { display: block; font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.1; }
+  :global(.quad span) { font-size: 13px; color: var(--mute); }
+  :global(.quad .win b) { color: var(--burgundy); }
+  .phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 24px 0; }
+  .phones figure { margin: 0; }
+  .opsfig img { max-width: 600px; }
+  .phones figcaption { font-size: 13px; }
+  @media (max-width: 760px) { .ctrls { grid-template-columns: minmax(0, 1fr); } :global(.quad) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+
+<script>
+  function rng(seed: number) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function frozen(T: number, m: number, e: number, D: number, d: number, N = 3000, H = 6) {
+    const r = rng(42); let f = 0;
+    for (let i = 0; i < N; i++) { let a = 0; for (let h = 0; h < H; h++) { const F = T + D + h * d; const l = a - m * Math.log(1 - r()); if (a <= F && F < l) { f++; break; } if (r() < e) break; a = l; } }
+    return f / N;
+  }
+  const SYS = { today: { D: 120, d: 240 }, gv: { D: 10, d: 15 } } as const;
+  const TS = [1, 2, 5, 10, 20, 30, 60, 120, 240, 480, 1440];
+  const $ = (id: string) => document.getElementById(id)!;
+  function draw() {
+    const m = +($('m') as HTMLInputElement).value, e = +($('e') as HTMLInputElement).value / 100;
+    $('om').textContent = m < 60 ? `${m} min` : `${(m / 60).toFixed(m % 60 ? 1 : 0)} h`;
+    $('oe').textContent = `${Math.round(e * 100)}%`;
+    const W = 720, H = 300, L = 44, R = 12, T0 = 18, B = 42;
+    const x = (t: number) => L + (Math.log(t) / Math.log(1440)) * (W - L - R), y = (v: number) => T0 + (1 - v) * (H - T0 - B);
+    let s = `<g font-family="Be Vietnam Pro,sans-serif" font-size="12" fill="#95918a">`;
+    [0, 0.25, 0.5, 0.75, 1].forEach((v) => { s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e2ddd2"/><text x="${L - 10}" y="${y(v) + 4}" text-anchor="end">${v * 100}%</text>`; });
+    ([[1, '1 min'], [10, '10 min'], [60, '1 h'], [180, '3 h'], [1440, '24 h']] as const).forEach(([t, l]) => { s += `<text x="${x(t)}" y="${H - 18}" text-anchor="middle">${l}</text>`; });
+    s += `<text x="${L}" y="${H - 2}">Time from transfer to report</text></g>`;
+    s += `<line x1="${x(10)}" x2="${x(10)}" y1="${T0}" y2="${H - B}" stroke="#7b2335" stroke-dasharray="3 4"/><text x="${x(10) + 6}" y="${T0 + 10}" font-size="12" fill="#7b2335" font-family="Be Vietnam Pro,sans-serif">Report in app, about 10 min</text>`;
+    s += `<line x1="${x(180)}" x2="${x(180)}" y1="${T0}" y2="${H - B}" stroke="#b9b3a7" stroke-dasharray="3 4"/><text x="${x(180) - 8}" y="${y(0.42)}" text-anchor="end" font-size="12" fill="#6b6862" font-family="Be Vietnam Pro,sans-serif">Hotline then police, about 3 h (assumed)</text>`;
+    for (const [k, col, w] of [['today', '#b9b3a7', 2], ['gv', '#7b2335', 3]] as const) {
+      const pts = TS.map((t) => [x(t), y(frozen(t, m, e, SYS[k].D, SYS[k].d))]);
+      s += `<polyline fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" points="${pts.map((p) => p.join(',')).join(' ')}"/>`;
+    }
+    $('chart').innerHTML = s;
+    const c = (T: number, k: keyof typeof SYS) => Math.round(frozen(T, m, e, SYS[k].D, SYS[k].d, 6000) * 100);
+    $('quad').innerHTML = ([['Slow victim, slow bank', c(180, 'today'), ''], ['Fast victim only', c(10, 'today'), ''], ['Fast bank only', c(180, 'gv'), ''], ['Both fast, with Giờ Vàng', c(10, 'gv'), 'win']] as const)
+      .map((v) => `<div class="${v[2]}"><b>${v[1]}%</b><span>${v[0]}</span></div>`).join('');
+  }
+  ['m', 'e'].forEach((id) => $(id).addEventListener('input', draw));
+  draw();
+</script>

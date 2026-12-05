@@ -1,0 +1,84 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+const toc = [
+  { id: 'context', label: 'Context' },
+  { id: 'problem', label: 'Problem' },
+  { id: 'challenge', label: 'Business challenge' },
+  { id: 'role', label: 'My role' },
+  { id: 'approach', label: 'Approach' },
+  { id: 'solution', label: 'Solution' },
+  { id: 'results', label: 'Results and measures' },
+  { id: 'lessons', label: 'Lessons' },
+];
+---
+<CaseStudy
+  title="Shotlist: plan the ad before you generate the video"
+  seoTitle="Shotlist case study"
+  description="An AI tool that turns a product brief into video ad concepts, hooks to test, a timed storyboard and checked prompts for video models."
+  lede="AI video models have made shooting cheap, but deciding what to shoot is still hard. Shotlist turns a product brief into three ad concepts, nine hooks to test, a timed storyboard and prompts for video models, and checks every AI output before you use it."
+  facts={[
+    { k: 'My role', v: 'Solo: product decisions, prompt design, build' },
+    { k: 'When', v: 'December 2026, one day' },
+    { k: 'Status', v: 'Working prototype' },
+    { k: 'Made with', v: 'Gemini API, HTML and JavaScript, a serverless function' },
+  ]}
+  image="/img/shotlist.jpg"
+  imageW={1400}
+  imageH={897}
+  imageAlt="Shotlist: a brief form beside three ad concepts and a storyboard"
+  caption="The built-in example: a water bottle brief turned into three concepts with hooks and a 30-second storyboard."
+  prev={{ href: '/work/intelligent-finance-platform/', title: 'Intelligent Finance Platform' }}
+  next={{ href: '/work/gio-vang/', title: 'Giờ Vàng' }}
+  toc={toc}
+>
+  <section id="context">
+    <h2>Context</h2>
+    <p>Small sellers and creators can now generate video with AI models. Short-video ads are judged in their first two or three seconds, and performance marketing is decided by testing several versions rather than by the first idea.</p>
+  </section>
+  <section id="problem">
+    <h2>Problem</h2>
+    <ul>
+      <li><strong>No plan.</strong> Most people type one vague prompt and get a clip that looks good but does not sell.</li>
+      <li><strong>Inconsistent product.</strong> When each shot is generated separately, the product changes colour or shape between shots.</li>
+      <li><strong>No testing.</strong> People rarely prepare several hooks to compare.</li>
+    </ul>
+  </section>
+  <section id="challenge">
+    <h2>Business challenge</h2>
+    <p>Video generation is expensive in time and credits. The value is in making every generation count: a plan that is ready to shoot, prompts that keep the product consistent, and hooks that can be tested against each other.</p>
+  </section>
+  <section id="role">
+    <h2>My role</h2>
+    <p>A solo project built in one day. I made the product decisions and designed the prompts and checks; I built it with an AI coding assistant.</p>
+  </section>
+  <section id="approach">
+    <h2>Approach</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Decision</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Plan first, generate video second</strong></td><td>A good shot list makes every expensive generation count.</td></tr>
+        <tr><td><strong>Repeat the product description in every prompt</strong></td><td>Video models have no memory between shots; repetition keeps the product consistent.</td></tr>
+        <tr><td><strong>Rule-based checks on top of the language model</strong></td><td>The model is not always right; cheap deterministic checks catch the common failures.</td></tr>
+        <tr><td><strong>Hooks as a test plan, not a single answer</strong></td><td>Performance marketing is decided by testing.</td></tr>
+        <tr><td><strong>No invented facts</strong></td><td>Missing product details stay as placeholders for the seller to fill in.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section id="solution">
+    <h2>Solution</h2>
+    <ul>
+      <li>Three concepts with different angles (proof, everyday situation, challenge), each with three hooks under 12 words.</li>
+      <li>A storyboard whose shots add up exactly to the chosen length, with visual, camera, on-screen text and voiceover per shot.</li>
+      <li>Prompts for Veo, Kling or Sora, checked in the browser for 9:16 format, camera, lighting, lens, mood, product consistency, total duration and hook length.</li>
+      <li>An A/B test plan with the 3-second hold rate as the primary metric and a decision rule.</li>
+    </ul>
+  </section>
+  <section id="results">
+    <h2>Results and how I would measure them</h2>
+    <p>Shotlist is a prototype without real users yet, so there are no outcome figures. The measures I would use: the share of generated prompts that pass every check, time from brief to first usable video compared with writing prompts by hand, and the 3-second hold rate of ads made with Shotlist hooks compared with a seller’s previous ads.</p>
+  </section>
+  <section id="lessons">
+    <h2>Lessons</h2>
+    <p>Most of the quality came from structure around the model, not from the model itself: a fixed output format, deterministic checks and a refusal to invent facts. Those are the same habits I would bring to any AI feature in a finance or banking product.</p>
+  </section>
+</CaseStudy>
