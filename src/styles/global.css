@@ -1,0 +1,96 @@
+/*
+  Design tokens
+  Ivory paper, charcoal ink, slate navy for interaction, burgundy as the one restrained accent.
+  Newsreader (serif) carries headlines and quotes; Be Vietnam Pro carries body and interface.
+*/
+:root {
+  --ivory: #f6f3ec;
+  --paper: #fbf9f4;
+  --ink: #1f2023;
+  --ink-2: #3a3c41;
+  --mute: #6b6862;
+  --faint: #6e6a63;
+  --line: #e2ddd2;
+  --line-2: #cfc8ba;
+  --navy: #263a59;
+  --navy-2: #34507a;
+  --navy-soft: #e5e9f0;
+  --burgundy: #7b2335;
+  --burgundy-soft: #f3e6e8;
+  --sage: #8e9c88;
+
+  --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3125rem;
+  --step-2: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+  --step-3: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+  --step-4: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+
+  --gutter: clamp(20px, 4vw, 48px);
+  --max: 1200px;
+  --radius: 6px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font: 400 var(--step-0)/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: var(--navy); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--burgundy); }
+:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 3px; border-radius: 2px; }
+::selection { background: var(--burgundy-soft); color: var(--ink); }
+p { margin: 0 0 1em; }
+h1, h2, h3, h4 { margin: 0; font-weight: 500; line-height: 1.1; text-wrap: balance; }
+.serif { font-family: var(--serif); }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.measure { max-width: 38em; }
+.skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: var(--radius); z-index: 100; }
+.skip:focus { left: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 46px; padding: 0 20px;
+  font: 500 15px/1 var(--sans);
+  border-radius: var(--radius);
+  text-decoration: none;
+  border: 1px solid var(--ink);
+  background: var(--ink); color: var(--paper);
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.btn:hover { background: var(--navy); border-color: var(--navy); color: var(--paper); }
+.btn.line { background: transparent; color: var(--ink); }
+.btn.line:hover { border-color: var(--burgundy); color: var(--burgundy); }
+.btn svg { width: 16px; height: 16px; }
+
+/* Section heading: serif title on a rule, short note in sans */
+.sec-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: end; border-top: 1px solid var(--ink); padding-top: 18px; margin-bottom: clamp(28px, 4vw, 48px); }
+.sec-head h2 { font-family: var(--serif); font-size: var(--step-3); letter-spacing: -0.015em; }
+.sec-head p { margin: 0; color: var(--mute); max-width: 34em; justify-self: end; }
+section.block { padding-top: clamp(64px, 9vw, 120px); }
+
+.tag { display: inline-block; font-size: 12.5px; color: var(--mute); border: 1px solid var(--line-2); border-radius: 99px; padding: 1px 10px; margin: 0 6px 6px 0; }
+
+@media (max-width: 760px) {
+  .sec-head { grid-template-columns: minmax(0, 1fr); }
+  .sec-head p { justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
