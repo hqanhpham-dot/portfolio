@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://quynh-anh.pages.dev/sitemap-index.xml
