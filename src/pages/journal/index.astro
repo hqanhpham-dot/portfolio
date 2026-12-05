@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('journal', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title="Journal" description="Notes on product, finance, fintech and what Quỳnh Anh learns while building." current="journal">
+  <section class="wrap jhead">
+    <h1>Journal</h1>
+    <p>Short notes on product, finance and fintech, and on what I learn while building. Written to think out loud, not to have the final word.</p>
+    {tags.length > 0 && (
+      <nav class="tags" aria-label="Topics">
+        {tags.map((t) => <a class="tag" href={`/journal/tag/${t}/`}>{t}</a>)}
+      </nav>
+    )}
+  </section>
+  <section class="wrap">
+    {posts.length === 0 ? (
+      <p class="empty">The first entries are on their way.</p>
+    ) : (
+      <ul class="list">
+        {posts.map((p) => (
+          <li>
+            <a href={`/journal/${p.id}/`}>
+              <time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
+              <span class="t">{p.data.title}</span>
+              <span class="d">{p.data.description}</span>
+            </a>
+            <p class="ptags">{p.data.tags.map((t) => <a class="tag" href={`/journal/tag/${t}/`}>{t}</a>)}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+</Base>
+
+<style>
+  .jhead { padding-top: clamp(40px, 7vw, 96px); padding-bottom: 32px; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: var(--step-4); letter-spacing: -0.025em; }
+  .jhead p { max-width: 34em; color: var(--ink-2); font-size: var(--step-1); line-height: 1.5; margin-top: 18px; }
+  .tags { margin-top: 20px; }
+  .tags a, .ptags a { text-decoration: none; }
+  .tags a:hover, .ptags a:hover { border-color: var(--burgundy); color: var(--burgundy); }
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .list li { border-bottom: 1px solid var(--line); padding: 24px 0 14px; }
+  .list a:not(.tag) { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 4px 24px; text-decoration: none; color: var(--ink); }
+  time { color: var(--mute); font-size: 14px; grid-row: span 2; padding-top: 8px; }
+  .t { font-family: var(--serif); font-size: 28px; line-height: 1.2; }
+  .d { color: var(--ink-2); max-width: 40em; }
+  .list a:hover .t { color: var(--burgundy); }
+  .ptags { margin: 10px 0 0 204px; }
+  .empty { color: var(--mute); }
+  @media (max-width: 760px) { .list a:not(.tag) { grid-template-columns: minmax(0, 1fr); } time { grid-row: auto; padding: 0; } .ptags { margin-left: 0; } }
+</style>
