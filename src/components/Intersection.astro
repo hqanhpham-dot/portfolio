@@ -1,0 +1,36 @@
+---
+// The hero's visual: the four fields the work sits between, each with one piece of evidence.
+const cells = [
+  { key: 'business', label: 'Business', proof: 'Business plans and go-to-market support for Qatar at ATNS', href: '/#experience' },
+  { key: 'technology', label: 'Technology', proof: 'Requirements for a fintech platform at SmartOSC and a bank CRM at PwC', href: '/#experience' },
+  { key: 'finance', label: 'Finance', proof: 'Financial Controller: month-end close from about a week to 2 hours', href: '/work/intelligent-finance-platform/' },
+  { key: 'product', label: 'Product', proof: 'Product Owner of a platform with 7 AI agents; the Giờ Vàng case study', href: '/work/gio-vang/' },
+];
+---
+<div class="x" aria-label="The four fields I work between">
+  {cells.map((c) => (
+    <a class={`cell ${c.key}`} href={c.href}>
+      <span class="label">{c.label}</span>
+      <span class="proof">{c.proof}</span>
+    </a>
+  ))}
+  <span class="dot" aria-hidden="true"></span>
+</div>
+
+<style>
+  .x { position: relative; display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: 1 / 1; max-width: 440px; width: 100%; margin-left: auto; }
+  .x::before, .x::after { content: ''; position: absolute; background: var(--line-2); pointer-events: none; }
+  .x::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+  .x::after { top: 50%; left: 0; right: 0; height: 1px; }
+  .cell { display: flex; flex-direction: column; gap: 10px; padding: 22px; text-decoration: none; color: var(--ink); transition: opacity .25s ease; }
+  .cell.business, .cell.technology { justify-content: flex-start; }
+  .cell.finance, .cell.product { justify-content: flex-end; }
+  .cell.technology, .cell.product { text-align: right; align-items: flex-end; }
+  .label { font-family: var(--serif); font-style: italic; font-size: clamp(26px, 3vw, 34px); line-height: 1; }
+  .proof { font-size: 13.5px; line-height: 1.45; color: var(--mute); max-width: 15em; }
+  .x:hover .cell, .x:focus-within .cell { opacity: .38; }
+  .x .cell:hover, .x .cell:focus-visible { opacity: 1; }
+  .cell:hover .label, .cell:focus-visible .label { color: var(--burgundy); }
+  .dot { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--burgundy); transform: translate(-50%, -50%); box-shadow: 0 0 0 6px var(--ivory); }
+  @media (max-width: 860px) { .x { margin: 0; max-width: none; aspect-ratio: auto; } .cell { min-height: 150px; padding: 18px; } }
+</style>

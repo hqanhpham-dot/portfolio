@@ -1,0 +1,25 @@
+---
+import { profile } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-foot">
+  <div class="wrap grid">
+    <p class="name">{profile.name}</p>
+    <ul>
+      <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+      <li><a href={profile.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
+      <li><a href={profile.cv} download>CV (PDF)</a></li>
+      <li><a href="/journal/">Journal</a></li>
+    </ul>
+    <p class="small">© {year} {profile.nameAscii}. Built with Astro, hosted on Cloudflare Pages.</p>
+  </div>
+</footer>
+
+<style>
+  .site-foot { margin-top: clamp(80px, 10vw, 140px); border-top: 1px solid var(--ink); padding: 28px 0 40px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 32px; align-items: baseline; }
+  .name { font-family: var(--serif); font-size: 22px; margin: 0; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; }
+  .small { grid-column: 1 / -1; font-size: 13px; color: var(--faint); margin: 8px 0 0; }
+  @media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
