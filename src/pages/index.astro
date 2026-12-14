@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Intersection from '../components/Intersection.astro';
 import ContactForm from '../components/ContactForm.astro';
-import { profile, jobs, skills, education, awards, work, moreWork } from '../data/site';
+import Showcase from '../components/Showcase.astro';
+import { profile, jobs, skills, education, awards, work, moreWork, method } from '../data/site';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('journal', ({ data }) => !data.draft))
@@ -13,11 +14,11 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
 <Base>
   <section class="hero wrap">
     <div class="hero-text">
-      <p class="who">{profile.name}, {profile.location}</p>
-      <h1>Most problems I care about sit between finance, business and technology.</h1>
-      <p class="intro">I’m an emerging product professional. I work as a business analyst on a fintech platform at SmartOSC, and as Product Owner of an AI finance platform at ATNS, where I also run the month-end close. I graduate from Foreign Trade University in December 2026.</p>
+      <p class="who">{profile.name} · Business analyst and product owner · {profile.location}</p>
+      <h1>Finance taught me where processes break. Product work is how I fix them.</h1>
+      <p class="intro">I run the month-end close at ATNS and own the AI platform that now does most of it. I write fintech requirements at SmartOSC. In my own time I build working fintech products, starting from the rules and the numbers. I graduate from Foreign Trade University in December 2026.</p>
       <div class="cta">
-        <a class="btn" href="#work">See selected work</a>
+        <a class="btn" href="#work">See the work</a>
         <a class="btn line" href={profile.cv} download>
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10" /></svg>
           Download CV
@@ -27,21 +28,33 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
     <Intersection />
   </section>
 
+  <section class="wrap proof" aria-label="Highlights">
+    <dl>
+      <div><dt>1 week → 2 h</dt><dd>Month-end close at ATNS, as Product Owner of its AI finance platform</dd></div>
+      <div><dt>2 live products</dt><dd>Kịp and Floaty: working fintech products you can try today</dd></div>
+      <div><dt>140 of 291</dt><dd>User stories I tracked as PMO in a bank’s Salesforce CRM release at PwC</dd></div>
+      <div><dt>Top 5</dt><dd>H4TF Product Management Season 3, as team leader</dd></div>
+    </dl>
+  </section>
+
   <section class="block wrap" id="work">
-    <div class="sec-head"><h2>Selected work</h2><p>Three case studies: one concept I researched and prototyped, one product I own at work, and one AI tool I built.</p></div>
+    <div class="sec-head"><h2>Selected work</h2><p>Two products I built and run, and one I own at work. Each case study shows the problem, the decisions and what is still unproven.</p></div>
     <div class="cases">
       {work.map((w, i) => (
-        <a class={`case ${i % 2 ? 'flip' : ''}`} href={`/work/${w.slug}/`}>
+        <article class={`case ${i % 2 ? 'flip' : ''}`}>
           <div class="case-text">
-            <p class="kind">{w.kind}, {w.when}</p>
-            <h3>{w.title}</h3>
+            <p class="kind">{w.kind} · {w.when}</p>
+            <h3><a href={`/work/${w.slug}/`}>{w.title}</a></h3>
             <p class="lead">{w.lead}</p>
             <ul>{w.points.map((p) => <li>{p}</li>)}</ul>
-            <span class="more">Read the case study</span>
+            <div class="links">
+              <a class="more" href={`/work/${w.slug}/`}>Read the case study<span class="sr">: {w.title}</span></a>
+              {w.live && <a class="live" href={w.live.href} target="_blank" rel="noopener">{w.live.label}<span class="sr"> (opens {w.title} in a new tab)</span></a>}
+            </div>
           </div>
           <div class="case-pic">
-            {w.image ? (
-              <img src={w.image} alt={w.imageAlt} width={w.slug === "shotlist" ? 1400 : 1600} height={w.slug === "shotlist" ? 897 : 1060} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+            {w.shots ? (
+              <Showcase desktop={w.shots.desktop} phone={w.shots.phone} alt={w.shots.alt} eager={i === 0} />
             ) : (
               <div class="week" role="img" aria-label="Month-end close: five working days before, two hours now">
                 <div class="wk-row"><span>Before</span>{['Mon','Tue','Wed','Thu','Fri'].map((d) => <i class="full">{d}</i>)}</div>
@@ -51,17 +64,31 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
               </div>
             )}
           </div>
-        </a>
+        </article>
       ))}
     </div>
     <div class="other">
       <h3>More case studies and research</h3>
       <dl>
         {moreWork.map((m) => (
-          <div><dt>{m.title}<span>{m.note}</span></dt><dd>{m.text}</dd></div>
+          <div><dt>{m.href ? <a href={m.href}>{m.title}</a> : m.title}<span>{m.note}</span></dt><dd>{m.text}</dd></div>
         ))}
       </dl>
     </div>
+  </section>
+
+  <section class="block wrap" id="method">
+    <div class="sec-head"><h2>How I work</h2><p>The same four habits run through every project here. Each one links to where you can see it.</p></div>
+    <ol class="method">
+      {method.map((m) => (
+        <li>
+          <span class="n" aria-hidden="true">{m.n}</span>
+          <h3>{m.title}</h3>
+          <p>{m.text}</p>
+          <a href={m.proof.href}>{m.proof.label}</a>
+        </li>
+      ))}
+    </ol>
   </section>
 
   <section class="block wrap" id="about">
@@ -71,7 +98,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
       <div class="about-text measure">
         <p>Studying international economics taught me to look for the forces behind a number. Running the month-end close at ATNS showed me how much of a business still lives in manual checks and spreadsheets. When I became Product Owner of the platform that now does much of that close, I learned the other half: turning a pain I knew from the inside into requirements an engineering team can build.</p>
         <p>Today I split my week between business analysis on a fintech platform at SmartOSC and finance and product work at ATNS. The thread is the same in both: understand the process, find where time or trust leaks, and fix it with a product rather than a workaround.</p>
-        <p>I am early in my career, and I want to grow into a product manager in financial services and enterprise technology. I learn best by building: case studies, prototypes, and small models that test an idea before I trust it. Outside work I write reflective notes, mostly in Vietnamese; the ones about work end up in the <a href="/journal/">journal</a>.</p>
+        <p>I am early in my career, and I want to grow into a product manager in financial services and enterprise technology. I learn best by building. Kịp and Floaty started as questions I could not answer from a desk: what a scam victim can actually do in the first hours, and what a loan really costs once its promo rate ends. Outside work I write reflective notes, mostly in Vietnamese; the ones about work end up in the <a href="/journal/">journal</a>.</p>
       </div>
     </div>
   </section>
@@ -159,24 +186,41 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
 <style>
   .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 80px); align-items: center; padding-top: clamp(48px, 8vw, 110px); }
   .who { font-size: 15px; color: var(--mute); margin-bottom: 22px; }
-  .hero h1 { font-family: var(--serif); font-weight: 400; font-size: var(--step-4); line-height: 1.02; letter-spacing: -0.025em; max-width: 13ch; }
+  .hero h1 { font-family: var(--serif); font-weight: 400; font-size: var(--step-4); line-height: 1.02; letter-spacing: -0.025em; max-width: 15ch; }
   .intro { font-size: var(--step-1); line-height: 1.5; color: var(--ink-2); max-width: 32em; margin: 28px 0 0; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
+  .proof { margin-top: clamp(48px, 7vw, 88px); }
+  .proof dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0; padding-top: 18px; border-top: 1px solid var(--ink); }
+  .proof dt { font-family: var(--serif); font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; letter-spacing: -0.01em; }
+  .proof dd { margin: 6px 0 0; font-size: 14px; color: var(--mute); max-width: 22em; }
+
   .cases { border-top: 1px solid var(--line); }
-  .case { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 64px); align-items: center; padding: clamp(36px, 5vw, 64px) 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+  .case { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 64px); align-items: center; padding: clamp(36px, 5vw, 64px) 0; border-bottom: 1px solid var(--line); }
   .case.flip .case-text { order: 2; }
   .kind { font-size: 14px; color: var(--mute); margin-bottom: 10px; }
   .case h3 { font-family: var(--serif); font-size: var(--step-3); letter-spacing: -0.015em; margin-bottom: 14px; }
-  .case:hover h3 { color: var(--burgundy); }
+  .case h3 a { color: var(--ink); text-decoration: none; }
+  .case h3 a:hover { color: var(--burgundy); }
   .lead { color: var(--ink-2); }
-  .case ul { list-style: none; padding: 0; margin: 0 0 20px; font-size: 15px; }
+  .case ul { list-style: none; padding: 0; margin: 0 0 22px; font-size: 15px; }
   .case li { padding: 8px 0; border-top: 1px solid var(--line); }
-  .more { font-size: 15px; font-weight: 500; color: var(--navy); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
-  .case:hover .more { color: var(--burgundy); }
-  .case-pic { border-radius: 4px; overflow: hidden; background: var(--paper); }
-  .case-pic img { width: 100%; transition: transform .6s ease; }
-  .case:hover .case-pic img { transform: scale(1.012); }
+  .links { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+  .more, .live { font-size: 15px; font-weight: 500; text-decoration: none; padding: 4px 0; }
+  .more { color: var(--navy); border-bottom: 1px solid currentColor; }
+  .live { color: var(--burgundy); }
+  .live::after { content: ' ↗'; }
+  .more:hover, .live:hover { color: var(--ink); }
+  .case-pic { border-radius: 6px; overflow: hidden; }
+
+  .method { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; }
+  .method li { border-top: 1px solid var(--ink); padding-top: 16px; display: flex; flex-direction: column; }
+  .method .n { font-family: var(--serif); font-style: italic; color: var(--burgundy); font-size: 22px; }
+  .method h3 { font-family: var(--serif); font-size: 23px; line-height: 1.2; margin: 10px 0 10px; }
+  .method p { color: var(--ink-2); font-size: 15.5px; margin-bottom: 14px; flex: 1; }
+  .method a { font-size: 14.5px; font-weight: 500; }
+  .method a::after { content: ' →'; }
+
   .week { background: var(--navy); color: #dfe5ee; padding: clamp(22px, 3vw, 36px); }
   .wk-row { display: grid; grid-template-columns: 62px repeat(5, minmax(0, 1fr)); gap: 6px; align-items: center; font-size: 13px; }
   .wk-row + .wk-row { margin-top: 10px; }
@@ -191,6 +235,8 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   .other dl { margin: 0; }
   .other dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 20px; padding: 16px 0; border-top: 1px solid var(--line); font-size: 15px; }
   .other dt { font-weight: 500; }
+  .other dt a { color: var(--ink); }
+  .other dt a:hover { color: var(--burgundy); }
   .other dt span { display: block; font-weight: 400; color: var(--faint); font-size: 13.5px; margin-top: 2px; }
   .other dd { margin: 0; color: var(--ink-2); }
 
@@ -245,6 +291,10 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   .contact h2 { font-family: var(--serif); font-weight: 400; font-size: var(--step-3); letter-spacing: -0.015em; max-width: 14ch; margin-bottom: 20px; }
   .direct { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 8px; font-size: 17px; }
 
+  @media (max-width: 1000px) {
+    .method { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+    .proof dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 860px) {
     .hero, .case, .other, .about, .edu, .contact { grid-template-columns: minmax(0, 1fr); }
     .case.flip .case-text { order: 0; }
@@ -257,5 +307,8 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
     .detail { padding-right: 0; }
     .posts a { grid-template-columns: minmax(0, 1fr); }
     .posts .date { grid-row: auto; padding: 0; }
+  }
+  @media (max-width: 560px) {
+    .method { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

@@ -12,7 +12,7 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/quynh-anh-pham-945923161',
   cv: '/cv/Pham-Hoang-Quynh-Anh-CV.pdf',
   description:
-    'Quỳnh Anh is a business analyst and product owner in Hanoi working between finance, business and technology: AI finance tooling, fintech requirements and product case studies.',
+    'Quỳnh Anh is a business analyst and product owner in Hanoi. She owns an AI finance platform, works on fintech requirements, and has built two working fintech products: Kịp and Floaty.',
 };
 
 export type Job = {
@@ -113,7 +113,7 @@ export const skills = [
   {
     name: 'Business and product thinking',
     items: 'Problem framing, user research, PRDs, user stories and acceptance criteria, roadmaps, journey maps',
-    where: 'Product Owner of the ATNS finance platform; the Giờ Vàng and H4TF product cases',
+    where: 'Product Owner of the ATNS finance platform; Kịp and Floaty; the H4TF product case',
   },
   {
     name: 'Business analysis and delivery',
@@ -123,7 +123,7 @@ export const skills = [
   {
     name: 'Data and analytics',
     items: 'SQL, Python (pandas), R for panel econometrics and time series, Power BI, Excel, simple simulation',
-    where: 'Graduation thesis; Power BI reporting at ATNS; the Giờ Vàng dispersal model',
+    where: 'Graduation thesis; Power BI reporting at ATNS; the loan maths in Floaty',
   },
   {
     name: 'Finance and strategy',
@@ -133,7 +133,12 @@ export const skills = [
   {
     name: 'AI and automation',
     items: 'AI agents in finance workflows, Gemini API, prompt design, n8n workflow automation',
-    where: 'ATNS platform; Shotlist; AI QA at Tbrain.AI',
+    where: 'ATNS platform; contract reading in Floaty; Shotlist; AI QA at Tbrain.AI',
+  },
+  {
+    name: 'Shipping and quality',
+    items: 'Acceptance criteria turned into automated checks, accessibility (WCAG AA, axe), release checks, free-tier hosting (Vercel, Supabase, Cloudflare Pages)',
+    where: 'Kịp and Floaty, both live; release checks against the real close at ATNS',
   },
 ];
 
@@ -161,51 +166,91 @@ export type Work = {
   when: string;
   lead: string;
   points: string[];
-  image: string;
-  imageAlt: string;
   tags: string[];
+  live?: { href: string; label: string };
+  shots?: { desktop?: string; phone?: string; alt: string };
 };
 
+// Order = order on the home page. Kịp first: it is the flagship.
 export const work: Work[] = [
   {
-    slug: 'gio-vang',
-    title: 'Giờ Vàng',
-    kind: 'Fintech concept with a working prototype',
+    slug: 'kip',
+    title: 'Kịp',
+    kind: 'Fintech product, live demo',
     when: 'December 2026',
-    lead: 'Banks and e-wallets in Vietnam warn people well before a transfer, but very little helps victims in the hour after. I designed a closed loop from the victim’s phone to the receiving bank and built both sides.',
-    points: ['14 published scam cases coded into four insights', 'A simulation showing the victim and the bank both need to be faster', 'A four-step victim flow and a fraud-ops console'],
-    image: '/img/gv-hero.jpg',
-    imageAlt: 'Giờ Vàng prototype: a phone flow on the left and a fraud-operations queue on the right',
-    tags: ['Fintech', 'Research', 'Prototype'],
+    lead: 'A scam victim in Vietnam files one structured case, keeps the evidence and follows their own bank’s handling on a shared timeline. Bank staff work the same case in a console. I read the banking association’s process first, then designed the product around it.',
+    points: [
+      'Built around the Vietnam Banks Association’s reporting process (Decision 71)',
+      'Customer app and bank console on one case timeline',
+      'Two PM review rounds found 8 gaps; all fixed and shipped',
+    ],
+    tags: ['Fintech', 'B2B2C', 'Working product'],
+    live: { href: 'https://kip-navy.vercel.app', label: 'Try the live demo' },
+    shots: { desktop: '/img/kip-queue.webp', phone: '/img/kip-case.webp', alt: 'Kịp: the bank console’s case queue, with the customer’s case timeline on a phone' },
   },
   {
     slug: 'intelligent-finance-platform',
     title: 'Intelligent Finance Platform',
     kind: 'Shipped at ATNS InfoTech',
     when: 'live since October 2025',
-    lead: 'An internal platform with 7 AI agents for invoices, bank reconciliation and expense checks. I am its Product Owner and one of its daily users.',
-    points: ['Month-end close from about a week to 2 hours', 'Management reports from a day to about 2 hours', 'Why invoice capture came first, and what broke along the way'],
-    image: '',
-    imageAlt: '',
+    lead: 'An internal platform with 7 AI agents for invoices, bank reconciliation and expense checks. I am its Product Owner and, as Financial Controller, one of its users every month.',
+    points: [
+      'Month-end close from about a week to 2 hours',
+      'Management reports from a day to about 2 hours',
+      'Why invoice capture came first, and what broke along the way',
+    ],
     tags: ['AI', 'Finance', 'Product ownership'],
   },
   {
-    slug: 'shotlist',
-    title: 'Shotlist',
-    kind: 'AI product prototype',
+    slug: 'floaty',
+    title: 'Floaty',
+    kind: 'Consumer finance app, live',
     when: 'December 2026',
-    lead: 'A tool that turns a product brief into three video ad concepts, nine hooks to test, a timed storyboard and prompts for video models, with rule-based checks on every AI output.',
-    points: ['Plan first, generate later', 'Deterministic checks on top of the language model', 'Hooks framed as an A/B test, not a single answer'],
-    image: '/img/shotlist.jpg',
-    imageAlt: 'Shotlist: a brief form beside three ad concepts and a storyboard',
-    tags: ['AI', 'Growth', 'Prototype'],
+    lead: 'Most home and car loans in Vietnam start on a low promo rate, then float. Floaty shows a borrower what they will pay after the promo ends, and whether paying down or switching banks is worth it.',
+    points: [
+      'Deterministic loan maths, checked against an independent reference in 6 cases',
+      'AI reads a contract photo, but nothing is used until the user confirms it',
+      'No account, no bank connection: data stays on the phone',
+    ],
+    tags: ['Fintech', 'Consumer', 'Working product'],
+    live: { href: 'https://floaty-ibow.vercel.app/#/mau', label: 'Try it with sample data' },
+    shots: { phone: '/img/fl-loan.webp', alt: 'Floaty on a phone: a sample home loan showing the payment after the promo period ends' },
   },
 ];
 
 export const moreWork = [
+  { title: 'Shotlist', note: 'AI prototype, one day, 2026', text: 'Turns a product brief into three video ad concepts, nine hooks to test and checked prompts for video models.', href: '/work/shotlist/' },
   { title: 'House Credit Vietnam product case', note: 'AIESEC H4TF, team leader, top 5, 2026', text: 'Reframed a lending complaint as a decision-confidence problem through user research, then designed a Customer, System, AI and Human workflow in BPMN with a 5-phase, $220K rollout plan.' },
   { title: 'MoMo Talent CreditTech case', note: '2026', text: 'A full product case defending a 20–35% annual consumer loan rate, with PM structure and BPMN process diagrams.' },
   { title: 'Determinants of Vietnam’s pharmaceutical imports', note: 'Graduation thesis, FTU, 2026', text: 'A gravity-model panel of 649 observations across 59 exporting countries, estimated with PPML and fixed effects and tested with 13 robustness checks in R.' },
   { title: 'Economic uncertainty and food security in Vietnam', note: 'Student research, consolation prize, 2026', text: 'A monthly 2008–2023 series with a PCA-based digitalisation index, estimated with ARDL models.' },
   { title: 'Retail fulfilment BI analysis', note: 'Independent project', text: 'Found a warehouse-level fulfilment anomaly through SQL root-cause analysis of a synthetic 6,000-order dataset across 4 regions and 3 warehouses.' },
+] as { title: string; note: string; text: string; href?: string }[];
+
+// How I work: one method, each step backed by something on this site.
+export const method = [
+  {
+    n: '01',
+    title: 'Read the rules and the numbers first',
+    text: 'Before designing Kịp I read the banking association’s scam-reporting process in full. It changed the product: the report goes through the victim’s own bank, so that is who Kịp is built for.',
+    proof: { label: 'Kịp: the problem', href: '/work/kip/#problem' },
+  },
+  {
+    n: '02',
+    title: 'Decide what not to build',
+    text: 'Floaty has no account, no bank connection and no lending. That one choice kept privacy, cost and regulation simple at the same time.',
+    proof: { label: 'Floaty: scope', href: '/work/floaty/#scope' },
+  },
+  {
+    n: '03',
+    title: 'Ship something people can use',
+    text: 'Both products are live and free to run. At ATNS, every feature is checked against a real month-end close before release, not only test data.',
+    proof: { label: 'ATNS: approach', href: '/work/intelligent-finance-platform/#approach' },
+  },
+  {
+    n: '04',
+    title: 'Review it as a PM, not as its maker',
+    text: 'After each first version I list the gaps a user or a bank would hit, rank them by business impact, and fix the top ones. In Kịp that found a KPI that looked better than reality.',
+    proof: { label: 'Kịp: PM reviews', href: '/work/kip/#reviews' },
+  },
 ];
