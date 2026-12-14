@@ -16,8 +16,10 @@ interface Props {
   toc: { id: string; label: string }[];
   imageW?: number;
   imageH?: number;
+  live?: { href: string; label: string };
 }
-const { title, seoTitle, description, lede, facts, image, imageAlt = '', caption, prev, next, toc, imageW = 1600, imageH = 1060 } = Astro.props;
+const { title, seoTitle, description, lede, facts, image, imageAlt = '', caption, prev, next, toc, imageW = 1600, imageH = 1060, live } = Astro.props;
+const hasHero = Astro.slots.has('hero');
 ---
 <Base title={seoTitle} description={description} image={image || '/og.png'} type="article" current="work">
   <article class="cs">
@@ -25,10 +27,12 @@ const { title, seoTitle, description, lede, facts, image, imageAlt = '', caption
       <a class="back" href="/#work">All work</a>
       <h1>{title}</h1>
       <p class="lede">{lede}</p>
+      {live && <p class="cs-live"><a class="btn" href={live.href} target="_blank" rel="noopener">{live.label} ↗<span class="sr"> (opens in a new tab)</span></a></p>}
       <dl class="facts">
         {facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
       </dl>
     </header>
+    {hasHero && <div class="wrap hero-fig"><slot name="hero" /></div>}
     {image && (
       <figure class="wrap hero-fig">
         <img src={image} alt={imageAlt} width={imageW} height={imageH} />
@@ -58,6 +62,7 @@ const { title, seoTitle, description, lede, facts, image, imageAlt = '', caption
   .cs-head .back:hover { color: var(--burgundy); }
   .cs-head h1 { font-family: var(--serif); font-weight: 400; font-size: var(--step-4); letter-spacing: -0.025em; line-height: 1.02; max-width: 16ch; margin-top: 22px; }
   .cs-head .lede { font-size: var(--step-1); line-height: 1.5; color: var(--ink-2); max-width: 36em; margin: 26px 0 0; }
+  .cs-live { margin: 28px 0 0; }
   .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 40px 0 0; padding-top: 18px; border-top: 1px solid var(--ink); }
   .facts dt { font-size: 13px; color: var(--faint); margin-bottom: 4px; }
   .facts dd { margin: 0; font-size: 15px; }
@@ -114,6 +119,13 @@ const { title, seoTitle, description, lede, facts, image, imageAlt = '', caption
 </style>
 
 <script>
+  // Wide tables scroll sideways on phones: make each one reachable by keyboard and named for screen readers.
+  document.querySelectorAll<HTMLElement>('.tablewrap').forEach((el) => {
+    el.tabIndex = 0;
+    el.setAttribute('role', 'region');
+    const h = el.closest('section')?.querySelector('h2');
+    el.setAttribute('aria-label', `Table: ${h?.textContent ?? 'details'}`);
+  });
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
   const io = new IntersectionObserver((entries) => {
     for (const en of entries) {

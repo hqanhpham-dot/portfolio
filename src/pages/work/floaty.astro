@@ -1,0 +1,143 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import Showcase from '../../components/Showcase.astro';
+
+const toc = [
+  { id: 'problem', label: 'Problem' },
+  { id: 'users', label: 'Users' },
+  { id: 'scope', label: 'What I chose not to build' },
+  { id: 'solution', label: 'Solution' },
+  { id: 'numbers', label: 'Getting the numbers right' },
+  { id: 'process', label: 'Process' },
+  { id: 'measure', label: 'How I would measure it' },
+  { id: 'open', label: 'Still open' },
+  { id: 'lessons', label: 'Lessons' },
+];
+
+const rounds = [
+  ['MVP', 'Calculator, loan screens, AI contract reading', 'Prove the core question can be answered'],
+  ['Sprint 1', '8 calculation fixes: comparison start period, rates by effective date, empty fields no longer read as 0%', 'An audit found the tool could be confidently wrong'],
+  ['Sprints 2–3', 'Plainer copy, payment tracking, extra-principal simulator, printable report', 'Move from a one-off calculator to something used monthly'],
+  ['Audit 2 and launch', 'Overdue reminders, import checks, installable app, monthly check-in', 'Make it safe to rely on'],
+  ['PM review', 'Every screen uses the rate the user recorded for the promo end; a clear rule for which period “pay down” starts from', 'Two screens disagreed at the exact moment users need Floaty most'],
+];
+---
+<CaseStudy
+  title="Floaty: knowing what your loan costs after the teaser rate ends"
+  seoTitle="Floaty case study"
+  description="Floaty is a free web app for Vietnamese home and car borrowers: what you will pay after the promo rate ends, and whether paying down or switching banks is worth it."
+  lede="Most home and car loans in Vietnam start with a low fixed promo rate for 6 to 24 months, then float. The information to see the jump coming is in the contract, spread across clauses most people never put together. Floaty puts it together."
+  facts={[
+    { k: 'My role', v: 'Solo: product owner, designer and builder' },
+    { k: 'When', v: '10–14 December 2026' },
+    { k: 'Status', v: 'Live, free to use, installable on a phone' },
+    { k: 'Stack', v: 'React, TypeScript, one Vercel function for AI. No database' },
+  ]}
+  live={{ href: 'https://floaty-ibow.vercel.app/#/mau', label: 'Try it with sample data' }}
+  prev={{ href: '/work/intelligent-finance-platform/', title: 'Intelligent Finance Platform' }}
+  next={{ href: '/work/kip/', title: 'Kịp' }}
+  toc={toc}
+>
+  <div slot="hero" class="fl-hero">
+    <Showcase phone="/img/fl-home.webp" alt="Floaty overview: next payment, payments in the next 30 days and estimated balance" eager />
+    <Showcase phone="/img/fl-loan.webp" alt="A sample home loan: the first payment after the promo ends, estimated at 19.4 million đồng" eager />
+    <Showcase phone="/img/fl-scenario.webp" alt="Rate scenarios: the monthly payment at the recorded rate and two points higher" eager />
+  </div>
+
+  <section id="problem">
+    <h2>Problem</h2>
+    <p>In 2026, floating rates after the promo period rose 2 to 3 points. Borrowers told the press the jump caught them out: a Hà Nội family with a 1.8 billion ₫ mortgage at about 6% for 18 months was told it would move to 11–12%, just as household income fell from 55 to 35 million a month. A car buyer in TP.HCM saw 8.2% become 18% after year one.</p>
+    <p class="pullq">A borrower near the end of a promo period cannot easily answer: what will I pay each month after this, and is paying down or switching banks worth it?</p>
+    <p>The answer depends on clauses that sit pages apart: base rate, margin, reset period, floor, prepayment fees and insurance conditions.</p>
+  </section>
+
+  <section id="users">
+    <h2>Users</h2>
+    <p>People in Vietnam with an existing home or car loan who are close to the end of the promo period. Both personas come from press stories, not interviews, and that is the main open risk.</p>
+  </section>
+
+  <section id="scope">
+    <h2>What I chose not to build</h2>
+    <div class="pairs">
+      <div><h3>No bank connection, no account</h3><p>Trust is the product. Everything stays in the browser, and the backup is a file the user owns.</p></div>
+      <div><h3>No lending, referrals or advice</h3><p>Floaty is a calculator and organiser. That keeps it clear of lending and advice regulation and of conflicts of interest.</p></div>
+      <div><h3>No push notifications</h3><p>Reminders go into the phone’s own calendar as .ics files, so nothing needs a server.</p></div>
+      <div><h3>No invented numbers</h3><p>If the margin or base rate is unknown, Floaty shows “not known yet” and turns the gap into a question to ask the bank.</p></div>
+    </div>
+  </section>
+
+  <section id="solution">
+    <h2>Solution</h2>
+    <ol>
+      <li><strong>Enter a loan three ways:</strong> six numbers in about a minute, a full six-step form, or a photo of the contract read by AI. Each AI-read field shows the text it came from and is not used until the user confirms it.</li>
+      <li><strong>Overview:</strong> next payment, payments in the next 30 days, estimated balance, which loans change rate soon, and a short to-do list.</li>
+      <li><strong>Before the rate changes:</strong> try +1, +2 or +4 points, record the new rate the bank announces, see a schedule split into principal and interest.</li>
+      <li><strong>Decide:</strong> keep, pay down or switch banks with fees and insurance counted, plus a side-by-side offer comparison.</li>
+      <li><strong>Each month:</strong> record actual payments and compare them with the estimate.</li>
+      <li><strong>Take it to the bank:</strong> a printable summary and a list of contract questions still unanswered.</li>
+    </ol>
+    <div class="phones2">
+      <figure><img src="/img/fl-compare.webp" alt="Keep, pay down or switch banks: the comparison form pre-filled with the recorded 12% rate" width="560" height="1106" loading="lazy" decoding="async" /><figcaption>Keep, pay down or switch, pre-filled with the rate the user recorded</figcaption></figure>
+      <figure><img src="/img/fl-month.webp" alt="Monthly check-in screen" width="560" height="1106" loading="lazy" decoding="async" /><figcaption>A monthly check-in turns a one-off calculation into a habit</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <h2>Getting the numbers right</h2>
+    <p>The calculation engine is deterministic and never goes through AI. Interest is balance × annual rate × actual days ÷ 365, rounded to the đồng; annuity payments are recomputed when the rate changes. Every figure is labelled as an estimate, because banks differ in rounding and day count.</p>
+    <div class="figures">
+      <div><b>158</b><span>unit tests on the loan maths and screens</span></div>
+      <div><b>6</b><span>cases checked against an independently written reference calculator</span></div>
+      <div><b>0 ₫</b><span>running cost a month, with no API key in the browser</span></div>
+    </div>
+    <p class="note">The reference cases cover equal principal, annuity, multi-tier promo, a day-31 disbursement, a mid-loan rate change and a partial prepayment with fees. A browser test runs the whole journey on every change, including AI errors, offline use and 360 px screens.</p>
+  </section>
+
+  <section id="process">
+    <h2>Process</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Round</th><th>What changed</th><th>Why</th></tr></thead>
+      <tbody>{rounds.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
+    </table></div>
+    <p>The PM review is the clearest example of the job. A user who had already written down the bank’s new rate opened “Keep, pay down or switch?” and got an empty field with an error, while the loan page showed the right post-promo payment. The fix was one shared rule applied to seven screens, plus a regression test on the sample data.</p>
+  </section>
+
+  <section id="measure">
+    <h2>How I would measure it</h2>
+    <p>There is no usage data yet. Floaty records a few events only in the user’s own browser and sends nothing. With real users I would track:</p>
+    <ul>
+      <li><strong>Activation:</strong> share of new loans with all six core numbers confirmed in the first session.</li>
+      <li><strong>Core value:</strong> share of loans in promo with a recorded post-promo rate before the promo ends.</li>
+      <li><strong>Habit:</strong> monthly check-ins completed per active loan.</li>
+      <li><strong>Trust:</strong> share of AI-read fields the user corrects.</li>
+    </ul>
+  </section>
+
+  <section id="open">
+    <h2>Still open</h2>
+    <ul>
+      <li><strong>No real users yet.</strong> Next: five moderated sessions with borrowers whose promo ends within six months, on their own phones.</li>
+      <li><strong>Base rates are entered by hand.</strong> There is no free, stable public source, and I chose not to scrape or guess.</li>
+      <li><strong>Photo reading is slow:</strong> 14 to 29 seconds a page on the free AI tier. The waiting screen says so.</li>
+    </ul>
+  </section>
+
+  <section id="lessons">
+    <h2>Lessons</h2>
+    <div class="pairs">
+      <div><h3>“Not known yet” is a feature</h3><p>In money tools, a confident wrong number does more damage than a visible gap.</p></div>
+      <div><h3>Consistency beats any single screen</h3><p>The worst bug was two correct screens using different rules.</p></div>
+      <div><h3>Tight scope solves three problems at once</h3><p>Staying a calculator and organiser made privacy, cost and regulation simple together.</p></div>
+    </div>
+    <p class="note">Sources for the borrower stories: Báo Đầu Tư (29 Nov 2026), CafeF (8 and 28 Oct 2026), Tiền Phong (8 Oct 2026). Code: <a href="https://github.com/hqanhpham-dot/floaty" target="_blank" rel="noopener">github.com/hqanhpham-dot/floaty</a>.</p>
+  </section>
+</CaseStudy>
+
+<style>
+  .fl-hero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .fl-hero :global(.solo .phone) { width: 70%; }
+  .phones2 { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); gap: 24px; margin: 28px 0; }
+  .phones2 figure { margin: 0; }
+  .phones2 img { border: 5px solid var(--ink); border-radius: 22px; }
+  @media (max-width: 760px) { .fl-hero { grid-template-columns: minmax(0, 1fr); } .fl-hero > :nth-child(n+2) { display: none; } }
+</style>
