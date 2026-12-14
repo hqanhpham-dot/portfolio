@@ -17,14 +17,16 @@ interface Props {
   imageW?: number;
   imageH?: number;
   live?: { href: string; label: string };
+  status?: { label: string; tone: 'shipped' | 'demo' | 'proto' };
 }
-const { title, seoTitle, description, lede, facts, image, imageAlt = '', caption, prev, next, toc, imageW = 1600, imageH = 1060, live } = Astro.props;
+const { title, seoTitle, description, lede, facts, image, imageAlt = '', caption, prev, next, toc, imageW = 1600, imageH = 1060, live, status } = Astro.props;
 const hasHero = Astro.slots.has('hero');
 ---
 <Base title={seoTitle} description={description} image={image || '/og.png'} type="article" current="work">
   <article class="cs">
     <header class="wrap cs-head">
       <a class="back" href="/#work">All work</a>
+      {status && <p class="cs-status"><span class={`status-chip ${status.tone}`}>{status.label}</span></p>}
       <h1>{title}</h1>
       <p class="lede">{lede}</p>
       {live && <p class="cs-live"><a class="btn" href={live.href} target="_blank" rel="noopener">{live.label} ↗<span class="sr"> (opens in a new tab)</span></a></p>}
@@ -40,6 +42,10 @@ const hasHero = Astro.slots.has('hero');
       </figure>
     )}
     <div class="wrap cs-body">
+      <details class="toc-m">
+        <summary>On this page</summary>
+        <ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>
+      </details>
       <nav class="toc" aria-label="On this page">
         <p>On this page</p>
         <ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>
@@ -63,6 +69,8 @@ const hasHero = Astro.slots.has('hero');
   .cs-head h1 { font-family: var(--serif); font-weight: 400; font-size: var(--step-4); letter-spacing: -0.025em; line-height: 1.02; max-width: 16ch; margin-top: 22px; }
   .cs-head .lede { font-size: var(--step-1); line-height: 1.5; color: var(--ink-2); max-width: 36em; margin: 26px 0 0; }
   .cs-live { margin: 28px 0 0; }
+  .cs-status { margin: 22px 0 -8px; }
+  .toc-m { display: none; }
   .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 40px 0 0; padding-top: 18px; border-top: 1px solid var(--ink); }
   .facts dt { font-size: 13px; color: var(--faint); margin-bottom: 4px; }
   .facts dd { margin: 0; font-size: 15px; }
@@ -113,18 +121,39 @@ const hasHero = Astro.slots.has('hero');
   @media (max-width: 960px) {
     .cs-body { grid-template-columns: minmax(0, 1fr); }
     .toc { display: none; }
+    .toc-m { display: block; position: sticky; top: 68px; z-index: 5; background: var(--ivory); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: -24px calc(-1 * var(--gutter)) 24px; padding: 0 var(--gutter); }
+    .toc-m summary { cursor: pointer; padding: 12px 0; font-size: 15px; font-weight: 500; color: var(--ink); }
+    .toc-m ol { list-style: none; margin: 0; padding: 0 0 12px; columns: 2; column-gap: 20px; font-size: 15px; }
+    .toc-m a { display: block; padding: 6px 0; color: var(--navy); text-decoration: none; }
     .facts, .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .pairs div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  }
+  @media print {
+    .site-head, .toc, .toc-m, .pager, .cs-live, footer, .textver summary { display: none !important; }
+    .textver[open] ol, .textver ol { display: block; }
+    body { background: #fff; font-size: 11pt; }
+    .cs-body { display: block; margin-top: 16px; }
+    .content > section { break-inside: auto; padding-bottom: 18px; }
+    .flow-fig, figure, table { break-inside: avoid; }
+    .flow-scroll { overflow: visible; border: 0; }
+    .flow-scroll svg { min-width: 0 !important; }
+    a { color: inherit; }
   }
 </style>
 
 <script>
   // Wide tables scroll sideways on phones: make each one reachable by keyboard and named for screen readers.
-  document.querySelectorAll<HTMLElement>('.tablewrap').forEach((el) => {
+  // The label comes from the nearest heading above the table, and stays unique on the page.
+  const used = new Map<string, number>();
+  document.querySelectorAll<HTMLElement>('.content .tablewrap').forEach((el) => {
     el.tabIndex = 0;
     el.setAttribute('role', 'region');
-    const h = el.closest('section')?.querySelector('h2');
-    el.setAttribute('aria-label', `Table: ${h?.textContent ?? 'details'}`);
+    let h: Element | null = el.previousElementSibling;
+    while (h && !/^H[23]$/.test(h.tagName)) h = h.previousElementSibling;
+    const name = (h ?? el.closest('section')?.querySelector('h2'))?.textContent ?? 'details';
+    const n = (used.get(name) ?? 0) + 1;
+    used.set(name, n);
+    el.setAttribute('aria-label', `Table: ${name}${n > 1 ? ` (${n})` : ''}`);
   });
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
   const io = new IntersectionObserver((entries) => {
@@ -134,4 +163,7 @@ const hasHero = Astro.slots.has('hero');
     }
   }, { rootMargin: '-30% 0px -65% 0px' });
   links.forEach((a) => { const el = document.querySelector(a.getAttribute('href')!); if (el) io.observe(el); });
+  // The phone table of contents closes after a jump, so it does not cover the section.
+  const tocm = document.querySelector<HTMLDetailsElement>('.toc-m');
+  tocm?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { tocm.open = false; }));
 </script>

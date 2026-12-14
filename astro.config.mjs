@@ -9,4 +9,6 @@ export default defineConfig({
   integrations: [mdx(), sitemap()],
   build: { format: 'directory' },
   trailingSlash: 'ignore',
+  // Content-Security-Policy as a <meta> tag, with hashes for every inline script and style Astro emits.
+  security: { csp: true },
 });
