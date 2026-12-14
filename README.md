@@ -82,5 +82,5 @@ The site has no contact form on purpose: a form on a free relay service can fail
 
 ## Known limitations
 
-- Kịp and Floaty are separate apps hosted on Vercel; the case studies link to them and show screenshots stored in `public/img/`.
+- Kip and Floaty are separate apps hosted on Vercel; the case studies link to them and show screenshots stored in `public/img/`.
 - The Shotlist live generator is not hosted here, because it needs a server-side API key; the case study shows screenshots.
