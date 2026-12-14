@@ -12,7 +12,7 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/quynh-anh-pham-945923161',
   cv: '/cv/Pham-Hoang-Quynh-Anh-CV.pdf',
   description:
-    'Quỳnh Anh is a business analyst and product owner in Hanoi, working on finance processes, fintech requirements and two small fintech products, Kịp and Floaty.',
+    'Quỳnh Anh is a business analyst and product owner in Hanoi, working on finance processes, fintech requirements and two small fintech products, Kip and Floaty.',
 };
 
 export type Job = {
@@ -113,7 +113,7 @@ export const skills = [
   {
     name: 'Business and product thinking',
     items: 'Problem framing, user research, PRDs, user stories and acceptance criteria, roadmaps, journey maps',
-    where: 'Product Owner of the ATNS finance platform; Kịp and Floaty; the H4TF product case',
+    where: 'Product Owner of the ATNS finance platform; Kip and Floaty; the H4TF product case',
   },
   {
     name: 'Business analysis and delivery',
@@ -138,7 +138,7 @@ export const skills = [
   {
     name: 'Shipping and quality',
     items: 'Acceptance criteria turned into automated checks, accessibility (WCAG AA, axe), release checks, free-tier hosting (Vercel, Supabase, Cloudflare Pages)',
-    where: 'Kịp and Floaty, both live; release checks against the real close at ATNS',
+    where: 'Kip and Floaty, both live; release checks against the real close at ATNS',
   },
 ];
 
@@ -171,11 +171,11 @@ export type Work = {
   shots?: { desktop?: string; phone?: string; alt: string };
 };
 
-// Order = order on the home page. Kịp first: it is the flagship.
+// Order = order on the home page. Kip first: it is the flagship.
 export const work: Work[] = [
   {
     slug: 'kip',
-    title: 'Kịp',
+    title: 'Kip',
     kind: 'Personal project, working demo',
     when: 'December 2026',
     lead: 'A demo for people in Vietnam who have just sent money to a scammer. They file one structured report to their own bank and can follow its progress, while bank staff handle the same case in a separate view. The design follows the Vietnam Banks Association’s reporting process.',
@@ -186,7 +186,7 @@ export const work: Work[] = [
     ],
     tags: ['Fintech', 'B2B2C', 'Working product'],
     live: { href: 'https://kip-navy.vercel.app', label: 'Try the live demo' },
-    shots: { desktop: '/img/kip-queue.webp', phone: '/img/kip-case.webp', alt: 'Kịp: the bank console’s case queue, with the customer’s case timeline on a phone' },
+    shots: { desktop: '/img/kip-queue.webp', phone: '/img/kip-case.webp', alt: 'Kip: the bank console’s case queue, with the customer’s case timeline on a phone' },
   },
   {
     slug: 'intelligent-finance-platform',
@@ -232,8 +232,8 @@ export const method = [
   {
     n: '01',
     title: 'Start from the rules and the data',
-    text: 'Before designing Kịp, I read the banking association’s scam-reporting process. It showed that the report goes through the victim’s own bank, which changed who the product is for.',
-    proof: { label: 'Kịp: the problem', href: '/work/kip/#problem' },
+    text: 'Before designing Kip, I read the banking association’s scam-reporting process. It showed that the report goes through the victim’s own bank, which changed who the product is for.',
+    proof: { label: 'Kip: the problem', href: '/work/kip/#problem' },
   },
   {
     n: '02',
@@ -250,7 +250,7 @@ export const method = [
   {
     n: '04',
     title: 'Review the first version',
-    text: 'After a first version, I list the problems a user would run into and fix the most important ones first. In Kịp, this found a KPI that was counting the wrong cases.',
-    proof: { label: 'Kịp: PM reviews', href: '/work/kip/#reviews' },
+    text: 'After a first version, I list the problems a user would run into and fix the most important ones first. In Kip, this found a KPI that was counting the wrong cases.',
+    proof: { label: 'Kip: PM reviews', href: '/work/kip/#reviews' },
   },
 ];
