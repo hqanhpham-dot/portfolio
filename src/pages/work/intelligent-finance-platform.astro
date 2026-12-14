@@ -14,8 +14,8 @@ const toc = [
 <CaseStudy
   title="Intelligent Finance Platform: shortening the month-end close"
   seoTitle="Intelligent Finance Platform case study"
-  description="How an internal AI finance platform took month-end close at ATNS InfoTech from about a week to two hours, told by its Product Owner and daily user."
-  lede="At ATNS InfoTech I work as Financial Controller and as Product Owner of our internal AI finance platform. I use the platform every month and help decide what it should do next. Since it went live, the month-end close has gone from about a week to about two hours."
+  description="How an internal AI finance platform took month-end close at ATNS InfoTech from about a week to two or three hours, told by its Product Owner, who also uses it every month."
+  lede="At ATNS InfoTech I work as Financial Controller and as Product Owner of our internal AI finance platform. I use the platform every month and help decide what it should do next. Since it went live, the month-end close has gone from about a week to two or three hours."
   facts={[
     { k: 'My role', v: 'Product Owner and Financial Controller, with the engineering team' },
     { k: 'When', v: 'October 2025 to now, remote' },
@@ -29,9 +29,9 @@ const toc = [
   <section id="context">
     <h2>Context</h2>
     <p>ATNS InfoTech is a technology services company. Its finance work runs through a small team, and I joined as a junior Financial Controller, responsible among other things for the month-end close and management reporting.</p>
-    <div class="week" role="img" aria-label="Before: close took five working days. Now: about two hours of one day.">
+    <div class="week" role="img" aria-label="Before: close took five working days. Now: two to three hours of one day.">
       <div class="wk-row"><span>Before</span><i class="full">Mon</i><i class="full">Tue</i><i class="full">Wed</i><i class="full">Thu</i><i class="full">Fri</i></div>
-      <div class="wk-row"><span>Now</span><i class="part">2 h</i><i></i><i></i><i></i><i></i></div>
+      <div class="wk-row"><span>Now</span><i class="part">2–3 h</i><i></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
@@ -59,6 +59,7 @@ const toc = [
     <h2>Approach</h2>
     <h3>Start where errors begin</h3>
     <p>Invoices feed everything after them: matching against the bank, the expense checks and the P&amp;L. A mistake in an invoice line travels through every later step, so the Invoice Capture agent came first, and the other agents build on its output.</p>
+    <p>The more visible option would have been to start with management reporting, since that is what leadership sees. I chose to fix the inputs first: a faster report built on unreliable invoice data would only move the errors to a more visible place. The trade-off was that management waited longer for the dashboards.</p>
     <div class="flow" aria-label="Simplified flow of the close today">
       <span class="ai">Invoice capture</span><span class="ar" aria-hidden="true"></span><span class="ai">Bank reconciliation</span><span class="ar" aria-hidden="true"></span><span class="ai">Expense audit</span><span class="ar" aria-hidden="true"></span><span>P&amp;L</span><span class="ar" aria-hidden="true"></span><span>Dashboard for the CEO</span>
     </div>
@@ -75,10 +76,11 @@ const toc = [
   <section id="results">
     <h2>Results</h2>
     <div class="figures">
-      <div><b>1 week → 2 h</b><span>month-end close, about 95% less time</span></div>
+      <div><b>1 week → 2–3 h</b><span>month-end close, roughly 93–95% less time</span></div>
       <div><b>1 day → 2 h</b><span>management report preparation, about 75% less</span></div>
-      <div><b>7</b><span>AI agents in the platform</span></div>
+      <div><b>~94%</b><span>of AI outputs correct, so each close is still reviewed by a person</span></div>
     </div>
+    <p class="note">How these were measured: the close used to take about a working week of the finance team’s time; with the platform, the same work now takes two to three hours. These are working-time estimates from running the close each month, not a formal time study. The accuracy figure is the share of AI outputs that needed no correction during review.</p>
   </section>
 
   <section id="lessons">
@@ -87,7 +89,7 @@ const toc = [
       <div><h3>People did not trust the AI at first</h3><p>Even when the output was right, the team kept checking everything by hand, which ate into the time saved. Accuracy alone does not create trust: people need to see why the AI decided something and which items actually need their attention.</p></div>
       <div><h3>Matching broke on messy names</h3><p>Bank reconciliation failed when the description on a bank transaction did not match the name on the invoice. Real bank data is messier than test data, so matching cannot rely on names alone.</p></div>
     </div>
-    <p>Next, I want each value the AI extracts to sit beside its source document, with only low-confidence items sent for review, and to track how often people override the AI as a product metric next to close time.</p>
+    <p>With accuracy around 94%, a full manual review is still needed. The next step I would propose is to show each extracted value beside its source document and send only low-confidence items for review, so the remaining time goes where errors are likely. I would track the correction rate as a product metric next to close time.</p>
   </section>
 </CaseStudy>
 
