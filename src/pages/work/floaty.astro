@@ -1,17 +1,51 @@
 ---
 import CaseStudy from '../../layouts/CaseStudy.astro';
 import Showcase from '../../components/Showcase.astro';
+import Flow from '../../components/Flow.astro';
 
 const toc = [
   { id: 'problem', label: 'Problem' },
   { id: 'users', label: 'Users' },
   { id: 'scope', label: 'What I chose not to build' },
+  { id: 'alternatives', label: 'Alternatives' },
   { id: 'solution', label: 'Solution' },
-  { id: 'numbers', label: 'Getting the numbers right' },
-  { id: 'process', label: 'Process' },
-  { id: 'measure', label: 'How I would measure it' },
+  { id: 'architecture', label: 'Architecture and data flow' },
+  { id: 'ai', label: 'What AI does, what code does' },
+  { id: 'reliability', label: 'When things fail' },
+  { id: 'numbers', label: 'Calculation accuracy' },
+  { id: 'process', label: 'Process and priorities' },
+  { id: 'measure', label: 'Metrics and validation plan' },
   { id: 'open', label: 'Still open' },
   { id: 'lessons', label: 'Lessons' },
+];
+
+const split = [
+  ['Read the contract photo', 'Suggests up to 12 fields, each with the exact text it relied on', 'Sends the photo only when the user chooses to scan'],
+  ['Check the suggestions', '–', 'Drops any value with the wrong type or outside a set range'],
+  ['Accept a value', '–', 'Nothing is used until the user confirms or edits each field'],
+  ['Rate after the promo ends', 'Never guesses it', 'Uses the rate the user records from the bank; otherwise shows “not known yet”'],
+  ['Interest, schedule, scenarios, prepay and refinance', '–', 'Deterministic code only, the same answer every time'],
+  ['Personal information', 'Told to ignore names, ID and account numbers', 'Has no field for them'],
+];
+
+const failures = [
+  ['AI reading not configured', 'The app says photo reading is unavailable; manual entry and sample data still work'],
+  ['Request not sent from Floaty’s own page', 'Rejected before reaching the AI service'],
+  ['Photo too large or not JPEG, PNG or WebP', 'Rejected before reaching the AI service'],
+  ['More than 10 reads in 10 minutes from one address', 'Asked to wait, with the number of seconds (a soft limit, kept per server instance)'],
+  ['AI model renamed or overloaded', 'Tries the next model in a fixed list'],
+  ['Free AI quota used up', 'Told it is temporary, not a problem with the photo'],
+  ['AI returns something that is not valid JSON', 'Nothing is filled in; the user can try again or type the values'],
+  ['No answer after 45 seconds', 'The request is stopped and the user is told'],
+];
+
+const priorities = [
+  ['P0', 'One rule for the post-promo rate on every screen', 'The moment the promo ends is when users need Floaty most; screens must agree', 'Shipped'],
+  ['P0', 'Fix the AI model name and add a fallback model', 'The most distinctive feature must work on the live site and stay free', 'Shipped'],
+  ['P0', 'Readable loan summary on phones, correct first post-promo date', 'The summary is what a user takes to the bank', 'Shipped'],
+  ['P1', 'Test with real borrowers on their own phones', 'Every persona is still a hypothesis from the press', 'Not done yet'],
+  ['P1', 'A shared, free store for the AI rate limit', 'The current limit resets when the server restarts', 'Not built'],
+  ['P2', 'Automatic base-rate updates per bank', 'Less typing for users', 'Not built: no free, stable public source'],
 ];
 
 const rounds = [
@@ -28,15 +62,16 @@ const rounds = [
   description="Floaty is a free web app for Vietnamese home and car borrowers: what you will pay after the promo rate ends, and whether paying down or switching banks is worth it."
   lede="Many home and car loans in Vietnam start with a low fixed rate for 6 to 24 months and then float. The information needed to estimate the new payment is in the contract, but it is spread across several clauses. Floaty brings it together in one place."
   facts={[
-    { k: 'My role', v: 'Solo: product owner, designer and builder' },
+    { k: 'My role', v: 'Solo: product decisions, requirements and design; I also built it' },
     { k: 'When', v: '10–14 December 2026' },
-    { k: 'Status', v: 'Working app, free to use, can be installed on a phone' },
+    { k: 'Status', v: 'Public working app, free, installable on a phone. No usage data collected' },
     { k: 'Stack', v: 'React, TypeScript, one Vercel function for AI. No database' },
   ]}
   live={{ href: 'https://floaty-ibow.vercel.app/#/mau', label: 'Try it with sample data' }}
   prev={{ href: '/work/intelligent-finance-platform/', title: 'Intelligent Finance Platform' }}
   next={{ href: '/work/kip/', title: 'Kip' }}
   toc={toc}
+  status={{ label: 'Public working app · no tracked users yet', tone: 'demo' }}
 >
   <div slot="hero" class="fl-hero">
     <Showcase phone="/img/fl-home.webp" alt="Floaty overview: next payment, payments in the next 30 days and estimated balance" eager />
@@ -53,17 +88,29 @@ const rounds = [
 
   <section id="users">
     <h2>Users</h2>
-    <p>People in Vietnam with an existing home or car loan who are close to the end of the promo period. Both personas come from press stories, not interviews, and that is the main open risk.</p>
+    <p>People in Vietnam with an existing home or car loan who are close to the end of the promo period.</p>
+    <p><strong>Assumed users, not research findings.</strong> Both personas come from press stories, not interviews, and that is the main open risk. The validation plan is under <a href="#measure">Metrics and validation plan</a>.</p>
   </section>
 
   <section id="scope">
     <h2>What I chose not to build</h2>
     <div class="pairs">
-      <div><h3>No bank connection, no account</h3><p>Keeping data on the device makes the app easier to trust. Backups are a file the user keeps.</p></div>
+      <div><h3>No bank connection, no account</h3><p>Loan data stays in the browser, which makes the app easier to trust. Backups are a file the user keeps. The one exception is a contract photo the user chooses to scan, which is sent to an AI service to be read (see <a href="#architecture">data flow</a>).</p></div>
       <div><h3>No lending, referrals or advice</h3><p>Floaty is a calculator and organiser. That keeps it clear of lending and advice regulation and of conflicts of interest.</p></div>
       <div><h3>No push notifications</h3><p>Reminders go into the phone’s own calendar as .ics files, so nothing needs a server.</p></div>
       <div><h3>No invented numbers</h3><p>If the margin or base rate is unknown, Floaty shows “not known yet” and turns the gap into a question to ask the bank.</p></div>
     </div>
+  </section>
+
+  <section id="alternatives">
+    <h2>Alternatives</h2>
+    <p>A short desk review of what a borrower can use today, not a market study:</p>
+    <ul>
+      <li><strong>Generic loan calculators</strong> usually take one fixed rate for the whole term, so they cannot show a promo period, a reset period, a floor or prepayment fees.</li>
+      <li><strong>Asking the bank</strong> gives the official number, but only for the bank’s own offer, and only if the borrower knows which questions to ask.</li>
+      <li><strong>A spreadsheet</strong> works for people who can build one; most borrowers cannot.</li>
+    </ul>
+    <p>Floaty’s position is narrow on purpose: one borrower’s own contract, before the rate resets. How it could pay for itself is open. Options to test later include a free tool offered by a comparison site or a bank, but each has a conflict of interest that would need to be managed.</p>
   </section>
 
   <section id="solution">
@@ -82,28 +129,105 @@ const rounds = [
     </div>
   </section>
 
+  <section id="architecture">
+    <h2>Architecture and data flow</h2>
+    <p>Floaty is a static web app with one small server function. Everything except contract reading runs in the browser and works offline once the app is installed.</p>
+    <Flow
+      dir="v"
+      title="Floaty data flow when a user scans a contract photo"
+      lanes={['Browser (phone)', 'Floaty server function', 'Google Gemini']}
+      steps={8}
+      colW={236}
+      nodes={[
+        { id: 'f0', lane: 0, step: 0, text: 'User chooses to scan|a contract photo', kind: 'event' },
+        { id: 'f1', lane: 1, step: 1, text: 'Checks origin, size, type|and a per-address limit' },
+        { id: 'f2', lane: 2, step: 2, text: 'Reads the photo; returns|fields + quoted text', kind: 'ai' },
+        { id: 'f3', lane: 1, step: 3, text: 'Passes JSON back;|stores and logs no content' },
+        { id: 'f4', lane: 0, step: 4, text: 'Code checks each value’s|type and range' },
+        { id: 'f5', lane: 0, step: 5, text: 'User confirms or edits|every field', kind: 'human' },
+        { id: 'f6', lane: 0, step: 6, text: 'Deterministic loan engine:|schedule, scenarios, compare' },
+        { id: 'f7', lane: 0, step: 7, text: 'Saved only in this browser;|backup is a file', kind: 'data' },
+      ]}
+      edges={[
+        { from: 'f0', to: 'f1', label: 'photo' },
+        { from: 'f1', to: 'f2', label: 'photo + fixed prompt' },
+        { from: 'f2', to: 'f3' },
+        { from: 'f3', to: 'f4', label: 'suggested fields' },
+        { from: 'f4', to: 'f5' },
+        { from: 'f5', to: 'f6', label: 'confirmed fields only' },
+        { from: 'f6', to: 'f7' },
+      ]}
+      label="Shipped in the public app"
+      caption="Manual entry skips the first four steps: nothing leaves the browser. The API key stays on the server, so it never reaches the browser."
+      source="Floaty repository: api/read.ts, src/domain/aiRead.ts and src/domain/store.ts."
+      text={[
+        'The user chooses to scan a contract photo. Without a scan, nothing leaves the browser.',
+        'Floaty’s server function accepts the request only from Floaty’s own page, checks the photo’s size and type, and limits each address to 10 reads in 10 minutes.',
+        'Google Gemini reads the photo with a fixed prompt and returns suggested fields, each with the exact text it relied on.',
+        'The function passes the JSON back. It does not store the photo or log its content.',
+        'Code in the browser checks each value’s type and range and drops anything invalid.',
+        'The user confirms or edits every field. Nothing unconfirmed is used.',
+        'The deterministic loan engine builds the schedule, scenarios and comparisons.',
+        'Data is saved only in the browser’s local storage. A backup is a file the user downloads.',
+      ]}
+    />
+  </section>
+
+  <section id="ai">
+    <h2>What AI does, what code does</h2>
+    <p>AI is used for one task it is good at, reading a messy document, and kept away from the numbers.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Task</th><th>AI</th><th>Plain code and the user</th></tr></thead>
+      <tbody>{split.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
+    </table></div>
+  </section>
+
+  <section id="reliability">
+    <h2>When things fail</h2>
+    <p>Photo reading depends on a free AI tier, so I listed each way it can fail and what the user sees. In every case, manual entry and the sample data still work.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Failure</th><th>What happens</th></tr></thead>
+      <tbody>{failures.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td></tr>)}</tbody>
+    </table></div>
+  </section>
+
   <section id="numbers">
-    <h2>Getting the numbers right</h2>
+    <h2>Calculation accuracy</h2>
     <p>The calculation engine is deterministic and never goes through AI. Interest is balance × annual rate × actual days ÷ 365, rounded to the đồng; annuity payments are recomputed when the rate changes. Every figure is labelled as an estimate, because banks differ in rounding and day count.</p>
     <div class="figures">
-      <div><b>158</b><span>unit tests on the loan maths and screens</span></div>
+      <div><b>183</b><span>unit tests on the loan maths, AI checks and wording</span></div>
       <div><b>6</b><span>cases checked against an independently written reference calculator</span></div>
-      <div><b>0 ₫</b><span>running cost a month, with no API key in the browser</span></div>
+      <div><b>0 ₫</b><span>running cost a month on free tiers</span></div>
     </div>
-    <p class="note">The reference cases cover equal principal, annuity, multi-tier promo, a day-31 disbursement, a mid-loan rate change and a partial prepayment with fees. A browser test runs the whole journey on every change, including AI errors, offline use and 360 px screens.</p>
+    <p>The reference calculator is written separately inside the test file and does not reuse Floaty’s date or loan code. It exists to catch mistakes when someone changes the engine, not to claim that Floaty matches any particular bank’s schedule. The six cases:</p>
+    <ol>
+      <li>Car loan of 700 million ₫ over 7 years, equal principal, 8.2% for 12 months then 13%.</li>
+      <li>Home loan of 2 billion ₫ over 25 years, equal payments, two promo tiers (7% then 8.5%) then 12%.</li>
+      <li>Disbursed on the 31st: payment dates move to the end of shorter months with the right day count.</li>
+      <li>Equal payments with a rate change mid-loan: the payment is recalculated from that period.</li>
+      <li>Prepaying 200 million ₫ after period 18 with a 2% fee in year 2: same term, lower payment.</li>
+      <li>Missing numbers (term or amount of 0): no schedule is produced.</li>
+    </ol>
+    <p class="note">183 unit tests passed on 14 December 2026 (my run of the public repository at commit 46618cc). Continuous integration also runs a browser test of the main journeys on every change. <a href="https://github.com/hqanhpham-dot/floaty" target="_blank" rel="noopener">Code and tests on GitHub</a>.</p>
   </section>
 
   <section id="process">
-    <h2>Process</h2>
+    <h2>Process and priorities</h2>
     <div class="tablewrap"><table>
       <thead><tr><th>Round</th><th>What changed</th><th>Why</th></tr></thead>
       <tbody>{rounds.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
+    </table></div>
+    <h3>The last review, ranked</h3>
+    <p>P0 = wrong or broken for users today, fixed at once. P1 = important, but needs real users or a small new service. P2 = depends on data that does not exist yet.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Priority</th><th>Proposal</th><th>Reason</th><th>Status</th></tr></thead>
+      <tbody>{priorities.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>)}</tbody>
     </table></div>
     <p>One example from the PM review: a user who had already written down the bank’s new rate opened “Keep, prepay or refinance?” and got an empty field with an error, while the loan page showed the right post-promo payment. The fix was one shared rule applied to seven screens, plus a regression test on the sample data.</p>
   </section>
 
   <section id="measure">
-    <h2>How I would measure it</h2>
+    <h2>Metrics and validation plan</h2>
     <p>There is no usage data yet. Floaty records a few events only in the user’s own browser and sends nothing. With real users I would track:</p>
     <ul>
       <li><strong>Activation:</strong> share of new loans with all six core numbers confirmed in the first session.</li>
@@ -111,6 +235,13 @@ const rounds = [
       <li><strong>Habit:</strong> monthly check-ins completed per active loan.</li>
       <li><strong>Trust:</strong> share of AI-read fields the user corrects.</li>
     </ul>
+    <h3>Validation plan (proposed, not started)</h3>
+    <ol>
+      <li><strong>Recruit</strong> five borrowers whose promo ends within six months, through personal networks and borrower groups.</li>
+      <li><strong>Ask them to</strong> enter their own loan, find the payment after the promo, and decide whether prepaying is worth it, on their own phones.</li>
+      <li><strong>Learn</strong> which contract terms they cannot find, whether they trust an estimate labelled as an estimate, and whether they would come back each month.</li>
+      <li><strong>Decide</strong> to continue only if most can reach a post-promo payment estimate without help.</li>
+    </ol>
   </section>
 
   <section id="open">

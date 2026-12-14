@@ -1,10 +1,12 @@
 ---
 import CaseStudy from '../../layouts/CaseStudy.astro';
+import Flow from '../../components/Flow.astro';
 const toc = [
   { id: 'context', label: 'Context' },
   { id: 'problem', label: 'Problem' },
   { id: 'challenge', label: 'Business challenge' },
   { id: 'role', label: 'My role' },
+  { id: 'before-after', label: 'Before and after' },
   { id: 'approach', label: 'Approach' },
   { id: 'solution', label: 'Solution' },
   { id: 'results', label: 'Results' },
@@ -25,6 +27,7 @@ const toc = [
   prev={{ href: '/work/kip/', title: 'Kip' }}
   next={{ href: '/work/floaty/', title: 'Floaty' }}
   toc={toc}
+  status={{ label: 'In use internally', tone: 'shipped' }}
 >
   <section id="context">
     <h2>Context</h2>
@@ -52,20 +55,65 @@ const toc = [
 
   <section id="role">
     <h2>My role</h2>
-    <p>I am both a user and the owner. I did the close every month alongside the team, so the pain was easy to see; my job as Product Owner was to decide what to fix first and to turn it into work the engineering team could build. I write the PRDs and user stories, own the backlog and the roadmap, and check features before release. The engineering team builds the platform.</p>
+    <p>I am both a user and the owner. I do the close every month alongside the team, so the pain was easy to see. As Product Owner, my job is to decide what to fix first and to turn it into work the engineering team can build.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Area</th><th>My part</th><th>Not my part</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Requirements</strong></td><td>PRDs and user stories written from the finance users’ pain points</td><td>–</td></tr>
+        <tr><td><strong>Priorities</strong></td><td>Own the product backlog and a prioritised roadmap, with the engineering team</td><td>–</td></tr>
+        <tr><td><strong>Build</strong></td><td>–</td><td>The engineering team builds the platform and its AI agents</td></tr>
+        <tr><td><strong>Release checks</strong></td><td>Check each feature against the live month-end close before release</td><td>–</td></tr>
+        <tr><td><strong>Reporting</strong></td><td>Built the Power BI dashboards connected to the monthly P&amp;L file</td><td>–</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">I did not design the platform’s technical architecture, and because it is an internal system I do not show its code, screens or data here.</p>
+  </section>
+
+  <section id="before-after">
+    <h2>Before and after</h2>
+    <Flow
+      title="Month-end close at ATNS, before and after the platform"
+      lanes={['Before|about a week', 'Now|2–3 hours']}
+      steps={5}
+      nodes={[
+        { id: 'b0', lane: 0, step: 0, text: 'Key in invoices|by hand' },
+        { id: 'b1', lane: 0, step: 1, text: 'Match invoices|against the bank' },
+        { id: 'b2', lane: 0, step: 2, text: 'Check expenses|one by one' },
+        { id: 'b3', lane: 0, step: 3, text: 'Rebuild the P&L|and reports' },
+        { id: 'b4', lane: 0, step: 4, text: 'Management reads|last month late', kind: 'event' },
+        { id: 'n0', lane: 1, step: 0, text: 'Invoice Capture|agent', kind: 'ai' },
+        { id: 'n1', lane: 1, step: 1, text: 'Bank Reconciliation|agent', kind: 'ai' },
+        { id: 'n2', lane: 1, step: 2, text: 'Expense Audit|agent', kind: 'ai' },
+        { id: 'n3', lane: 1, step: 3, text: 'Finance team|reviews output', kind: 'human' },
+        { id: 'n4', lane: 1, step: 4, text: 'P&L and Power BI|dashboard', kind: 'event' },
+      ]}
+      edges={[
+        { from: 'b0', to: 'b1' }, { from: 'b1', to: 'b2' }, { from: 'b2', to: 'b3' }, { from: 'b3', to: 'b4' },
+        { from: 'n0', to: 'n1' }, { from: 'n1', to: 'n2' }, { from: 'n2', to: 'n3' }, { from: 'n3', to: 'n4' },
+      ]}
+      label="In use internally · simplified"
+      caption="Simplified to the main steps. The platform has 7 AI agents; three are shown. Times are working-time estimates from running the close each month."
+      text={[
+        'Before (about a week): invoices were keyed in by hand, matched against the bank by hand, expenses and supporting documents were checked one by one, and the P&L and management reports were rebuilt every month before management could read them.',
+        'Now (2 to 3 hours): an Invoice Capture agent reads invoices, a Bank Reconciliation agent matches them against bank transactions, and an Expense Audit agent checks expenses.',
+        'The finance team reviews the AI output at every close, because about 94% of outputs are correct, not all of them.',
+        'After review, the P&L is produced and the CEO reads it in a Power BI dashboard.',
+      ]}
+    />
   </section>
 
   <section id="approach">
     <h2>Approach</h2>
-    <h3>Start where errors begin</h3>
-    <p>Invoices feed everything after them: matching against the bank, the expense checks and the P&amp;L. A mistake in an invoice line travels through every later step, so the Invoice Capture agent came first, and the other agents build on its output.</p>
-    <p>The more visible option would have been to start with management reporting, since that is what leadership sees. I chose to fix the inputs first: a faster report built on unreliable invoice data would only move the errors to a more visible place. The trade-off was that management waited longer for the dashboards.</p>
+    <h3>Errors travel downstream</h3>
+    <p>Invoices feed everything after them: matching against the bank, the expense checks and the P&amp;L. A mistake in an invoice line travels through every later step. That is why the human review sits before the P&amp;L is produced, not after the report is out.</p>
     <div class="flow" aria-label="Simplified flow of the close today">
       <span class="ai">Invoice capture</span><span class="ar" aria-hidden="true"></span><span class="ai">Bank reconciliation</span><span class="ar" aria-hidden="true"></span><span class="ai">Expense audit</span><span class="ar" aria-hidden="true"></span><span>P&amp;L</span><span class="ar" aria-hidden="true"></span><span>Dashboard for the CEO</span>
     </div>
     <p class="note">Simplified. Outlined boxes are AI agents.</p>
     <h3>Test against the real close</h3>
-    <p>Every feature was checked against a live month-end close before release, not only against test data.</p>
+    <p>Every feature is checked against a live month-end close before release, not only against test data. Real bank descriptions and supplier names are messier than test data, and the live close is where that shows up.</p>
+    <h3>Keep a person in the loop</h3>
+    <p>At about 94% accuracy, the AI saves most of the typing and matching, but not the checking. The finance team still reviews each close, and the platform is judged on time saved with that review included.</p>
   </section>
 
   <section id="solution">

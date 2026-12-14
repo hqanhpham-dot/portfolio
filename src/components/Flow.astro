@@ -1,0 +1,194 @@
+---
+// A small process diagram drawn as inline SVG: swimlanes (optional), boxes and arrows.
+// Kept data-driven so each diagram is a short list of steps that can be checked against its source.
+// Every diagram also renders a text version, so nothing is only available as a picture.
+
+export type FlowNode = {
+  id: string;
+  /** Swimlane (or row, when there are no lanes). */
+  lane: number;
+  /** Position along the flow. */
+  step: number;
+  /** Use "|" for a line break. */
+  text: string;
+  kind?: 'task' | 'ai' | 'human' | 'event' | 'ext' | 'data';
+};
+export type FlowEdge = { from: string; to: string; label?: string; dashed?: boolean };
+
+interface Props {
+  title: string;
+  /** h: the flow runs left to right and lanes are rows. v: the flow runs down and lanes are columns. */
+  dir?: 'h' | 'v';
+  lanes?: string[];
+  laneCount?: number;
+  steps: number;
+  nodes: FlowNode[];
+  edges: FlowEdge[];
+  caption: string;
+  source?: string;
+  label?: string;
+  text: string[];
+  legend?: boolean;
+  colW?: number;
+  rowH?: number;
+  nodeW?: number;
+  nodeH?: number;
+}
+const { title, dir = 'h', lanes = [], steps, nodes, edges, caption, source, label, text: textVersion, legend = true } = Astro.props;
+const laneCount = Astro.props.laneCount ?? Math.max(lanes.length, 1);
+const V = dir === 'v';
+const pad = 16;
+const colW = Astro.props.colW ?? (V ? 220 : 172);
+const rowH = Astro.props.rowH ?? (V ? 84 : 104);
+const nodeW = Astro.props.nodeW ?? colW - (V ? 36 : 34);
+const nodeH = Astro.props.nodeH ?? (V ? 54 : 62);
+const headW = !V && lanes.length ? 118 : 0;
+const headH = V && lanes.length ? 40 : 0;
+const W = V ? pad * 2 + laneCount * colW : headW + pad * 2 + steps * colW - (colW - nodeW);
+const posStep = new Map(nodes.map((n) => [n.id, n.step]));
+const hasBack = !V && edges.some((e) => (posStep.get(e.to) ?? 0) < (posStep.get(e.from) ?? 0));
+const H = V ? headH + steps * rowH + 8 : laneCount * rowH + (hasBack ? 30 : 0);
+const place = (n: FlowNode) =>
+  V
+    ? { x: pad + n.lane * colW + (colW - nodeW) / 2, y: headH + n.step * rowH + (rowH - nodeH) / 2 }
+    : { x: headW + pad + n.step * colW, y: n.lane * rowH + (rowH - nodeH) / 2 };
+const pos = new Map(nodes.map((n) => [n.id, { ...place(n), n }]));
+
+function route(e: FlowEdge) {
+  const a = pos.get(e.from)!;
+  const b = pos.get(e.to)!;
+  const acx = a.x + nodeW / 2, acy = a.y + nodeH / 2, bcx = b.x + nodeW / 2, bcy = b.y + nodeH / 2;
+  if (V) {
+    if (a.n.step === b.n.step) {
+      const right = b.x > a.x;
+      const x1 = right ? a.x + nodeW : a.x;
+      const x2 = right ? b.x : b.x + nodeW;
+      return { d: `M${x1},${acy} H${x2}`, lx: (x1 + x2) / 2, ly: acy - 7, anchor: 'middle' };
+    }
+    if (a.n.lane === b.n.lane) return { d: `M${acx},${a.y + nodeH} V${b.y}`, lx: acx + 7, ly: (a.y + nodeH + b.y) / 2 + 4, anchor: 'start' };
+    const midY = b.y - (rowH - nodeH) / 2;
+    return { d: `M${acx},${a.y + nodeH} V${midY} H${bcx} V${b.y}`, lx: (acx + bcx) / 2, ly: midY - 5, anchor: 'middle' };
+  }
+  if (a.n.step === b.n.step) {
+    const down = b.y > a.y;
+    const y1 = down ? a.y + nodeH : a.y;
+    const y2 = down ? b.y : b.y + nodeH;
+    return { d: `M${acx},${y1} V${y2}`, lx: acx + 7, ly: (y1 + y2) / 2 + 4, anchor: 'start' };
+  }
+  if (b.n.step > a.n.step) {
+    const x1 = a.x + nodeW;
+    const x2 = b.x;
+    if (a.n.lane === b.n.lane) return { d: `M${x1},${acy} H${x2}`, lx: (x1 + x2) / 2, ly: acy - 7, anchor: 'middle' };
+    const mid = x2 - (colW - nodeW) / 2;
+    return { d: `M${x1},${acy} H${mid} V${bcy} H${x2}`, lx: mid + 6, ly: (acy + bcy) / 2 + 4, anchor: 'start' };
+  }
+  // Backwards: leave from the bottom, run under the row, enter from the bottom.
+  const yb = Math.max(a.y, b.y) + nodeH + 14;
+  return { d: `M${acx},${a.y + nodeH} V${yb} H${bcx} V${b.y + nodeH}`, lx: (acx + bcx) / 2, ly: yb + 13, anchor: 'middle' };
+}
+const drawn = edges.map((e) => ({ e, ...route(e) }));
+const uid = `f${Math.abs([...title].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)).toString(36)}`;
+---
+<figure class="flow-fig">
+  {label && <p class="flow-label"><span class="status-chip">{label}</span></p>}
+  <div class="flow-scroll" tabindex="0" role="region" aria-label={`Diagram: ${title}. A text version follows.`}>
+    <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-labelledby={`${uid}-t`} class={W > 860 ? 'wide' : 'narrow'}>
+      <title id={`${uid}-t`}>{title}</title>
+      <defs>
+        <marker id={`${uid}-a`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#3a3c41" />
+        </marker>
+      </defs>
+      {!V && lanes.map((l, i) => (
+        <g>
+          <rect x="0" y={i * rowH} width={W} height={rowH} fill={i % 2 ? '#f6f3ec' : '#fbf9f4'} />
+          <line x1="0" x2={W} y1={i * rowH} y2={i * rowH} stroke="#e2ddd2" />
+          <text x="12" y={i * rowH + rowH / 2} class="lane" dominant-baseline="middle">
+            {l.split('|').map((t, j, arr) => <tspan x="12" dy={j === 0 ? `${-(arr.length - 1) * 0.6}em` : '1.2em'}>{t}</tspan>)}
+          </text>
+        </g>
+      ))}
+      {!V && lanes.length > 0 && <line x1={headW} x2={headW} y1="0" y2={H} stroke="#cfc8ba" />}
+      {V && lanes.map((l, i) => (
+        <g>
+          <rect x={pad + i * colW} y="0" width={colW} height={H} fill={i % 2 ? '#f6f3ec' : '#fbf9f4'} />
+          <line x1={pad + i * colW} x2={pad + i * colW} y1="0" y2={H} stroke="#e2ddd2" />
+          <text x={pad + i * colW + colW / 2} y="24" class="lane" text-anchor="middle">{l}</text>
+        </g>
+      ))}
+      {V && lanes.length > 0 && <line x1={pad} x2={pad + laneCount * colW} y1={headH} y2={headH} stroke="#cfc8ba" />}
+      {drawn.map((r) => (
+        <path d={r.d} fill="none" stroke="#3a3c41" stroke-width="1.3" stroke-dasharray={r.e.dashed ? '4 4' : undefined} marker-end={`url(#${uid}-a)`} />
+      ))}
+      {nodes.map((n) => {
+        const p = pos.get(n.id)!;
+        const lines = n.text.split('|');
+        const k = n.kind ?? 'task';
+        return (
+          <g class={`node ${k}`}>
+            <rect x={p.x} y={p.y} width={nodeW} height={nodeH} rx={k === 'event' ? nodeH / 2 : 5} />
+            <text x={p.x + nodeW / 2} y={p.y + nodeH / 2} text-anchor="middle" dominant-baseline="middle">
+              {lines.map((t, j) => <tspan x={p.x + nodeW / 2} dy={j === 0 ? `${-(lines.length - 1) * 0.6}em` : '1.2em'}>{t}</tspan>)}
+            </text>
+          </g>
+        );
+      })}
+      {drawn.filter((r) => r.e.label).map((r) => (
+        <text x={r.lx} y={r.ly} class="elabel" text-anchor={r.anchor}>{r.e.label}</text>
+      ))}
+    </svg>
+  </div>
+  <p class="flow-hint">Scroll sideways to see the whole diagram, or open the text version below.</p>
+  {legend && (
+    <ul class="flow-legend" aria-hidden="true">
+      <li><i class="k-task"></i>Step</li>
+      {nodes.some((n) => n.kind === 'ai') && <li><i class="k-ai"></i>AI step</li>}
+      {nodes.some((n) => n.kind === 'human') && <li><i class="k-human"></i>Person checks or decides</li>}
+      {nodes.some((n) => n.kind === 'ext') && <li><i class="k-ext"></i>Outside the product</li>}
+      {nodes.some((n) => n.kind === 'data') && <li><i class="k-data"></i>Data store</li>}
+    </ul>
+  )}
+  <figcaption>{caption}{source && <span class="flow-src"> Source: {source}</span>}</figcaption>
+  <details class="textver">
+    <summary>Text version</summary>
+    <ol>{textVersion.map((s) => <li>{s}</li>)}</ol>
+  </details>
+</figure>
+
+<style is:global>
+  .flow-fig { margin: 28px 0 32px; }
+  .flow-label { margin: 0 0 10px; }
+  .flow-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); }
+  .flow-scroll svg { width: 100%; height: auto; font-family: var(--sans); }
+  .flow-scroll svg.narrow { min-width: 600px; }
+  .flow-scroll svg.wide { min-width: 700px; }
+  .flow-scroll .lane { font-size: 12.5px; font-weight: 600; fill: #3a3c41; }
+  .flow-scroll .node rect { fill: #fff; stroke: #3a3c41; stroke-width: 1.2; }
+  .flow-scroll .node text { font-size: 12.5px; fill: #1f2023; }
+  .flow-scroll .node.ai rect { fill: #e5e9f0; stroke: #263a59; stroke-width: 1.6; }
+  .flow-scroll .node.human rect { fill: #f3e6e8; stroke: #7b2335; stroke-width: 1.6; }
+  .flow-scroll .node.event rect { fill: #fbf9f4; }
+  .flow-scroll .node.ext rect { fill: #f6f3ec; stroke-dasharray: 5 4; }
+  .flow-scroll .node.data rect { fill: #fbf9f4; stroke: #6b6862; }
+  .flow-scroll .elabel { font-size: 11.5px; fill: #3a3c41; paint-order: stroke; stroke: #fbf9f4; stroke-width: 4px; stroke-linejoin: round; }
+  .flow-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0; margin: 10px 0 0; font-size: 13px; color: var(--mute); }
+  .flow-legend li { display: flex; align-items: center; gap: 6px; margin: 0; }
+  .flow-legend i { width: 18px; height: 12px; border: 1.2px solid #3a3c41; border-radius: 2px; background: #fff; }
+  .flow-legend .k-ai { background: #e5e9f0; border-color: #263a59; }
+  .flow-legend .k-human { background: #f3e6e8; border-color: #7b2335; }
+  .flow-legend .k-ext { border-style: dashed; background: #f6f3ec; }
+  .flow-legend .k-data { border-color: #6b6862; background: #fbf9f4; }
+  .flow-hint { display: none; font-size: 13px; color: var(--mute); margin: 8px 0 0; }
+  @media (max-width: 760px) { .flow-hint { display: block; } }
+  .flow-fig figcaption { font-size: 14px; color: var(--mute); margin-top: 10px; max-width: 46em; }
+  .flow-src { color: var(--faint); }
+  .textver { margin-top: 8px; font-size: 14.5px; }
+  .textver summary { cursor: pointer; color: var(--navy); width: fit-content; }
+  .textver ol { margin: 8px 0 0; }
+  .textver li { margin: 4px 0; }
+  .status-chip { display: inline-block; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; font-weight: 600; color: var(--ink-2); border: 1px solid var(--line-2); border-radius: 3px; padding: 2px 8px; background: var(--paper); }
+  .status-chip.shipped { color: #2f5233; border-color: #9fb59c; }
+  .status-chip.demo { color: var(--navy); border-color: #a9b6c9; }
+  .status-chip.proto { color: var(--mute); }
+  .status-chip.proposed { color: var(--burgundy); border-color: #d2a9b1; }
+</style>
