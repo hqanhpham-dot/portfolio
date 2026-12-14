@@ -22,12 +22,11 @@ Nothing in this project needs a paid service, an API key or a database.
 public/                  files served as-is
   cv/Pham-Hoang-Quynh-Anh-CV.pdf
   img/                   case study images
-  prototype/gio-vang/    the Giờ Vàng prototype (self-contained HTML)
-  og.png, favicon.*, robots.txt, _headers
+  og.png, favicon.*, robots.txt, _headers, _redirects
 src/
-  data/site.ts           profile, experience, skills, education, case study list
+  data/site.ts           profile, experience, skills, education, case study list, "How I work"
   content/journal/       journal entries, one Markdown file each
-  components/            Header, Footer, ContactForm, Intersection (hero visual)
+  components/            Header, Footer, ContactForm, Intersection (hero visual), Showcase (screenshots in device frames)
   layouts/               Base (every page) and CaseStudy
   pages/                 index, work/*, journal/*, 404
   styles/global.css      colours, type scale, shared styles
@@ -85,5 +84,5 @@ The form posts to `https://formsubmit.co/ajax/hq.anhpham@gmail.com`. The first r
 ## Known limitations
 
 - Contact form delivery depends on FormSubmit, a free third-party service with no uptime guarantee.
-- The Giờ Vàng prototype is a demo with invented data; it has no backend.
+- Kịp and Floaty are separate apps hosted on Vercel; the case studies link to them and show screenshots stored in `public/img/`.
 - The Shotlist live generator is not hosted here, because it needs a server-side API key; the case study shows screenshots.
