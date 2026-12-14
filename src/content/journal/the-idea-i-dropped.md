@@ -1,6 +1,6 @@
 ---
 title: The idea I dropped, and why the second one was better
-description: I started building a scam-message checker for e-wallets. A day of research showed the market leader already does it at scale, and pointed me to a gap nobody was working on.
+description: I started building a scam-message checker for e-wallets. A day of research showed the market leader already does it at scale, and led me to a different question.
 date: 2026-12-06
 tags: [product, fintech, research]
 ---
@@ -9,7 +9,7 @@ My first portfolio idea for fintech was a scam checker: paste a suspicious messa
 
 Then I read what the largest e-wallet in Vietnam says about its own fraud work. It already scores transactions with dozens of models and warns more than ten thousand users a day before a risky transfer. My checker was a smaller version of something that already existed.
 
-## Where nobody was looking
+## A different question
 
 So I asked a different question: what happens **after** the money has left?
 

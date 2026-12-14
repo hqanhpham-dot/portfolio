@@ -23,14 +23,14 @@ const rounds = [
 ];
 ---
 <CaseStudy
-  title="Floaty: knowing what your loan costs after the teaser rate ends"
+  title="Floaty: estimating loan payments after the promotional rate ends"
   seoTitle="Floaty case study"
   description="Floaty is a free web app for Vietnamese home and car borrowers: what you will pay after the promo rate ends, and whether paying down or switching banks is worth it."
-  lede="Most home and car loans in Vietnam start with a low fixed promo rate for 6 to 24 months, then float. The information to see the jump coming is in the contract, spread across clauses most people never put together. Floaty puts it together."
+  lede="Many home and car loans in Vietnam start with a low fixed rate for 6 to 24 months and then float. The information needed to estimate the new payment is in the contract, but it is spread across several clauses. Floaty brings it together in one place."
   facts={[
     { k: 'My role', v: 'Solo: product owner, designer and builder' },
     { k: 'When', v: '10–14 December 2026' },
-    { k: 'Status', v: 'Live, free to use, installable on a phone' },
+    { k: 'Status', v: 'Working app, free to use, can be installed on a phone' },
     { k: 'Stack', v: 'React, TypeScript, one Vercel function for AI. No database' },
   ]}
   live={{ href: 'https://floaty-ibow.vercel.app/#/mau', label: 'Try it with sample data' }}
@@ -59,7 +59,7 @@ const rounds = [
   <section id="scope">
     <h2>What I chose not to build</h2>
     <div class="pairs">
-      <div><h3>No bank connection, no account</h3><p>Trust is the product. Everything stays in the browser, and the backup is a file the user owns.</p></div>
+      <div><h3>No bank connection, no account</h3><p>Keeping data on the device makes the app easier to trust. Backups are a file the user keeps.</p></div>
       <div><h3>No lending, referrals or advice</h3><p>Floaty is a calculator and organiser. That keeps it clear of lending and advice regulation and of conflicts of interest.</p></div>
       <div><h3>No push notifications</h3><p>Reminders go into the phone’s own calendar as .ics files, so nothing needs a server.</p></div>
       <div><h3>No invented numbers</h3><p>If the margin or base rate is unknown, Floaty shows “not known yet” and turns the gap into a question to ask the bank.</p></div>
@@ -99,7 +99,7 @@ const rounds = [
       <thead><tr><th>Round</th><th>What changed</th><th>Why</th></tr></thead>
       <tbody>{rounds.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
     </table></div>
-    <p>The PM review is the clearest example of the job. A user who had already written down the bank’s new rate opened “Keep, pay down or switch?” and got an empty field with an error, while the loan page showed the right post-promo payment. The fix was one shared rule applied to seven screens, plus a regression test on the sample data.</p>
+    <p>One example from the PM review: a user who had already written down the bank’s new rate opened “Keep, pay down or switch?” and got an empty field with an error, while the loan page showed the right post-promo payment. The fix was one shared rule applied to seven screens, plus a regression test on the sample data.</p>
   </section>
 
   <section id="measure">
@@ -125,9 +125,9 @@ const rounds = [
   <section id="lessons">
     <h2>Lessons</h2>
     <div class="pairs">
-      <div><h3>“Not known yet” is a feature</h3><p>In money tools, a confident wrong number does more damage than a visible gap.</p></div>
-      <div><h3>Consistency beats any single screen</h3><p>The worst bug was two correct screens using different rules.</p></div>
-      <div><h3>Tight scope solves three problems at once</h3><p>Staying a calculator and organiser made privacy, cost and regulation simple together.</p></div>
+      <div><h3>Show what is unknown</h3><p>In a money tool, showing “not known yet” is safer than showing a number that looks precise but may be wrong.</p></div>
+      <div><h3>Keep rules consistent across screens</h3><p>The most serious bug came from two screens applying different rules.</p></div>
+      <div><h3>A narrow scope helps</h3><p>Keeping Floaty as a calculator and organiser made privacy, cost and regulation easier to manage.</p></div>
     </div>
     <p class="note">Sources for the borrower stories: Báo Đầu Tư (29 Nov 2026), CafeF (8 and 28 Oct 2026), Tiền Phong (8 Oct 2026). Code: <a href="https://github.com/hqanhpham-dot/floaty" target="_blank" rel="noopener">github.com/hqanhpham-dot/floaty</a>.</p>
   </section>

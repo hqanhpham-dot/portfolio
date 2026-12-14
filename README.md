@@ -10,7 +10,6 @@ Personal portfolio and journal. Static site built with Astro and hosted for free
 | Content | Markdown/MDX in `src/content/journal`, profile data in `src/data/site.ts` | Edit text files, no CMS |
 | Styling | Plain CSS with design tokens in `src/styles/global.css` | No extra framework to maintain |
 | Fonts | Newsreader (headlines) and Be Vietnam Pro (text), self-hosted through Fontsource | Vietnamese diacritics, no third-party font requests |
-| Contact form | FormSubmit (free, AJAX endpoint) | No backend, no paid plan |
 | Hosting | Cloudflare Pages, free plan | Free `*.pages.dev` address with HTTPS; 500 builds a month |
 | Analytics (optional) | Cloudflare Web Analytics | Free, no cookies |
 
@@ -26,7 +25,7 @@ public/                  files served as-is
 src/
   data/site.ts           profile, experience, skills, education, case study list, "How I work"
   content/journal/       journal entries, one Markdown file each
-  components/            Header, Footer, ContactForm, Intersection (hero visual), Showcase (screenshots in device frames)
+  components/            Header, Footer, Intersection (hero visual), Showcase (screenshots in device frames)
   layouts/               Base (every page) and CaseStudy
   pages/                 index, work/*, journal/*, 404
   styles/global.css      colours, type scale, shared styles
@@ -77,12 +76,11 @@ Set `draft: true` to keep it off the site while you write.
 - Check deployment status: Cloudflare dashboard → **Workers & Pages** → the project → **Deployments**.
 - Roll back: in **Deployments**, open an earlier successful deployment and choose **Rollback to this deployment**. Or revert the commit on GitHub, which triggers a new build.
 
-## Contact form
+## Contact
 
-The form posts to `https://formsubmit.co/ajax/hq.anhpham@gmail.com`. The first real submission triggers an activation email from FormSubmit to that inbox; click the link once and later messages arrive normally. After activation FormSubmit also offers a random alias you can use instead of the email address in `src/components/ContactForm.astro`. If the service fails, the form shows an error and the email address; it never shows a fake success.
+The site has no contact form on purpose: a form on a free relay service can fail silently. Visitors use the email link, LinkedIn or the CV.
 
 ## Known limitations
 
-- Contact form delivery depends on FormSubmit, a free third-party service with no uptime guarantee.
 - Kịp and Floaty are separate apps hosted on Vercel; the case studies link to them and show screenshots stored in `public/img/`.
 - The Shotlist live generator is not hosted here, because it needs a server-side API key; the case study shows screenshots.

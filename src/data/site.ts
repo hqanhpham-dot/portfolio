@@ -12,7 +12,7 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/quynh-anh-pham-945923161',
   cv: '/cv/Pham-Hoang-Quynh-Anh-CV.pdf',
   description:
-    'Quỳnh Anh is a business analyst and product owner in Hanoi. She owns an AI finance platform, works on fintech requirements, and has built two working fintech products: Kịp and Floaty.',
+    'Quỳnh Anh is a business analyst and product owner in Hanoi, working on finance processes, fintech requirements and two small fintech products, Kịp and Floaty.',
 };
 
 export type Job = {
@@ -176,13 +176,13 @@ export const work: Work[] = [
   {
     slug: 'kip',
     title: 'Kịp',
-    kind: 'Fintech product, live demo',
+    kind: 'Personal project, working demo',
     when: 'December 2026',
-    lead: 'A scam victim in Vietnam files one structured case, keeps the evidence and follows their own bank’s handling on a shared timeline. Bank staff work the same case in a console. I read the banking association’s process first, then designed the product around it.',
+    lead: 'A demo for people in Vietnam who have just sent money to a scammer. They file one structured report to their own bank and can follow its progress, while bank staff handle the same case in a separate view. The design follows the Vietnam Banks Association’s reporting process.',
     points: [
-      'Built around the Vietnam Banks Association’s reporting process (Decision 71)',
-      'Customer app and bank console on one case timeline',
-      'Two PM review rounds found 8 gaps; all fixed and shipped',
+      'Based on the banking association’s reporting process (Decision 71)',
+      'Customer view and bank view share one case history',
+      'Reviewed twice after the first version; eight issues found and fixed',
     ],
     tags: ['Fintech', 'B2B2C', 'Working product'],
     live: { href: 'https://kip-navy.vercel.app', label: 'Try the live demo' },
@@ -193,24 +193,24 @@ export const work: Work[] = [
     title: 'Intelligent Finance Platform',
     kind: 'Shipped at ATNS InfoTech',
     when: 'live since October 2025',
-    lead: 'An internal platform with 7 AI agents for invoices, bank reconciliation and expense checks. I am its Product Owner and, as Financial Controller, one of its users every month.',
+    lead: 'An internal platform with 7 AI agents for invoices, bank reconciliation and expense checks. I work as its Product Owner, and as Financial Controller I also use it every month.',
     points: [
       'Month-end close from about a week to 2 hours',
       'Management reports from a day to about 2 hours',
-      'Why invoice capture came first, and what broke along the way',
+      'Why invoice capture came first, and what did not work at first',
     ],
     tags: ['AI', 'Finance', 'Product ownership'],
   },
   {
     slug: 'floaty',
     title: 'Floaty',
-    kind: 'Consumer finance app, live',
+    kind: 'Personal project, working app',
     when: 'December 2026',
-    lead: 'Most home and car loans in Vietnam start on a low promo rate, then float. Floaty shows a borrower what they will pay after the promo ends, and whether paying down or switching banks is worth it.',
+    lead: 'Many home and car loans in Vietnam start with a low promotional rate and then float. Floaty estimates what a borrower will pay after the promotion ends, and compares keeping the loan, paying part of it early, or refinancing.',
     points: [
-      'Deterministic loan maths, checked against an independent reference in 6 cases',
-      'AI reads a contract photo, but nothing is used until the user confirms it',
-      'No account, no bank connection: data stays on the phone',
+      'Loan calculations checked against an independent reference in 6 cases',
+      'Can read a contract photo; the user confirms each field before it is used',
+      'No account or bank connection; data stays on the device',
     ],
     tags: ['Fintech', 'Consumer', 'Working product'],
     live: { href: 'https://floaty-ibow.vercel.app/#/mau', label: 'Try it with sample data' },
@@ -231,26 +231,26 @@ export const moreWork = [
 export const method = [
   {
     n: '01',
-    title: 'Read the rules and the numbers first',
-    text: 'Before designing Kịp I read the banking association’s scam-reporting process in full. It changed the product: the report goes through the victim’s own bank, so that is who Kịp is built for.',
+    title: 'Start from the rules and the data',
+    text: 'Before designing Kịp, I read the banking association’s scam-reporting process. It showed that the report goes through the victim’s own bank, which changed who the product is for.',
     proof: { label: 'Kịp: the problem', href: '/work/kip/#problem' },
   },
   {
     n: '02',
-    title: 'Decide what not to build',
-    text: 'Floaty has no account, no bank connection and no lending. That one choice kept privacy, cost and regulation simple at the same time.',
+    title: 'Keep the scope small',
+    text: 'Floaty has no account, no bank connection and no lending features. Leaving these out kept privacy, running cost and regulatory questions simple.',
     proof: { label: 'Floaty: scope', href: '/work/floaty/#scope' },
   },
   {
     n: '03',
-    title: 'Ship something people can use',
-    text: 'Both products are live and free to run. At ATNS, every feature is checked against a real month-end close before release, not only test data.',
+    title: 'Test with real work',
+    text: 'At ATNS, each feature is checked against an actual month-end close before release, not only against test data. Both personal projects run as working demos.',
     proof: { label: 'ATNS: approach', href: '/work/intelligent-finance-platform/#approach' },
   },
   {
     n: '04',
-    title: 'Review it as a PM, not as its maker',
-    text: 'After each first version I list the gaps a user or a bank would hit, rank them by business impact, and fix the top ones. In Kịp that found a KPI that looked better than reality.',
+    title: 'Review the first version',
+    text: 'After a first version, I list the problems a user would run into and fix the most important ones first. In Kịp, this found a KPI that was counting the wrong cases.',
     proof: { label: 'Kịp: PM reviews', href: '/work/kip/#reviews' },
   },
 ];

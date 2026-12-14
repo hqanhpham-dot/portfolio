@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Intersection from '../components/Intersection.astro';
-import ContactForm from '../components/ContactForm.astro';
 import Showcase from '../components/Showcase.astro';
 import { profile, jobs, skills, education, awards, work, moreWork, method } from '../data/site';
 import { getCollection } from 'astro:content';
@@ -15,10 +14,10 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   <section class="hero wrap">
     <div class="hero-text">
       <p class="who">{profile.name} · Business analyst and product owner · {profile.location}</p>
-      <h1>Finance taught me where processes break. Product work is how I fix them.</h1>
-      <p class="intro">I run the month-end close at ATNS and own the AI platform that now does most of it. I write fintech requirements at SmartOSC. In my own time I build working fintech products, starting from the rules and the numbers. I graduate from Foreign Trade University in December 2026.</p>
+      <h1>I work on problems where finance, business and technology meet.</h1>
+      <p class="intro">At ATNS I handle the month-end close and act as product owner for the internal finance platform that supports it. At SmartOSC I write requirements for a fintech platform. Outside work, I have built two small fintech products to test ideas from start to finish. I will graduate from Foreign Trade University in December 2026.</p>
       <div class="cta">
-        <a class="btn" href="#work">See the work</a>
+        <a class="btn" href="#work">View selected work</a>
         <a class="btn line" href={profile.cv} download>
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10" /></svg>
           Download CV
@@ -30,15 +29,15 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
 
   <section class="wrap proof" aria-label="Highlights">
     <dl>
-      <div><dt>1 week → 2 h</dt><dd>Month-end close at ATNS, as Product Owner of its AI finance platform</dd></div>
-      <div><dt>2 live products</dt><dd>Kịp and Floaty: working fintech products you can try today</dd></div>
+      <div><dt>1 week → 2 hours</dt><dd>Month-end close at ATNS after the finance platform went live</dd></div>
+      <div><dt>2 working demos</dt><dd>Kịp and Floaty, both open to try in a browser</dd></div>
       <div><dt>140 of 291</dt><dd>User stories I tracked as PMO in a bank’s Salesforce CRM release at PwC</dd></div>
       <div><dt>Top 5</dt><dd>H4TF Product Management Season 3, as team leader</dd></div>
     </dl>
   </section>
 
   <section class="block wrap" id="work">
-    <div class="sec-head"><h2>Selected work</h2><p>Two products I built and run, and one I own at work. Each case study shows the problem, the decisions and what is still unproven.</p></div>
+    <div class="sec-head"><h2>Selected work</h2><p>Two personal projects and one product I own at work. Each case study also notes what has not yet been tested with real users.</p></div>
     <div class="cases">
       {work.map((w, i) => (
         <article class={`case ${i % 2 ? 'flip' : ''}`}>
@@ -78,7 +77,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   </section>
 
   <section class="block wrap" id="method">
-    <div class="sec-head"><h2>How I work</h2><p>The same four habits run through every project here. Each one links to where you can see it.</p></div>
+    <div class="sec-head"><h2>How I approach a problem</h2><p>Four habits I try to keep, each with an example from the work above.</p></div>
     <ol class="method">
       {method.map((m) => (
         <li>
@@ -97,7 +96,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
       <p class="pull">I came to product work through finance: first by studying where numbers come from, then by closing the books every month.</p>
       <div class="about-text measure">
         <p>Studying international economics taught me to look for the forces behind a number. Running the month-end close at ATNS showed me how much of a business still lives in manual checks and spreadsheets. When I became Product Owner of the platform that now does much of that close, I learned the other half: turning a pain I knew from the inside into requirements an engineering team can build.</p>
-        <p>Today I split my week between business analysis on a fintech platform at SmartOSC and finance and product work at ATNS. The thread is the same in both: understand the process, find where time or trust leaks, and fix it with a product rather than a workaround.</p>
+        <p>Today I split my week between business analysis on a fintech platform at SmartOSC and finance and product work at ATNS. The approach is similar in both: understand the process first, find where time is lost, and see whether a product can help.</p>
         <p>I am early in my career, and I want to grow into a product manager in financial services and enterprise technology. I learn best by building. Kịp and Floaty started as questions I could not answer from a desk: what a scam victim can actually do in the first hours, and what a loan really costs once its promo rate ends. Outside work I write reflective notes, mostly in Vietnamese; the ones about work end up in the <a href="/journal/">journal</a>.</p>
       </div>
     </div>
@@ -170,15 +169,14 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   <section class="block wrap" id="contact">
     <div class="contact">
       <div>
-        <h2>Let’s talk about a role, a problem or an idea.</h2>
-        <p class="muted">I’m looking for product, business analysis and fintech roles, in Hanoi or elsewhere. The fastest way to reach me is email.</p>
+        <h2>Contact</h2>
+        <p class="muted">I am looking for roles in product management, business analysis or fintech, in Hanoi or remotely. Email is the best way to reach me.</p>
         <ul class="direct">
           <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
           <li><a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href={profile.cv} download>Download CV (PDF)</a></li>
         </ul>
       </div>
-      <ContactForm />
     </div>
   </section>
 </Base>
@@ -287,8 +285,9 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   .posts .d { color: var(--ink-2); font-size: 15px; }
   .posts a:hover .t { color: var(--burgundy); }
 
-  .contact { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 80px); border-top: 1px solid var(--ink); padding-top: clamp(32px, 5vw, 56px); }
-  .contact h2 { font-family: var(--serif); font-weight: 400; font-size: var(--step-3); letter-spacing: -0.015em; max-width: 14ch; margin-bottom: 20px; }
+  .contact { border-top: 1px solid var(--ink); padding-top: clamp(32px, 5vw, 56px); }
+  .contact h2 { font-family: var(--serif); font-weight: 400; font-size: var(--step-3); letter-spacing: -0.015em; margin-bottom: 16px; }
+  .contact .muted { max-width: 38em; }
   .direct { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 8px; font-size: 17px; }
 
   @media (max-width: 1000px) {
@@ -296,7 +295,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
     .proof dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 860px) {
-    .hero, .case, .other, .about, .edu, .contact { grid-template-columns: minmax(0, 1fr); }
+    .hero, .case, .other, .about, .edu { grid-template-columns: minmax(0, 1fr); }
     .case.flip .case-text { order: 0; }
     .case-pic { order: -1; }
     .other dl div, .awards li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
