@@ -19,7 +19,7 @@ const rounds = [
   ['Sprint 1', '8 calculation fixes: comparison start period, rates by effective date, empty fields no longer read as 0%', 'An audit found the tool could be confidently wrong'],
   ['Sprints 2–3', 'Plainer copy, payment tracking, extra-principal simulator, printable report', 'Move from a one-off calculator to something used monthly'],
   ['Audit 2 and launch', 'Overdue reminders, import checks, installable app, monthly check-in', 'Make it safe to rely on'],
-  ['PM review', 'Every screen uses the rate the user recorded for the promo end; a clear rule for which period “pay down” starts from', 'Two screens disagreed at the exact moment users need Floaty most'],
+  ['PM review', 'Every screen uses the rate the user recorded for the promo end; a clear rule for which period a prepayment starts from', 'Two screens disagreed at the exact moment users need Floaty most'],
 ];
 ---
 <CaseStudy
@@ -40,7 +40,7 @@ const rounds = [
 >
   <div slot="hero" class="fl-hero">
     <Showcase phone="/img/fl-home.webp" alt="Floaty overview: next payment, payments in the next 30 days and estimated balance" eager />
-    <Showcase phone="/img/fl-loan.webp" alt="A sample home loan: the first payment after the promo ends, estimated at 19.4 million đồng" eager />
+    <Showcase phone="/img/fl-loan.webp" alt="A sample home loan: the first payment after the promo ends, estimated at ₫19.4M" eager />
     <Showcase phone="/img/fl-scenario.webp" alt="Rate scenarios: the monthly payment at the recorded rate and two points higher" eager />
   </div>
 
@@ -72,12 +72,12 @@ const rounds = [
       <li><strong>Enter a loan three ways:</strong> six numbers in about a minute, a full six-step form, or a photo of the contract read by AI. Each AI-read field shows the text it came from and is not used until the user confirms it.</li>
       <li><strong>Overview:</strong> next payment, payments in the next 30 days, estimated balance, which loans change rate soon, and a short to-do list.</li>
       <li><strong>Before the rate changes:</strong> try +1, +2 or +4 points, record the new rate the bank announces, see a schedule split into principal and interest.</li>
-      <li><strong>Decide:</strong> keep, pay down or switch banks with fees and insurance counted, plus a side-by-side offer comparison.</li>
+      <li><strong>Decide:</strong> keep, prepay or refinance, with fees and insurance counted, plus a side-by-side offer comparison.</li>
       <li><strong>Each month:</strong> record actual payments and compare them with the estimate.</li>
       <li><strong>Take it to the bank:</strong> a printable summary and a list of contract questions still unanswered.</li>
     </ol>
     <div class="phones2">
-      <figure><img src="/img/fl-compare.webp" alt="Keep, pay down or switch banks: the comparison form pre-filled with the recorded 12% rate" width="560" height="1106" loading="lazy" decoding="async" /><figcaption>Keep, pay down or switch, pre-filled with the rate the user recorded</figcaption></figure>
+      <figure><img src="/img/fl-compare.webp" alt="Keep, prepay or refinance: the comparison form pre-filled with the recorded 12% rate" width="560" height="1106" loading="lazy" decoding="async" /><figcaption>Keep, prepay or refinance, pre-filled with the rate the user recorded</figcaption></figure>
       <figure><img src="/img/fl-month.webp" alt="Monthly check-in screen" width="560" height="1106" loading="lazy" decoding="async" /><figcaption>A monthly check-in turns a one-off calculation into a habit</figcaption></figure>
     </div>
   </section>
@@ -99,7 +99,7 @@ const rounds = [
       <thead><tr><th>Round</th><th>What changed</th><th>Why</th></tr></thead>
       <tbody>{rounds.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
     </table></div>
-    <p>One example from the PM review: a user who had already written down the bank’s new rate opened “Keep, pay down or switch?” and got an empty field with an error, while the loan page showed the right post-promo payment. The fix was one shared rule applied to seven screens, plus a regression test on the sample data.</p>
+    <p>One example from the PM review: a user who had already written down the bank’s new rate opened “Keep, prepay or refinance?” and got an empty field with an error, while the loan page showed the right post-promo payment. The fix was one shared rule applied to seven screens, plus a regression test on the sample data.</p>
   </section>
 
   <section id="measure">
@@ -118,7 +118,7 @@ const rounds = [
     <ul>
       <li><strong>No real users yet.</strong> Next: five moderated sessions with borrowers whose promo ends within six months, on their own phones.</li>
       <li><strong>Base rates are entered by hand.</strong> There is no free, stable public source, and I chose not to scrape or guess.</li>
-      <li><strong>Photo reading is slow:</strong> 14 to 29 seconds a page on the free AI tier. The waiting screen says so.</li>
+      <li><strong>Photo reading depends on a free AI tier:</strong> it takes 14 to 29 seconds a page and can be unavailable when the service is busy. Manual entry and the sample data always work.</li>
     </ul>
   </section>
 
