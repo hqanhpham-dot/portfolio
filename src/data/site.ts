@@ -5,14 +5,15 @@ export const profile = {
   name: 'Phạm Hoàng Quỳnh Anh',
   nameAscii: 'Pham Hoang Quynh Anh',
   short: 'Quỳnh Anh',
-  role: 'Business analyst and product owner',
+  role: 'Business Analyst and Product Analyst',
   location: 'Hanoi, Vietnam',
   email: 'hq.anhpham@gmail.com',
   phone: '(+84) 945 454 165',
   linkedin: 'https://linkedin.com/in/quynh-anh-pham-945923161',
   cv: '/cv/Pham-Hoang-Quynh-Anh-CV.pdf',
   description:
-    'Quỳnh Anh is a business analyst and product owner in Hanoi, working on finance processes, fintech requirements and two small fintech products, Kip and Floaty.',
+    'Quỳnh Anh is an early-career business analyst in Hanoi. She works on fintech requirements and finance processes, and has built two working fintech demos, Kip and Floaty.',
+  availability: 'Graduating from Foreign Trade University in December 2026. Looking for Business Analyst, Product Analyst or Associate Product Manager roles in Hanoi or remote.',
 };
 
 export type Job = {
@@ -138,7 +139,7 @@ export const skills = [
   {
     name: 'Shipping and quality',
     items: 'Acceptance criteria turned into automated checks, accessibility (WCAG AA, axe), release checks, free-tier hosting (Vercel, Supabase, Cloudflare Pages)',
-    where: 'Kip and Floaty, both live; release checks against the real close at ATNS',
+    where: 'Kip and Floaty (working demos); release checks against the real close at ATNS',
   },
 ];
 
@@ -159,10 +160,14 @@ export const awards = [
   { title: 'Youth Union Secretary, FTU', note: 'Leading a 28-person class team for 3 years; helped run a faculty conference of about 300 attendees' },
 ];
 
+export type Status = { label: string; tone: 'shipped' | 'demo' | 'proto' };
+
 export type Work = {
   slug: string;
   title: string;
   kind: string;
+  status: Status;
+  myRole: string;
   when: string;
   lead: string;
   points: string[];
@@ -171,28 +176,16 @@ export type Work = {
   shots?: { desktop?: string; phone?: string; alt: string };
 };
 
-// Order = order on the home page. Kip first: it is the flagship.
+// Order = order on the home page. The work product comes first: it is the only one with real users and results.
+// Kip second (the most complete personal project), Floaty third.
 export const work: Work[] = [
-  {
-    slug: 'kip',
-    title: 'Kip',
-    kind: 'Personal project, working demo',
-    when: 'December 2026',
-    lead: 'A demo for people in Vietnam who have just sent money to a scammer. They file one structured report to their own bank and can follow its progress, while bank staff handle the same case in a separate view. The design follows the Vietnam Banks Association’s reporting process.',
-    points: [
-      'Based on the banking association’s reporting process (Decision 71)',
-      'Customer view and bank view share one case history',
-      'Reviewed twice after the first version; eight issues found and fixed',
-    ],
-    tags: ['Fintech', 'B2B2C', 'Working product'],
-    live: { href: 'https://kip-navy.vercel.app', label: 'Try the live demo' },
-    shots: { desktop: '/img/kip-queue.webp', phone: '/img/kip-case.webp', alt: 'Kip: the bank console’s case queue, with the customer’s case timeline on a phone' },
-  },
   {
     slug: 'intelligent-finance-platform',
     title: 'Intelligent Finance Platform',
-    kind: 'Shipped at ATNS InfoTech',
-    when: 'live since October 2025',
+    kind: 'Work product at ATNS InfoTech',
+    status: { label: 'In use internally', tone: 'shipped' },
+    myRole: 'Product Owner and Financial Controller; the engineering team builds it',
+    when: 'October 2025 to now',
     lead: 'An internal platform with 7 AI agents for invoices, bank reconciliation and expense checks. I work as its Product Owner, and as Financial Controller I also use it every month.',
     points: [
       'Month-end close from about a week to 2–3 hours',
@@ -202,15 +195,34 @@ export const work: Work[] = [
     tags: ['AI', 'Finance', 'Product ownership'],
   },
   {
+    slug: 'kip',
+    title: 'Kip',
+    kind: 'Personal project',
+    status: { label: 'Working demo · simulated banks', tone: 'demo' },
+    myRole: 'Solo: research, requirements, product decisions and delivery',
+    when: 'December 2026',
+    lead: 'A demo for people in Vietnam who have just sent money to a scammer. They file one structured report to their own bank and can follow its progress, while bank staff handle the same case in a separate view. The design follows the Vietnam Banks Association’s reporting process.',
+    points: [
+      'Turned the banking association’s reporting process (Decision 71) into an 8-state case lifecycle with clear owners',
+      'Customer app and bank console share one append-only case history',
+      'Two PM reviews of my own build found eight gaps; all eight are fixed',
+    ],
+    tags: ['Fintech', 'B2B2C', 'Working product'],
+    live: { href: 'https://kip-navy.vercel.app', label: 'Try the live demo' },
+    shots: { desktop: '/img/kip-queue.webp', phone: '/img/kip-case.webp', alt: 'Kip: the bank console’s case queue, with the customer’s case timeline on a phone' },
+  },
+  {
     slug: 'floaty',
     title: 'Floaty',
-    kind: 'Personal project, working app',
+    kind: 'Personal project',
+    status: { label: 'Public working app · no tracked users yet', tone: 'demo' },
+    myRole: 'Solo: product decisions, requirements, design and build',
     when: 'December 2026',
     lead: 'Many home and car loans in Vietnam start with a low promotional rate and then float. Floaty estimates what a borrower will pay after the promotion ends, and compares keeping the loan, paying part of it early, or refinancing.',
     points: [
-      'Loan calculations checked against an independent reference in 6 cases',
-      'Can read a contract photo; the user confirms each field before it is used',
-      'No account or bank connection; data stays on the device',
+      'Loan maths is plain code, checked against an independently written reference in 6 cases',
+      'AI only reads contract photos; every field it suggests waits for the user to confirm it',
+      'No account or bank connection; loan data stays in the browser, and only photos the user chooses are sent to be read',
     ],
     tags: ['Fintech', 'Consumer', 'Working product'],
     live: { href: 'https://floaty-ibow.vercel.app/#/mau', label: 'Try it with sample data' },
@@ -219,13 +231,35 @@ export const work: Work[] = [
 ];
 
 export const moreWork = [
-  { title: 'Shotlist', note: 'AI prototype, one day, 2026', text: 'Turns a product brief into three video ad concepts, nine hooks to test and checked prompts for video models.', href: '/work/shotlist/' },
+  { title: 'Shotlist', note: 'Prototype, not hosted · one day, 2026', text: 'Turns a product brief into three video ad concepts, nine hooks to test and checked prompts for video models.', href: '/work/shotlist/' },
   { title: 'House Credit Vietnam product case', note: 'AIESEC H4TF, team leader, top 5, 2026', text: 'Reframed a lending complaint as a decision-confidence problem through user research, then designed a Customer, System, AI and Human workflow in BPMN with a 5-phase, $220K rollout plan.' },
   { title: 'MoMo Talent CreditTech case', note: '2026', text: 'A full product case defending a 20–35% annual consumer loan rate, with PM structure and BPMN process diagrams.' },
   { title: 'Determinants of Vietnam’s pharmaceutical imports', note: 'Graduation thesis, FTU, 2026', text: 'A gravity-model panel of 649 observations across 59 exporting countries, estimated with PPML and fixed effects and tested with 13 robustness checks in R.' },
   { title: 'Economic uncertainty and food security in Vietnam', note: 'Student research, consolation prize, 2026', text: 'A monthly 2008–2023 series with a PCA-based digitalisation index, estimated with ARDL models.' },
   { title: 'Retail fulfilment BI analysis', note: 'Independent project', text: 'Found a warehouse-level fulfilment anomaly through SQL root-cause analysis of a synthetic 6,000-order dataset across 4 regions and 3 warehouses.' },
 ] as { title: string; note: string; text: string; href?: string }[];
+
+// Artifacts on the case-study pages, listed on the home page for BA and product hiring managers.
+export const samples = [
+  { type: 'BPMN', title: 'Reporting a scam transfer, across four parties', what: 'Victim, Kip, the victim’s bank and the receiving bank, following Decision 71.', href: '/work/kip/#process' },
+  { type: 'State model', title: 'Kip case lifecycle and who may change it', what: '8 states, 10 transitions, each owned by one role and enforced in the database.', href: '/work/kip/#lifecycle' },
+  { type: 'Business rules', title: 'Permissions and rules in Kip', what: 'What a customer, staff member, team lead and support can see and do.', href: '/work/kip/#rules' },
+  { type: 'Before / after', title: 'Month-end close at ATNS', what: 'Manual steps before, AI agents plus a human review gate after.', href: '/work/intelligent-finance-platform/#before-after' },
+  { type: 'Data flow', title: 'Where AI stops and plain calculation starts in Floaty', what: 'What stays in the browser, what is sent to the AI service, and what the user must confirm.', href: '/work/floaty/#architecture' },
+  { type: 'Prioritisation', title: 'Review findings ranked P0 to P2', what: 'Gaps found in my own builds, why each was ranked, and what shipped.', href: '/work/kip/#reviews' },
+];
+
+// Each BA skill with the evidence for it. "At work" comes from the CV; "On this site" links to artifacts.
+export const competencies = [
+  { skill: 'Requirement elicitation', work: 'Finance team pain points into PRDs at ATNS; a global client’s requirements at SmartOSC', site: 'Kip and Floaty problem framing from regulation and press cases' },
+  { skill: 'BRD, FRD, SRS', work: 'BRD for a bank’s CRM module at PwC; PRD, BRD and SRS at AVT', site: 'Kip business rules and permissions' },
+  { skill: 'User stories and acceptance criteria', work: 'User stories at PwC and SmartOSC', site: 'Kip and Floaty: business rules written down, then kept as automated tests' },
+  { skill: 'Process modelling (BPMN)', work: 'Process flows at PwC and SmartOSC; 4-lane BPMN in the H4TF case', site: 'Kip reporting process; ATNS before and after' },
+  { skill: 'Stakeholder management', work: 'Weekly and monthly status reports as PMO; coordinating development, QA, architecture and DevOps on UAT defects at PwC', site: 'Kip stakeholder map' },
+  { skill: 'UAT and release checks', work: '12 UAT defects handled at PwC; each ATNS feature checked against a live close', site: 'Test evidence on the Kip and Floaty pages' },
+  { skill: 'SQL and data analysis', work: 'Power BI reporting on the monthly P&L at ATNS; DataCamp SQL Associate', site: 'Retail fulfilment analysis; KPI definitions in Kip' },
+  { skill: 'Agile delivery', work: 'Scrum at SmartOSC and AVT; backlog and roadmap at ATNS', site: 'Review rounds and release order in Kip and Floaty' },
+];
 
 // How I work: one method, each step backed by something on this site.
 export const method = [
