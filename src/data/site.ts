@@ -173,6 +173,7 @@ export type Work = {
   points: string[];
   tags: string[];
   live?: { href: string; label: string };
+  code?: string;
   shots?: { desktop?: string; phone?: string; alt: string };
 };
 
@@ -209,6 +210,7 @@ export const work: Work[] = [
     ],
     tags: ['Fintech', 'B2B2C', 'Working product'],
     live: { href: 'https://kip-navy.vercel.app', label: 'Try the live demo' },
+    code: 'https://github.com/hqanhpham-dot/kip',
     shots: { desktop: '/img/kip-queue.webp', phone: '/img/kip-case.webp', alt: 'Kip: the bank console’s case queue, with the customer’s case timeline on a phone' },
   },
   {
@@ -226,6 +228,7 @@ export const work: Work[] = [
     ],
     tags: ['Fintech', 'Consumer', 'Working product'],
     live: { href: 'https://floaty-ibow.vercel.app/#/mau', label: 'Try it with sample data' },
+    code: 'https://github.com/hqanhpham-dot/floaty',
     shots: { phone: '/img/fl-loan.webp', alt: 'Floaty on a phone: a sample home loan showing the payment after the promo period ends' },
   },
 ];

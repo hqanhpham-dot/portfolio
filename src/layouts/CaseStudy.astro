@@ -17,9 +17,10 @@ interface Props {
   imageW?: number;
   imageH?: number;
   live?: { href: string; label: string };
+  code?: string;
   status?: { label: string; tone: 'shipped' | 'demo' | 'proto' };
 }
-const { title, seoTitle, description, lede, facts, image, imageAlt = '', caption, prev, next, toc, imageW = 1600, imageH = 1060, live, status } = Astro.props;
+const { title, seoTitle, description, lede, facts, image, imageAlt = '', caption, prev, next, toc, imageW = 1600, imageH = 1060, live, code, status } = Astro.props;
 const hasHero = Astro.slots.has('hero');
 ---
 <Base title={seoTitle} description={description} image={image || '/og.png'} type="article" current="work">
@@ -29,7 +30,7 @@ const hasHero = Astro.slots.has('hero');
       {status && <p class="cs-status"><span class={`status-chip ${status.tone}`}>{status.label}</span></p>}
       <h1>{title}</h1>
       <p class="lede">{lede}</p>
-      {live && <p class="cs-live"><a class="btn" href={live.href} target="_blank" rel="noopener">{live.label} ↗<span class="sr"> (opens in a new tab)</span></a></p>}
+      {(live || code) && <p class="cs-live">{live && <a class="btn" href={live.href} target="_blank" rel="noopener">{live.label} ↗<span class="sr"> (opens in a new tab)</span></a>}{code && <a class="btn" href={code} target="_blank" rel="noopener">Source code on GitHub ↗<span class="sr"> (opens in a new tab)</span></a>}</p>}
       <dl class="facts">
         {facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
       </dl>
@@ -68,7 +69,7 @@ const hasHero = Astro.slots.has('hero');
   .cs-head .back:hover { color: var(--burgundy); }
   .cs-head h1 { font-family: var(--serif); font-weight: 400; font-size: var(--step-4); letter-spacing: -0.025em; line-height: 1.02; max-width: 16ch; margin-top: 22px; }
   .cs-head .lede { font-size: var(--step-1); line-height: 1.5; color: var(--ink-2); max-width: 36em; margin: 26px 0 0; }
-  .cs-live { margin: 28px 0 0; }
+  .cs-live { margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 12px; }
   .cs-status { margin: 22px 0 -8px; }
   .toc-m { display: none; }
   .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 40px 0 0; padding-top: 18px; border-top: 1px solid var(--ink); }
