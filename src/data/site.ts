@@ -30,7 +30,7 @@ export type Job = {
 export const jobs: Job[] = [
   {
     org: 'SmartOSC',
-    context: 'Digital commerce and technology consultancy',
+    context: 'Digital commerce and technology consultancy, full-time',
     role: 'Fresher Business Analyst',
     start: 'Oct 2026',
     end: 'Now',
