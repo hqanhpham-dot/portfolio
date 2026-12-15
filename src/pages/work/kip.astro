@@ -36,25 +36,25 @@ const decisions = [
 
 // Lifecycle as defined in the Kip repo: src/domain/case-state.ts and the transition_defs table.
 const transitions = [
-  ['T1', 'Draft → Sent to Kip', 'Customer, after the email code', 'Commitment ticked, and a receiving account or a receipt. The same submit key twice creates one case.'],
-  ['T2', 'Sent → Accepted by bank', 'Bank staff', 'If filed on someone’s behalf, the bank must have contacted the account owner first.'],
-  ['T3', 'Sent → Not accepted', 'Bank staff', 'A reason is required and shown to the customer.'],
-  ['T4', 'Sent, Accepted or Interbank step → Needs info', 'Bank staff', 'Lists the items and a reply date. The dialog shows what was already asked and answered.'],
-  ['T5', 'Needs info → back to the previous state', 'Bank staff', 'Only to the state saved when the request was made.'],
-  ['T6', 'Accepted → Interbank request recorded', 'Bank staff', 'Recorded by hand: Kip does not send Form 01 itself.'],
-  ['T7', 'Interbank step → Response recorded', 'Bank staff', 'Staff text checked against banned phrases.'],
-  ['T8', 'Response recorded → Closed', 'Bank staff', 'An outcome is required.'],
-  ['T9', 'Accepted, Interbank step or Response → Closed early', 'Bank staff', 'Only for a duplicate, a withdrawal or a case that is not eligible, with an explanation.'],
-  ['T10', 'Sent → Withdrawn and closed', 'Customer', 'Only before the bank accepts. After that, withdrawal is a request the bank decides on.'],
+  ['T1', 'Draft becomes Sent to Kip', 'Customer, after the email code', 'Commitment ticked, and a receiving account or a receipt. The same submit key twice creates one case.'],
+  ['T2', 'Sent becomes Accepted by bank', 'Bank staff', 'If filed on someone’s behalf, the bank must have contacted the account owner first.'],
+  ['T3', 'Sent becomes Not accepted', 'Bank staff', 'A reason is required and shown to the customer.'],
+  ['T4', 'Sent, Accepted or Interbank step becomes Needs info', 'Bank staff', 'Lists the items and a reply date. The dialog shows what was already asked and answered.'],
+  ['T5', 'Needs info goes back to the previous state', 'Bank staff', 'Only to the state saved when the request was made.'],
+  ['T6', 'Accepted becomes Interbank request recorded', 'Bank staff', 'Recorded by hand: Kip does not send Form 01 itself.'],
+  ['T7', 'Interbank step becomes Response recorded', 'Bank staff', 'Staff text checked against banned phrases.'],
+  ['T8', 'Response recorded becomes Closed', 'Bank staff', 'An outcome is required.'],
+  ['T9', 'Accepted, Interbank step or Response becomes Closed early', 'Bank staff', 'Only for a duplicate, a withdrawal or a case that is not eligible, with an explanation.'],
+  ['T10', 'Sent becomes Withdrawn and closed', 'Customer', 'Only before the bank accepts. After that, withdrawal is a request the bank decides on.'],
 ];
 
 const permissions = [
   ['See a case', 'Their own cases', 'Cases at their bank', 'Cases at their bank', 'No case content, only the technical log'],
-  ['File, submit or withdraw (before acceptance)', 'Yes', '–', '–', '–'],
-  ['Accept, decline, ask for more, record steps, close', '–', 'Yes', 'Yes', '–'],
-  ['Escalate a case with a reason', '–', 'Yes', 'Yes', '–'],
-  ['Record how an escalation was resolved', '–', '–', 'Yes', '–'],
-  ['Change wait thresholds', '–', '–', 'Yes', '–'],
+  ['File, submit or withdraw (before acceptance)', 'Yes', 'No', 'No', 'No'],
+  ['Accept, decline, ask for more, record steps, close', 'No', 'Yes', 'Yes', 'No'],
+  ['Escalate a case with a reason', 'No', 'Yes', 'Yes', 'No'],
+  ['Record how an escalation was resolved', 'No', 'No', 'Yes', 'No'],
+  ['Change wait thresholds', 'No', 'No', 'Yes', 'No'],
   ['Edit or delete the case history', 'No one, including administrators. A correction is a new event.', '', '', ''],
 ];
 
@@ -101,7 +101,7 @@ const reviews = [
   lede="In the hours after a scam transfer, the money may still be traceable, but victims are often stressed and their reports are incomplete. Kip is a demo that helps a victim send a complete report to their own bank, and shows both the customer and the bank what the next step is."
   facts={[
     { k: 'My role', v: 'Solo: research, product decisions, design and delivery' },
-    { k: 'When', v: '7–14 December 2026' },
+    { k: 'When', v: '7-14 December 2026' },
     { k: 'Status', v: 'Working demo; every bank and email in it is simulated; no real users' },
     { k: 'Stack', v: 'Next.js, Supabase (Postgres), Vercel. Free tier only' },
   ]}
@@ -110,7 +110,7 @@ const reviews = [
   prev={{ href: '/work/floaty/', title: 'Floaty' }}
   next={{ href: '/work/intelligent-finance-platform/', title: 'Intelligent Finance Platform' }}
   toc={toc}
-  status={{ label: 'Working demo · simulated banks', tone: 'demo' }}
+  status={{ label: 'Working demo, simulated banks', tone: 'demo' }}
 >
   <Showcase slot="hero" desktop="/img/kip-queue.webp" phone="/img/kip-case.webp" alt="Kip: the bank console’s queue sorted by who must act, and the customer’s case timeline on a phone" eager />
 
@@ -205,7 +205,7 @@ const reviews = [
         { from: 'r8', to: 'b9', label: 'reply' },
         { from: 'b9', to: 'k10' },
       ]}
-      label="Working demo · both banks simulated"
+      label="Working demo, both banks simulated"
       caption="Simplified: early close, withdrawal and escalation are left out here and shown in the lifecycle below. S1 to S8 are the case states."
       source="Vietnam Banks Association Decision 71/QĐ-HHNH and Kip’s state machine."
       text={[
@@ -280,13 +280,13 @@ const reviews = [
         { from: 's4', to: 's3', label: 'T5', dashed: true },
       ]}
       legend={false}
-      label="Working demo · defined in code and database"
+      label="Working demo, defined in code and database"
       caption="Main path only. T4 can also start from S2 and S6, and T5 returns to whichever state the case was in. Early close (T9) and customer withdrawal (T10) go straight to S8; see the table."
       source="Kip repository: src/domain/case-state.ts and the transition_defs table, kept in step by a test."
       text={transitions.map((t) => `${t[0]}: ${t[1]}. Who: ${t[2]}. Rule: ${t[3]}`)}
     />
     <div class="tablewrap"><table>
-      <thead><tr><th>Transition</th><th>From → to</th><th>Who</th><th>Business rule</th></tr></thead>
+      <thead><tr><th>Transition</th><th>Change</th><th>Who</th><th>Business rule</th></tr></thead>
       <tbody>{transitions.map((t) => <tr><td><strong>{t[0]}</strong></td><td>{t[1]}</td><td>{t[2]}</td><td>{t[3]}</td></tr>)}</tbody>
     </table></div>
   </section>
@@ -333,7 +333,7 @@ const reviews = [
         { from: 'a6', to: 'a5', label: 'purge' },
       ]}
       legend={false}
-      label="Working demo · free tiers only"
+      label="Working demo, free tiers only"
       caption="The secret server key never reaches the browser; a check in the build pipeline fails if it does. The highlighted box is where the business rules live."
       source="Kip repository: docs/architecture.md, vercel.json and the database migrations."
       text={[

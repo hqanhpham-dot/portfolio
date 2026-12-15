@@ -63,7 +63,7 @@ export const jobs: Job[] = [
     end: 'Now',
     summary: 'Runs the month-end close and owns the internal AI finance platform that now does much of it.',
     did: [
-      'Cut month-end close from about a week to 2–3 hours as Product Owner of the Intelligent Finance Platform, an internal product with 7 AI agents.',
+      'Cut month-end close from about a week to 2-3 hours as Product Owner of the Intelligent Finance Platform, an internal product with 7 AI agents.',
       'Turned the finance team’s pain points into PRDs, user stories and a prioritised roadmap, and checked each feature against a live close before release.',
       'Reduced management report preparation from a day to about 2 hours with Power BI dashboards connected to the monthly P&L.',
       'Since August 2026, also write business plans and support go-to-market work for Qatar; generated 2 new leads through pitching, client meetings and outreach.',
@@ -147,7 +147,7 @@ export const education = [
   {
     title: 'Bachelor of International Economics',
     where: 'Foreign Trade University, Hanoi',
-    when: 'Sep 2023 – Dec 2026 (expected)',
+    when: 'Sep 2023 - Dec 2026 (expected)',
     note: 'GPA 3.66 / 4.0. IELTS 7.0.',
   },
 ];
@@ -189,7 +189,7 @@ export const work: Work[] = [
     when: 'October 2025 to now',
     lead: 'An internal platform with 7 AI agents for invoices, bank reconciliation and expense checks. I work as its Product Owner, and as Financial Controller I also use it every month.',
     points: [
-      'Month-end close from about a week to 2–3 hours',
+      'Month-end close from about a week to 2-3 hours',
       'Management reports from a day to about 2 hours',
       'About 94% of AI outputs correct, so a person still reviews each close',
     ],
@@ -199,7 +199,7 @@ export const work: Work[] = [
     slug: 'kip',
     title: 'Kip',
     kind: 'Personal project',
-    status: { label: 'Working demo · simulated banks', tone: 'demo' },
+    status: { label: 'Working demo, simulated banks', tone: 'demo' },
     myRole: 'Solo: research, requirements, product decisions and delivery',
     when: 'December 2026',
     lead: 'A demo for people in Vietnam who have just sent money to a scammer. They file one structured report to their own bank and can follow its progress, while bank staff handle the same case in a separate view. The design follows the Vietnam Banks Association’s reporting process.',
@@ -217,7 +217,7 @@ export const work: Work[] = [
     slug: 'floaty',
     title: 'Floaty',
     kind: 'Personal project',
-    status: { label: 'Public working app · no tracked users yet', tone: 'demo' },
+    status: { label: 'Public working app, no tracked users yet', tone: 'demo' },
     myRole: 'Solo: product decisions, requirements, design and build',
     when: 'December 2026',
     lead: 'Many home and car loans in Vietnam start with a low promotional rate and then float. Floaty estimates what a borrower will pay after the promotion ends, and compares keeping the loan, paying part of it early, or refinancing.',
@@ -234,10 +234,10 @@ export const work: Work[] = [
 ];
 
 export const moreWork = [
-  { title: 'Shotlist', note: 'Prototype, not hosted · one day, 2026', text: 'Turns a product brief into three video ad concepts, nine hooks to test and checked prompts for video models.', href: '/work/shotlist/' },
+  { title: 'Shotlist', note: 'Prototype, not hosted, one day, 2026', text: 'Turns a product brief into three video ad concepts, nine hooks to test and checked prompts for video models.', href: '/work/shotlist/' },
   { title: 'House Credit Vietnam product case', note: 'AIESEC H4TF, team leader, top 5, 2026', text: 'Reframed a lending complaint as a decision-confidence problem through user research, then designed a Customer, System, AI and Human workflow in BPMN with a 5-phase, $220K rollout plan.' },
   { title: 'Determinants of Vietnam’s pharmaceutical imports', note: 'Graduation thesis, FTU, 2026', text: 'A gravity-model panel of 649 observations across 59 exporting countries, estimated with PPML and fixed effects and tested with 13 robustness checks in R.' },
-  { title: 'Economic uncertainty and food security in Vietnam', note: 'Student research, consolation prize, 2026', text: 'A monthly 2008–2023 series with a PCA-based digitalisation index, estimated with ARDL models.' },
+  { title: 'Economic uncertainty and food security in Vietnam', note: 'Student research, consolation prize, 2026', text: 'A monthly 2008-2023 series with a PCA-based digitalisation index, estimated with ARDL models.' },
   { title: 'Retail fulfilment BI analysis', note: 'Independent project', text: 'Found a warehouse-level fulfilment anomaly through SQL root-cause analysis of a synthetic 6,000-order dataset across 4 regions and 3 warehouses.' },
 ] as { title: string; note: string; text: string; href?: string }[];
 

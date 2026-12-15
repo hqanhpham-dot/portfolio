@@ -21,7 +21,7 @@ const toc = [
   facts={[
     { k: 'My role', v: 'Product Owner and Financial Controller, with the engineering team' },
     { k: 'When', v: 'October 2025 to now, remote' },
-    { k: 'Users', v: 'Me, a finance team of 2–5, and the CEO through dashboards' },
+    { k: 'Users', v: 'Me, a finance team of 2-5, and the CEO through dashboards' },
     { k: 'Note', v: 'Internal tool. Details are simplified and no client data is shown.' },
   ]}
   prev={{ href: '/work/kip/', title: 'Kip' }}
@@ -34,7 +34,7 @@ const toc = [
     <p>ATNS InfoTech is a technology services company. Its finance work runs through a small team, and I joined as a junior Financial Controller, responsible among other things for the month-end close and management reporting.</p>
     <div class="week" role="img" aria-label="Before: close took five working days. Now: two to three hours of one day.">
       <div class="wk-row"><span>Before</span><i class="full">Mon</i><i class="full">Tue</i><i class="full">Wed</i><i class="full">Thu</i><i class="full">Fri</i></div>
-      <div class="wk-row"><span>Now</span><i class="part">2–3 h</i><i></i><i></i><i></i><i></i></div>
+      <div class="wk-row"><span>Now</span><i class="part">2-3 h</i><i></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
@@ -59,11 +59,11 @@ const toc = [
     <div class="tablewrap"><table>
       <thead><tr><th>Area</th><th>My part</th><th>Not my part</th></tr></thead>
       <tbody>
-        <tr><td><strong>Requirements</strong></td><td>PRDs and user stories written from the finance users’ pain points</td><td>–</td></tr>
-        <tr><td><strong>Priorities</strong></td><td>Own the product backlog and a prioritised roadmap, with the engineering team</td><td>–</td></tr>
-        <tr><td><strong>Build</strong></td><td>–</td><td>The engineering team builds the platform and its AI agents</td></tr>
-        <tr><td><strong>Release checks</strong></td><td>Check each feature against the live month-end close before release</td><td>–</td></tr>
-        <tr><td><strong>Reporting</strong></td><td>Built the Power BI dashboards connected to the monthly P&amp;L file</td><td>–</td></tr>
+        <tr><td><strong>Requirements</strong></td><td>PRDs and user stories written from the finance users’ pain points</td><td>None</td></tr>
+        <tr><td><strong>Priorities</strong></td><td>Own the product backlog and a prioritised roadmap, with the engineering team</td><td>None</td></tr>
+        <tr><td><strong>Build</strong></td><td>None</td><td>The engineering team builds the platform and its AI agents</td></tr>
+        <tr><td><strong>Release checks</strong></td><td>Check each feature against the live month-end close before release</td><td>None</td></tr>
+        <tr><td><strong>Reporting</strong></td><td>Built the Power BI dashboards connected to the monthly P&amp;L file</td><td>None</td></tr>
       </tbody>
     </table></div>
     <p class="note">I did not design the platform’s technical architecture, and because it is an internal system I do not show its code, screens or data here.</p>
@@ -73,7 +73,7 @@ const toc = [
     <h2>Before and after</h2>
     <Flow
       title="Month-end close at ATNS, before and after the platform"
-      lanes={['Before|about a week', 'Now|2–3 hours']}
+      lanes={['Before|about a week', 'Now|2-3 hours']}
       steps={5}
       nodes={[
         { id: 'b0', lane: 0, step: 0, text: 'Key in invoices|by hand' },
@@ -91,7 +91,7 @@ const toc = [
         { from: 'b0', to: 'b1' }, { from: 'b1', to: 'b2' }, { from: 'b2', to: 'b3' }, { from: 'b3', to: 'b4' },
         { from: 'n0', to: 'n1' }, { from: 'n1', to: 'n2' }, { from: 'n2', to: 'n3' }, { from: 'n3', to: 'n4' },
       ]}
-      label="In use internally · simplified"
+      label="In use internally, simplified"
       caption="Simplified to the main steps. The platform has 7 AI agents; three are shown. Times are working-time estimates from running the close each month."
       text={[
         'Before (about a week): invoices were keyed in by hand, matched against the bank by hand, expenses and supporting documents were checked one by one, and the P&L and management reports were rebuilt every month before management could read them.',
@@ -124,8 +124,8 @@ const toc = [
   <section id="results">
     <h2>Results</h2>
     <div class="figures">
-      <div><b>1 week → 2–3 h</b><span>month-end close, roughly 93–95% less time</span></div>
-      <div><b>1 day → 2 h</b><span>management report preparation, about 75% less</span></div>
+      <div><b>1 week to 2-3 h</b><span>month-end close, roughly 93-95% less time</span></div>
+      <div><b>1 day to 2 h</b><span>management report preparation, about 75% less</span></div>
       <div><b>~94%</b><span>of AI outputs correct, so each close is still reviewed by a person</span></div>
     </div>
     <p class="note">How these were measured: the close used to take about a working week of the finance team’s time; with the platform, the same work now takes two to three hours. These are working-time estimates from running the close each month, not a formal time study. The accuracy figure is the share of AI outputs that needed no correction during review.</p>

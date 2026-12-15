@@ -30,7 +30,7 @@ const hasHero = Astro.slots.has('hero');
       {status && <p class="cs-status"><span class={`status-chip ${status.tone}`}>{status.label}</span></p>}
       <h1>{title}</h1>
       <p class="lede">{lede}</p>
-      {(live || code) && <p class="cs-live">{live && <a class="btn" href={live.href} target="_blank" rel="noopener">{live.label} ↗<span class="sr"> (opens in a new tab)</span></a>}{code && <a class="btn" href={code} target="_blank" rel="noopener">Source code on GitHub ↗<span class="sr"> (opens in a new tab)</span></a>}</p>}
+      {(live || code) && <p class="cs-live">{live && <a class="btn" href={live.href} target="_blank" rel="noopener">{live.label}<span class="sr"> (opens in a new tab)</span></a>}{code && <a class="btn" href={code} target="_blank" rel="noopener">Source code on GitHub<span class="sr"> (opens in a new tab)</span></a>}</p>}
       <dl class="facts">
         {facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
       </dl>
