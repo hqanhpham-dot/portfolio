@@ -21,10 +21,10 @@ const toc = [
 
 const split = [
   ['Read the contract photo', 'Suggests up to 12 fields, each with the exact text it relied on', 'Sends the photo only when the user chooses to scan'],
-  ['Check the suggestions', '–', 'Drops any value with the wrong type or outside a set range'],
-  ['Accept a value', '–', 'Nothing is used until the user confirms or edits each field'],
+  ['Check the suggestions', 'No AI', 'Drops any value with the wrong type or outside a set range'],
+  ['Accept a value', 'No AI', 'Nothing is used until the user confirms or edits each field'],
   ['Rate after the promo ends', 'Never guesses it', 'Uses the rate the user records from the bank; otherwise shows “not known yet”'],
-  ['Interest, schedule, scenarios, prepay and refinance', '–', 'Deterministic code only, the same answer every time'],
+  ['Interest, schedule, scenarios, prepay and refinance', 'No AI', 'Deterministic code only, the same answer every time'],
   ['Personal information', 'Told to ignore names, ID and account numbers', 'Has no field for them'],
 ];
 
@@ -51,7 +51,7 @@ const priorities = [
 const rounds = [
   ['MVP', 'Calculator, loan screens, AI contract reading', 'Prove the core question can be answered'],
   ['Sprint 1', '8 calculation fixes: comparison start period, rates by effective date, empty fields no longer read as 0%', 'An audit found the tool could be confidently wrong'],
-  ['Sprints 2–3', 'Plainer copy, payment tracking, extra-principal simulator, printable report', 'Move from a one-off calculator to something used monthly'],
+  ['Sprints 2-3', 'Plainer copy, payment tracking, extra-principal simulator, printable report', 'Move from a one-off calculator to something used monthly'],
   ['Audit 2 and launch', 'Overdue reminders, import checks, installable app, monthly check-in', 'Make it safe to rely on'],
   ['PM review', 'Every screen uses the rate the user recorded for the promo end; a clear rule for which period a prepayment starts from', 'Two screens disagreed at the exact moment users need Floaty most'],
 ];
@@ -63,7 +63,7 @@ const rounds = [
   lede="Many home and car loans in Vietnam start with a low fixed rate for 6 to 24 months and then float. The information needed to estimate the new payment is in the contract, but it is spread across several clauses. Floaty brings it together in one place."
   facts={[
     { k: 'My role', v: 'Solo: product decisions, requirements and design; I also built it' },
-    { k: 'When', v: '10–14 December 2026' },
+    { k: 'When', v: '10-14 December 2026' },
     { k: 'Status', v: 'Public working app, free, installable on a phone. No usage data collected' },
     { k: 'Stack', v: 'React, TypeScript, one Vercel function for AI. No database' },
   ]}
@@ -72,7 +72,7 @@ const rounds = [
   prev={{ href: '/work/intelligent-finance-platform/', title: 'Intelligent Finance Platform' }}
   next={{ href: '/work/kip/', title: 'Kip' }}
   toc={toc}
-  status={{ label: 'Public working app · no tracked users yet', tone: 'demo' }}
+  status={{ label: 'Public working app, no tracked users yet', tone: 'demo' }}
 >
   <div slot="hero" class="fl-hero">
     <Showcase phone="/img/fl-home.webp" alt="Floaty overview: next payment, payments in the next 30 days and estimated balance" eager />
@@ -82,7 +82,7 @@ const rounds = [
 
   <section id="problem">
     <h2>Problem</h2>
-    <p>In 2026, floating rates after the promo period rose 2 to 3 points. Borrowers told the press the jump caught them out: a Hà Nội family with a 1.8 billion ₫ mortgage at about 6% for 18 months was told it would move to 11–12%, just as household income fell from 55 to 35 million a month. A car buyer in TP.HCM saw 8.2% become 18% after year one.</p>
+    <p>In 2026, floating rates after the promo period rose 2 to 3 points. Borrowers told the press the jump caught them out: a Hà Nội family with a 1.8 billion ₫ mortgage at about 6% for 18 months was told it would move to 11-12%, just as household income fell from 55 to 35 million a month. A car buyer in TP.HCM saw 8.2% become 18% after year one.</p>
     <p class="pullq">A borrower near the end of a promo period cannot easily answer: what will I pay each month after this, and is paying down or switching banks worth it?</p>
     <p>The answer depends on clauses that sit pages apart: base rate, margin, reset period, floor, prepayment fees and insurance conditions.</p>
   </section>

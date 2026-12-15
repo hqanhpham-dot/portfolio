@@ -13,7 +13,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
 <Base>
   <section class="hero wrap">
     <div class="hero-text">
-      <p class="who"><span class="role-line">Business Analyst · Product Analyst</span> <span class="sep" aria-hidden="true">·</span> Fintech, finance and enterprise technology · {profile.location}</p>
+      <p class="who"><span class="role-line">Business Analyst and Product Analyst</span> <span class="sep" aria-hidden="true">|</span> Fintech, finance and enterprise technology | {profile.location}</p>
       <h1>I turn finance and fintech problems into clear requirements and working products.</h1>
       <p class="intro">I write requirements for a fintech platform at SmartOSC, and at ATNS I am Financial Controller and Product Owner of the internal AI finance platform that shortened our month-end close. To practise the whole product cycle, I have also built two fintech demos you can try.</p>
       <div class="cta">
@@ -31,7 +31,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
 
   <section class="wrap proof" aria-label="Highlights">
     <dl>
-      <div><dt>1 week → 2–3 hours</dt><dd>Month-end close at ATNS after the finance platform went live</dd></div>
+      <div><dt>1 week to 2-3 hours</dt><dd>Month-end close at ATNS after the finance platform went live</dd></div>
       <div><dt>2 working demos</dt><dd>Kip and Floaty, personal projects open to try in a browser (no real users yet)</dd></div>
       <div><dt>140 of 291</dt><dd>User stories I tracked as PMO in a bank’s Salesforce CRM release at PwC</dd></div>
       <div><dt>Top 5</dt><dd>H4TF Product Management Season 3, as team leader</dd></div>
@@ -44,7 +44,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
       {work.map((w, i) => (
         <article class={`case ${i % 2 ? 'flip' : ''}`}>
           <div class="case-text">
-            <p class="kind"><span class={`status-chip ${w.status.tone}`}>{w.status.label}</span> <span>{w.kind} · {w.when}</span></p>
+            <p class="kind"><span class={`status-chip ${w.status.tone}`}>{w.status.label}</span> <span>{w.kind}, {w.when}</span></p>
             <h3><a href={`/work/${w.slug}/`}>{w.title}</a></h3>
             <p class="myrole"><span>My role:</span> {w.myRole}</p>
             <p class="lead">{w.lead}</p>
@@ -61,8 +61,8 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
             ) : (
               <div class="week" role="img" aria-label="Month-end close: five working days before, two to three hours now">
                 <div class="wk-row"><span>Before</span>{['Mon','Tue','Wed','Thu','Fri'].map((d) => <i class="full">{d}</i>)}</div>
-                <div class="wk-row"><span>Now</span><i class="part">2–3 h</i><i></i><i></i><i></i><i></i></div>
-                <p class="wk-big">1 week → 2–3 hours</p>
+                <div class="wk-row"><span>Now</span><i class="part">2-3 h</i><i></i><i></i><i></i><i></i></div>
+                <p class="wk-big">1 week to 2-3 hours</p>
                 <p class="wk-cap">Month-end close at ATNS InfoTech</p>
               </div>
             )}
@@ -86,7 +86,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
     <ol class="tl">
       {jobs.map((j) => (
         <li>
-          <p class="when">{j.start} – {j.end}</p>
+          <p class="when">{j.start} - {j.end}</p>
           <details>
             <summary>
               <span class="org">{j.org}</span>
@@ -226,7 +226,6 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   .samples .s-title { font-family: var(--serif); font-size: 21px; line-height: 1.25; }
   .samples .s-what { font-size: 14.5px; color: var(--ink-2); }
   .samples a:hover .s-title { color: var(--burgundy); }
-  .samples .s-title::after { content: ' →'; }
   .comp-h { font-family: var(--serif); font-size: var(--step-2); margin: clamp(36px, 5vw, 56px) 0 8px; }
   .comp table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14.5px; }
   .comp th, .comp td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); }
@@ -254,7 +253,6 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   .more, .live { font-size: 15px; font-weight: 500; text-decoration: none; padding: 4px 0; }
   .more { color: var(--navy); border-bottom: 1px solid currentColor; }
   .live { color: var(--burgundy); }
-  .live::after { content: ' ↗'; }
   .more:hover, .live:hover { color: var(--ink); }
   .case-pic { border-radius: 6px; overflow: hidden; }
 
@@ -264,7 +262,6 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   .method h3 { font-family: var(--serif); font-size: 23px; line-height: 1.2; margin: 10px 0 10px; }
   .method p { color: var(--ink-2); font-size: 15.5px; margin-bottom: 14px; flex: 1; }
   .method a { font-size: 14.5px; font-weight: 500; }
-  .method a::after { content: ' →'; }
 
   .week { background: var(--navy); color: #dfe5ee; padding: clamp(22px, 3vw, 36px); }
   .wk-row { display: grid; grid-template-columns: 62px repeat(5, minmax(0, 1fr)); gap: 6px; align-items: center; font-size: 13px; }
