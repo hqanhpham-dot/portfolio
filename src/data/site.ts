@@ -233,7 +233,6 @@ export const work: Work[] = [
 export const moreWork = [
   { title: 'Shotlist', note: 'Prototype, not hosted · one day, 2026', text: 'Turns a product brief into three video ad concepts, nine hooks to test and checked prompts for video models.', href: '/work/shotlist/' },
   { title: 'House Credit Vietnam product case', note: 'AIESEC H4TF, team leader, top 5, 2026', text: 'Reframed a lending complaint as a decision-confidence problem through user research, then designed a Customer, System, AI and Human workflow in BPMN with a 5-phase, $220K rollout plan.' },
-  { title: 'MoMo Talent CreditTech case', note: '2026', text: 'A full product case defending a 20–35% annual consumer loan rate, with PM structure and BPMN process diagrams.' },
   { title: 'Determinants of Vietnam’s pharmaceutical imports', note: 'Graduation thesis, FTU, 2026', text: 'A gravity-model panel of 649 observations across 59 exporting countries, estimated with PPML and fixed effects and tested with 13 robustness checks in R.' },
   { title: 'Economic uncertainty and food security in Vietnam', note: 'Student research, consolation prize, 2026', text: 'A monthly 2008–2023 series with a PCA-based digitalisation index, estimated with ARDL models.' },
   { title: 'Retail fulfilment BI analysis', note: 'Independent project', text: 'Found a warehouse-level fulfilment anomaly through SQL root-cause analysis of a synthetic 6,000-order dataset across 4 regions and 3 warehouses.' },
