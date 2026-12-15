@@ -13,9 +13,10 @@
   body { margin: 0; font: 9.3pt/1.18 'Liberation Serif', 'Times New Roman', Times, serif; color: #000; }
   h1 { font-size: 19pt; text-align: center; margin: 0; letter-spacing: .02em; }
   .sub { text-align: center; font-size: 10pt; margin: 1pt 0 2pt; font-style: italic; }
-  .contact { text-align: center; font-size: 8.6pt; margin: 0 0 4pt; }
-  .contact span + span::before { content: '   ·   '; }
+  .contact { text-align: center; white-space: nowrap; font-size: 8.1pt; margin: 0 0 4pt; }
+  .contact span + span::before { content: ' · '; }
   a { color: #000; text-decoration: none; }
+  .lk a { color: #1a4a8a; text-decoration: underline; }
   h2 { font-size: 10pt; text-transform: uppercase; border-bottom: 1px solid #000; margin: 4.5pt 0 2.5pt; padding-bottom: 1pt; }
   .e { margin: 0 0 2.6pt; }
   .row { display: flex; justify-content: space-between; gap: 12pt; }
@@ -31,7 +32,7 @@
 <body>
 <h1>PHAM HOANG QUYNH ANH</h1>
 <p class="sub">Business Analyst · Product Analyst · fintech, finance and enterprise technology</p>
-<p class="contact"><span>(+84) 945 454 165</span><span>hq.anhpham@gmail.com</span><span>linkedin.com/in/quynh-anh-pham-945923161</span><span>Portfolio: pham-hoang-quynh-anh.pages.dev</span></p>
+<p class="contact"><span><a href="tel:+84945454165">(+84) 945 454 165</a></span><span class="lk"><a href="mailto:hq.anhpham@gmail.com">hq.anhpham@gmail.com</a></span><span class="lk"><a href="https://www.linkedin.com/in/quynh-anh-pham-945923161">linkedin.com/in/quynh-anh-pham-945923161</a></span><span class="lk"><a href="https://github.com/hqanhpham-dot">github.com/hqanhpham-dot</a></span><span class="lk"><a href="https://pham-hoang-quynh-anh.pages.dev">pham-hoang-quynh-anh.pages.dev</a></span></p>
 
 <h2>Education</h2>
 <div class="e">
@@ -58,7 +59,7 @@
   </ul>
 </div>
 <div class="e">
-  <div class="row"><b>ATNS InfoTech (Remote)</b><span>Oct 2025 – Present</span></div>
+  <div class="row"><b>ATNS InfoTech (Remote)</b><span><span class="lk"><a href="https://pham-hoang-quynh-anh.pages.dev/work/intelligent-finance-platform/">Case study</a></span> · Oct 2025 – Present</span></div>
   <div class="it">Junior Financial Controller and Product Owner</div>
   <ul>
     <li>Cut month-end close from about a week to 2–3 hours (working-time estimate) as Product Owner of the Intelligent Finance Platform, an internal AI-powered finance product with 7 AI agents (Invoice Capture, Bank Reconciliation, Expense Audit and more); AI output is about 94% accurate, so each close is still reviewed.</li>
@@ -83,7 +84,7 @@
 
 <h2>Projects</h2>
 <div class="e">
-  <div class="row"><b>Kip: scam-report case management for victims and banks</b><span>Dec 2026</span></div>
+  <div class="row"><b>Kip: scam-report case management for victims and banks</b><span><span class="lk"><a href="https://kip-navy.vercel.app">Live demo</a> · <a href="https://github.com/hqanhpham-dot/kip">Code</a> · <a href="https://pham-hoang-quynh-anh.pages.dev/work/kip/">Case study</a></span> · Dec 2026</span></div>
   <div class="it">Self-initiated working demo with simulated banks; Next.js, Supabase (PostgreSQL), Vercel</div>
   <ul>
     <li>Turned the Vietnam Banks Association’s interbank support-request process, and 13 coded press cases, into an 8-state case lifecycle shared by a victim app and a bank console; each state change is role-checked in the database.</li>
@@ -91,7 +92,7 @@
   </ul>
 </div>
 <div class="e">
-  <div class="row"><b>Floaty: loan payment planner for the end of promotional interest rates</b><span>Dec 2026</span></div>
+  <div class="row"><b>Floaty: loan payment planner for the end of promotional interest rates</b><span><span class="lk"><a href="https://floaty-ibow.vercel.app/#/mau">Live app</a> · <a href="https://github.com/hqanhpham-dot/floaty">Code</a> · <a href="https://pham-hoang-quynh-anh.pages.dev/work/floaty/">Case study</a></span> · Dec 2026</span></div>
   <div class="it">Self-initiated public web app; React, TypeScript, Gemini API</div>
   <ul>
     <li>Estimates payments after the promo period and compares keeping, prepaying or refinancing, with fees and insurance included; no account, and loan data stays in the browser.</li>
