@@ -52,6 +52,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
             <div class="links">
               <a class="more" href={`/work/${w.slug}/`}>Read the case study<span class="sr">: {w.title}</span></a>
               {w.live && <a class="live" href={w.live.href} target="_blank" rel="noopener">{w.live.label}<span class="sr"> (opens {w.title} in a new tab)</span></a>}
+              {w.code && <a class="live" href={w.code} target="_blank" rel="noopener">Source code<span class="sr"> for {w.title} on GitHub (opens in a new tab)</span></a>}
             </div>
           </div>
           <div class="case-pic">
