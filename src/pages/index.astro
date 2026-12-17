@@ -39,7 +39,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   </section>
 
   <section class="block wrap" id="work">
-    <div class="sec-head"><h2>Selected work</h2><p>One product I own at work, then two personal projects. Each one is labelled with what is real: in use, working demo or prototype.</p></div>
+    <div class="sec-head"><h2>Selected work</h2><p>One product I own at work, two personal products, and a SQL analysis built on one of them. Each one is labelled with what is real: in use, working demo, or analysis on synthetic data.</p></div>
     <div class="cases">
       {work.map((w, i) => (
         <article class={`case ${i % 2 ? 'flip' : ''}`}>
@@ -58,6 +58,8 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
           <div class="case-pic">
             {w.shots ? (
               <Showcase desktop={w.shots.desktop} phone={w.shots.phone} alt={w.shots.alt} eager={i === 0} />
+            ) : w.figure ? (
+              <img class="case-fig" src={w.figure.src} alt={w.figure.alt} width={w.figure.w} height={w.figure.h} loading="lazy" decoding="async" />
             ) : (
               <div class="week" role="img" aria-label="Month-end close: five working days before, two to three hours now">
                 <div class="wk-row"><span>Before</span>{['Mon','Tue','Wed','Thu','Fri'].map((d) => <i class="full">{d}</i>)}</div>
@@ -219,6 +221,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   .myrole span { color: var(--mute); }
   .kind .status-chip { margin-right: 8px; vertical-align: 1px; }
   .exp-cv { font-size: 14.5px; color: var(--mute); margin: -16px 0 20px; }
+  .case-fig { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
   .samples { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
   .samples li { border-top: 1px solid var(--line); }
   .samples a { display: grid; gap: 4px; padding: 18px 0 22px; text-decoration: none; color: var(--ink); }

@@ -1,0 +1,174 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+
+const toc = [
+  { id: 'question', label: 'The business question' },
+  { id: 'data', label: 'Data and honesty note' },
+  { id: 'method', label: 'Method' },
+  { id: 'wave', label: '1. Size of the wave' },
+  { id: 'jump', label: '2. Who struggles' },
+  { id: 'priority', label: '3. Who to call first' },
+  { id: 'experiment', label: '4. Did the warning work' },
+  { id: 'value', label: '5. Is it worth it' },
+  { id: 'funnel', label: '6. Where the app path leaks' },
+  { id: 'recommendation', label: 'Recommendation' },
+  { id: 'limits', label: 'Limits' },
+  { id: 'lessons', label: 'Lessons' },
+];
+
+const questions = [
+  ['How many loans reset, and when?', '01_reset_wave.sql', 'Date arithmetic, grouping by month'],
+  ['How much do payments jump, and who crosses 40% of income?', '02_affordability.sql', 'Annuity formula in SQL, case buckets'],
+  ['Does a bigger jump lead to more lates and more exits?', '03_shock_vs_outcomes.sql, 04_event_time_curve.sql', 'Cohorts, event-time alignment'],
+  ['Who should get a call when capacity is limited?', '05_priority_list.sql', 'Window functions: row_number, running totals'],
+  ['Did the randomised pilot work?', '06_experiment.sql, 09_power.sql', 'Two-proportion z-test, sample size'],
+  ['Is the warning worth the money?', '08_value_model.sql, 10_who_benefits.sql', 'Value model, break-even, segment split'],
+  ['Where do warned customers drop off?', '07_feature_funnel.sql', 'Event funnel'],
+];
+
+const pilot = [
+  ['30+ days late within 6 months', '3.66%', '2.57%', 'z = -2.9', 'Better'],
+  ['Refinanced to another bank within 6 months', '6.97%', '9.29%', 'z = +3.9', 'Worse'],
+];
+
+const sqlExcerpt = `ranked as (
+  select *,
+         row_number() over (order by risk_score desc, balance desc) as priority,
+         sum(balance) over (order by risk_score desc, balance desc
+                            rows unbounded preceding) as cum_balance
+  from scored
+)
+select priority, loan_id, round(100 * jump, 1) as jump_pct,
+       round(100 * pti_after, 1) as pti_after_pct,
+       case when priority <= 600 then 'call' else 'in-app warning' end as treatment
+from ranked order by priority;`;
+---
+<CaseStudy
+  title="Reset readiness: who struggles when promo rates end, and does a warning help?"
+  seoTitle="Reset readiness SQL case study"
+  description="A SQL analysis on a synthetic book of 40,000 Vietnamese home loans: the reset wave, payment shock, a priority list, a randomised warning pilot and its business value."
+  lede="Floaty helps one borrower see what happens when their promo rate ends. This analysis asks the same question from the lender’s side: when thousands of loans leave their promo rate, who will struggle, and does warning them early actually help the customer and the bank?"
+  facts={[
+    { k: 'My role', v: 'Solo: framing the question, designing the synthetic data, SQL, analysis and recommendation' },
+    { k: 'When', v: 'December 2026' },
+    { k: 'Status', v: 'Analysis on synthetic data. No real bank or customer data' },
+    { k: 'Tools', v: 'SQL (SQLite), Python standard library for data and charts' },
+  ]}
+  image="/img/rr-reset-wave.svg"
+  imageW={720}
+  imageH={354}
+  imageAlt="Bar chart of loans leaving their promo rate each month from December 2026 to November 2027, highest in the first two months"
+  caption="The reset wave in the synthetic book: 8,018 loans leave their promo rate in the next 12 months, with the largest payment jumps in the first two."
+  code="https://github.com/hqanhpham-dot/floaty/tree/main/analytics"
+  prev={{ href: '/work/floaty/', title: 'Floaty' }}
+  next={{ href: '/work/kip/', title: 'Kip' }}
+  toc={toc}
+  status={{ label: 'Analysis on synthetic data', tone: 'proto' }}
+>
+  <section id="question">
+    <h2>The business question</h2>
+    <p>A retail lending team plans a “30 days before your rate changes” message, like the one in Floaty. Before sending it to everyone, the team needs to know whether it reduces late payments, whether it has side effects, and who should get a phone call instead of an app message.</p>
+    <p class="pullq">Does an early warning help borrowers through the reset, and is it worth it for the bank?</p>
+  </section>
+
+  <section id="data">
+    <h2>Data and honesty note</h2>
+    <p><strong>All data is synthetic.</strong> A script with a fixed seed builds a fictional book of 40,000 home loans in five tables: loans, monthly payments, the base rate, the warning experiment and in-app events. The shape follows how Vietnamese home loans are usually sold: a fixed promo rate for 6 to 36 months, then a base rate plus a margin, reset every three months, sometimes with a floor.</p>
+    <p>Every effect in the data, including the effect of the warning, is an assumption written into the script. The SQL recovers what the script put in. The work shows the method and the reasoning, not facts about any real bank.</p>
+  </section>
+
+  <section id="method">
+    <h2>Method</h2>
+    <p>Seven questions, each answered by one or two SQL files that anyone can rerun.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Question</th><th>SQL file</th><th>Technique</th></tr></thead>
+      <tbody>{questions.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
+    </table></div>
+  </section>
+
+  <section id="wave">
+    <h2>1. Size of the wave</h2>
+    <p>8,018 active loans, about 18,000 billion ₫ of balance, leave their promo rate in the next 12 months. 886 reset in December 2026 alone, and the largest payment jumps (on average +15%) come in the first two months. The team has little time to prepare.</p>
+  </section>
+
+  <section id="jump">
+    <h2>2. Who struggles</h2>
+    <p>About one in six borrowers who reset in the next year (1,350 loans) moves from under 40% of income on repayments to over 40%. 1,585 end above 50%. The 40% line is a common rule of thumb used here for illustration; a bank would use its own policy.</p>
+    <p>The size of the jump matters more than the new rate itself. Loans whose payment rose 20-30% were 30 or more days late within six months about 2.6 times as often as loans with a jump under 10% (7.0% against 2.7%). They also moved to another bank more often (8.3% against 6.0%). Late payments cluster in the first five months after the reset and then fade.</p>
+    <figure class="chart"><img src="/img/rr-jump-vs-outcomes.svg" alt="Bar chart: the share of loans 30 or more days late and the share refinanced out both rise with the size of the payment jump" width="720" height="354" loading="lazy" decoding="async" /></figure>
+    <figure class="chart"><img src="/img/rr-event-time.svg" alt="Line chart: late payments by month since the reset, peaking in the first five months and then falling" width="720" height="354" loading="lazy" decoding="async" /></figure>
+  </section>
+
+  <section id="priority">
+    <h2>3. Who to call first</h2>
+    <p>For the 2,498 loans resetting in the next 90 days, each loan gets a simple score from 0 to 1: 45% payment jump, 35% repayments as a share of income after the reset, 20% recent late months. The weights are a starting assumption that a risk team could change. With an assumed capacity of 150 calls a week, the top 600 get a call. They average a +22% jump and 52% of income, against +13% and 38% for everyone else.</p>
+    <p>A running total of balance shows how much of the book each extra call covers, which helps the team argue for more call capacity or less.</p>
+    <pre class="sql"><code>{sqlExcerpt}</code></pre>
+  </section>
+
+  <section id="experiment">
+    <h2>4. Did the warning work?</h2>
+    <p>Loans resetting from January to September 2026 were split at random, half with the warning and half without.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Measure</th><th>No warning</th><th>Warning</th><th>Test</th><th>Result</th></tr></thead>
+      <tbody>{pilot.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{r[4]}</td></tr>)}</tbody>
+    </table></div>
+    <p>The warning reduced late payments, but warned customers also compared offers and more of them left. The test was large enough: about 3,900 loans per arm were needed to detect the difference in late payments, and each arm had about 4,100.</p>
+    <figure class="chart narrow"><img src="/img/rr-experiment.svg" alt="Paired bars: late payments fall with the warning, while refinancing out rises" width="520" height="354" loading="lazy" decoding="async" /></figure>
+  </section>
+
+  <section id="value">
+    <h2>5. Is it worth it?</h2>
+    <p>I assumed 25 million ₫ of cost for each loan that reaches 30 days late and 18 million ₫ of lost margin for each customer who leaves. Both are placeholders for finance to replace.</p>
+    <div class="figures">
+      <div><b>274m ₫</b><span>saved in collections per 1,000 warned customers</span></div>
+      <div><b>419m ₫</b><span>lost through customers who leave, per 1,000</span></div>
+      <div><b>11.7m ₫</b><span>the cost of a lost customer at which the warning breaks even</span></div>
+    </div>
+    <p>On these assumptions, warning everyone loses about 147 million ₫ per 1,000 customers. Splitting by payment jump did not change the answer: the warning cut lates most in the high-jump group, but exits rose there too. The break-even figure tells finance which number matters most.</p>
+  </section>
+
+  <section id="funnel">
+    <h2>6. Where the app path leaks</h2>
+    <p>Of warned customers, 62% opened the message, 34% compared plans and 16% took an action: setting money aside, prepaying part of the loan or asking for a call. The customers who compare plans are the ones most likely to shop around, which is where a retention offer would fit.</p>
+    <figure class="chart narrow"><img src="/img/rr-funnel.svg" alt="Funnel: 100% warned, 62% opened, 34% compared plans, 16% took an action" width="560" height="354" loading="lazy" decoding="async" /></figure>
+  </section>
+
+  <section id="recommendation">
+    <h2>Recommendation</h2>
+    <ol>
+      <li><strong>Do not roll out the warning on its own.</strong> It helps customers, but on these numbers it costs the bank more in lost customers than it saves in collections.</li>
+      <li><strong>Pair it with a retention step.</strong> Give customers who compare plans a clear next step from their own bank: a rate review, a longer term or a call.</li>
+      <li><strong>Run a three-arm test</strong> on the priority list first: no warning, warning only, and warning plus a retention offer. Primary metric: 30+ days late within six months. Guardrail: refinanced out within six months. Write the decision rule down before the test starts.</li>
+      <li><strong>Replace the cost assumptions</strong> with finance’s real figures before deciding.</li>
+    </ol>
+  </section>
+
+  <section id="limits">
+    <h2>Limits</h2>
+    <ul>
+      <li>Synthetic data with planted effects. Real books have seasonality, income changes and partial prepayments that this model leaves out.</li>
+      <li>Income is the figure declared at origination and is never updated.</li>
+      <li>The base rate after November 2026 is held flat for forward-looking queries.</li>
+      <li>No customer or bank employee was interviewed for this analysis.</li>
+    </ul>
+  </section>
+
+  <section id="lessons">
+    <h2>Lessons</h2>
+    <div class="pairs">
+      <div><h3>Always add a guardrail metric</h3><p>Measured on late payments alone, the warning looks like a clear win. The refinancing guardrail changed the recommendation.</p></div>
+      <div><h3>Put the money on the table</h3><p>A short value model with stated assumptions turned two percentages into a decision, and showed which assumption to check first.</p></div>
+      <div><h3>Keep the scoring explainable</h3><p>A three-part score with written weights is easier for an operations team to trust and adjust than a model they cannot see into.</p></div>
+    </div>
+    <p class="note">Code, SQL and data generator: <a href="https://github.com/hqanhpham-dot/floaty/tree/main/analytics" target="_blank" rel="noopener">github.com/hqanhpham-dot/floaty/tree/main/analytics</a>. Running <code>python3 run_all.py</code> rebuilds the database and every result.</p>
+  </section>
+</CaseStudy>
+
+<style>
+  .chart { margin: 24px 0; }
+  .chart img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+  .chart.narrow img { max-width: 560px; }
+  .sql { overflow-x: auto; background: var(--paper, #f6f2ec); border: 1px solid var(--line); border-radius: 4px; padding: 16px 18px; font-size: 13.5px; line-height: 1.5; }
+  .sql code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>

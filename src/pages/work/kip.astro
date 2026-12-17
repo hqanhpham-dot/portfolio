@@ -25,7 +25,9 @@ const toc = [
 
 const decisions = [
   ['Build for the victim’s own bank, not a police or cross-bank portal', 'Decision 71 routes the report through the victim’s bank', 'Kip needs a bank partner to be real'],
-  ['Never show or dial a hotline number', 'Fake hotlines are a common second scam', 'One extra step for the user to find the number'],
+  ['Show only official hotlines, each with its source and the date it was checked', 'Fake hotlines are a common second scam, so a number must be traceable to the bank’s own site', 'The list covers 10 large banks and has to be rechecked by hand'],
+  ['Keep real guidance apart from the simulation', 'A victim may land on the demo for real; the call and police steps must be true, while the bank handling is clearly marked as simulated', 'A banner on every page and more copy to maintain'],
+  ['Vietnamese and English interface', 'Victims in Vietnam need Vietnamese; reviewers and recruiters may read English', 'Every new line of copy is written twice'],
   ['Accept “not known yet” for every field except amount and date', 'Incomplete reports are normal under stress; blocking them loses the report', 'Staff see “needs internal lookup” and do more work'],
   ['Wait thresholds are the bank’s own setting, not a legal deadline', 'No common deadline exists for the later steps', 'No red “overdue by law” banner, only internal reminders'],
   ['Block phrases such as “has been frozen” or “will be refunded” in the app and the database', 'A demo must never promise a freeze or a refund', 'Staff have to word updates more carefully'],
@@ -101,13 +103,13 @@ const reviews = [
   lede="In the hours after a scam transfer, the money may still be traceable, but victims are often stressed and their reports are incomplete. Kip is a demo that helps a victim send a complete report to their own bank, and shows both the customer and the bank what the next step is."
   facts={[
     { k: 'My role', v: 'Solo: research, product decisions, design and delivery' },
-    { k: 'When', v: '7-14 December 2026' },
-    { k: 'Status', v: 'Working demo; every bank and email in it is simulated; no real users' },
+    { k: 'When', v: 'December 2026' },
+    { k: 'Status', v: 'Working demo in Vietnamese and English; bank handling and email are simulated; no real users' },
     { k: 'Stack', v: 'Next.js, Supabase (Postgres), Vercel. Free tier only' },
   ]}
   live={{ href: 'https://kip-navy.vercel.app', label: 'Try the live demo' }}
   code="https://github.com/hqanhpham-dot/kip"
-  prev={{ href: '/work/floaty/', title: 'Floaty' }}
+  prev={{ href: '/work/reset-readiness/', title: 'Reset readiness' }}
   next={{ href: '/work/intelligent-finance-platform/', title: 'Intelligent Finance Platform' }}
   toc={toc}
   status={{ label: 'Working demo, simulated banks', tone: 'demo' }}
@@ -144,7 +146,7 @@ const reviews = [
       <div><h3>The victim carries the process</h3><p>Each handoff between hotline, police, their own bank and the receiving bank depends on the victim, who is often under stress.</p></div>
       <div><h3>Loss is rarely one transfer</h3><p>Scammers come back with a “wrong transfer note” or a “processing fee” for a second and third payment.</p></div>
       <div><h3>Long silences invite recovery scams</h3><p>When victims hear nothing, fake lawyers step in. One woman lost 1.89 billion ₫, then 1.25 billion ₫ more to a “recovery” service.</p></div>
-      <div><h3>Hotlines can be fake too</h3><p>A number found in a search or a chat can belong to the scammer. Kip never shows or dials one.</p></div>
+      <div><h3>Hotlines can be fake too</h3><p>A number found in a search or a chat can belong to the scammer. Kip shows only numbers taken from each bank’s official site, with the source linked and the date checked.</p></div>
     </div>
   </section>
 
@@ -210,7 +212,7 @@ const reviews = [
       source="Vietnam Banks Association Decision 71/QĐ-HHNH and Kip’s state machine."
       text={[
         'The victim notices the scam transfer.',
-        'The victim calls their own bank’s official hotline (outside Kip). Kip never shows or dials a number; the victim taps “I have called”.',
+        'The victim calls their own bank’s official hotline, using the number Kip lists from the bank’s own site, and taps “I have called”.',
         'The victim files the case in six short steps. Every field except amount and date accepts “Unknown”.',
         'Kip checks a six-digit email code and creates the case (state S2, sent to Kip).',
         'Bank staff review it and either accept (S3) or decline with a reason (S5).',
@@ -233,10 +235,11 @@ const reviews = [
     </div>
     <h3>Customer journey</h3>
     <ol>
-      <li><strong>Emergency page.</strong> Call your bank’s official hotline first. A call card says what to say and what to note down. After the call, one tap records the time and moves the main button to “Report on Kip”.</li>
+      <li><strong>Emergency page.</strong> Call your bank’s official hotline first; Kip lists the official numbers of 10 large banks with their sources. A call card says what to say and what to note down. After the call, one tap records the time and moves the main button to “Report on Kip”.</li>
       <li><strong>Six short reporting steps.</strong> Transaction, receiving account, what happened, you and your bank, review, email code. Every field except amount and date accepts “Unknown”.</li>
       <li><strong>Case page.</strong> Milestones with real times from the log; anything not yet done says “not yet” and names who it is waiting on. When the bank asks for more, the customer can answer “I don’t have this”.</li>
       <li><strong>Summary.</strong> A printable case summary, clearly marked as not a bank document.</li>
+      <li><strong>After reporting.</strong> A page of real next steps for the first 24 hours: what to bring to the local police station, how to file a report in the VNeID app, and how to note down steps the victim took outside Kip.</li>
     </ol>
     <figure><img src="/img/kip-staff-case.webp" alt="Bank console case view: next action, milestones, assignment, priority and internal notes" width="1600" height="1125" loading="lazy" decoding="async" /><figcaption>Bank console: the next action sits at the top; the case is split into Overview, Cross-check, Evidence and Actions.</figcaption></figure>
     <h3>Bank console</h3>
@@ -399,7 +402,7 @@ const reviews = [
       <li><strong>Bank acceptance.</strong> Decision 71 allows online intake, but each bank chooses its own channels. A bank would have to accept a structured report from a third-party app, or run Kip’s flow inside its own app.</li>
       <li><strong>Integration.</strong> In the demo, staff record the Form 01 step by hand. A real version needs a link to the bank’s case or fraud system, and a way to send Form 01 that the receiving bank accepts.</li>
       <li><strong>Identity and data.</strong> Kip checks an email address, not a person. A bank would need its own customer authentication and a data-protection agreement.</li>
-      <li><strong>Trust.</strong> Scam victims are, reasonably, wary of new apps. This is why Kip shows no phone numbers and promises nothing it cannot do.</li>
+      <li><strong>Trust.</strong> Scam victims are, reasonably, wary of new apps. This is why Kip shows only sourced official numbers, marks every simulated step, and promises nothing it cannot do.</li>
     </ul>
     <p>The most realistic path is probably as a feature inside a bank’s or e-wallet’s own app, using Kip’s process and rules rather than a separate brand. That is an assumption to test with a bank’s fraud team.</p>
   </section>
@@ -423,7 +426,7 @@ const reviews = [
     <h2>How to try it</h2>
     <ol>
       <li>Open <a href="https://kip-navy.vercel.app" target="_blank" rel="noopener">kip-navy.vercel.app</a> and choose “Try the demo in 3 minutes”.</li>
-      <li>Look at the emergency page: no phone number, a call card with what to say.</li>
+      <li>Look at the emergency page: official bank hotlines with their sources, and a call card with what to say.</li>
       <li>File a case with <a href="https://kip-navy.vercel.app/report?sample=1" target="_blank" rel="noopener">sample data</a>, leave one field as “Unknown”, and confirm with the simulated email code.</li>
       <li>Switch to the bank console: the case sits in “needs you” with its Form 01 gaps marked.</li>
       <li>Accept it, ask for the missing field, then escalate it to the team lead with a reason.</li>
