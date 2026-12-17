@@ -1,30 +1,88 @@
 ---
 import CaseStudy from '../../layouts/CaseStudy.astro';
 import Showcase from '../../components/Showcase.astro';
+import Flow from '../../components/Flow.astro';
 
 const toc = [
   { id: 'context', label: 'Context' },
   { id: 'problem', label: 'Problem' },
   { id: 'research', label: 'Research' },
   { id: 'users', label: 'Users' },
+  { id: 'stakeholders', label: 'Stakeholders' },
+  { id: 'process', label: 'Process (BPMN)' },
   { id: 'solution', label: 'Solution' },
+  { id: 'lifecycle', label: 'Case lifecycle' },
+  { id: 'rules', label: 'Permissions and rules' },
+  { id: 'architecture', label: 'Architecture' },
   { id: 'decisions', label: 'Key decisions' },
-  { id: 'quality', label: 'Quality' },
+  { id: 'quality', label: 'Test evidence' },
   { id: 'reviews', label: 'PM reviews' },
+  { id: 'adoption', label: 'Adoption challenges' },
   { id: 'outcome', label: 'Outcome' },
   { id: 'demo', label: 'How to try it' },
   { id: 'lessons', label: 'Lessons' },
 ];
 
 const decisions = [
-  ['Build for the victim’s own bank, not a police or cross-bank portal', 'Decision 71 routes the report through the victim’s bank', 'Kịp needs a bank partner to be real'],
-  ['Never show or dial a hotline number', 'Fake hotlines are a common second scam', 'One extra step for the user to find the number'],
+  ['Build for the victim’s own bank, not a police or cross-bank portal', 'Decision 71 routes the report through the victim’s bank', 'Kip needs a bank partner to be real'],
+  ['Show only official hotlines, each with its source and the date it was checked', 'Fake hotlines are a common second scam, so a number must be traceable to the bank’s own site', 'The list covers 10 large banks and has to be rechecked by hand'],
+  ['Keep real guidance apart from the simulation', 'A victim may land on the demo for real; the call and police steps must be true, while the bank handling is clearly marked as simulated', 'A banner on every page and more copy to maintain'],
+  ['Vietnamese and English interface', 'Victims in Vietnam need Vietnamese; reviewers and recruiters may read English', 'Every new line of copy is written twice'],
   ['Accept “not known yet” for every field except amount and date', 'Incomplete reports are normal under stress; blocking them loses the report', 'Staff see “needs internal lookup” and do more work'],
   ['Wait thresholds are the bank’s own setting, not a legal deadline', 'No common deadline exists for the later steps', 'No red “overdue by law” banner, only internal reminders'],
-  ['Block phrases like “đã phong toả” (frozen) in the app and the database', 'A demo must never promise a freeze or a refund', 'Staff have to word updates more carefully'],
+  ['Block phrases such as “has been frozen” or “will be refunded” in the app and the database', 'A demo must never promise a freeze or a refund', 'Staff have to word updates more carefully'],
   ['Case states enforced in the database, not only in the app', 'No route bug or direct API call can skip a step', 'Changing the flow needs a database migration'],
   ['Free tier only (Vercel Hobby, Supabase Free)', 'A portfolio product should cost nothing to keep running', 'Supabase pauses idle projects; email limits are low'],
   ['Keep the site out of search engines', 'A real victim must find their bank, not a demo', 'Less organic traffic to the portfolio'],
+];
+
+// Lifecycle as defined in the Kip repo: src/domain/case-state.ts and the transition_defs table.
+const transitions = [
+  ['T1', 'Draft becomes Sent to Kip', 'Customer, after the email code', 'Commitment ticked, and a receiving account or a receipt. The same submit key twice creates one case.'],
+  ['T2', 'Sent becomes Accepted by bank', 'Bank staff', 'If filed on someone’s behalf, the bank must have contacted the account owner first.'],
+  ['T3', 'Sent becomes Not accepted', 'Bank staff', 'A reason is required and shown to the customer.'],
+  ['T4', 'Sent, Accepted or Interbank step becomes Needs info', 'Bank staff', 'Lists the items and a reply date. The dialog shows what was already asked and answered.'],
+  ['T5', 'Needs info goes back to the previous state', 'Bank staff', 'Only to the state saved when the request was made.'],
+  ['T6', 'Accepted becomes Interbank request recorded', 'Bank staff', 'Recorded by hand: Kip does not send Form 01 itself.'],
+  ['T7', 'Interbank step becomes Response recorded', 'Bank staff', 'Staff text checked against banned phrases.'],
+  ['T8', 'Response recorded becomes Closed', 'Bank staff', 'An outcome is required.'],
+  ['T9', 'Accepted, Interbank step or Response becomes Closed early', 'Bank staff', 'Only for a duplicate, a withdrawal or a case that is not eligible, with an explanation.'],
+  ['T10', 'Sent becomes Withdrawn and closed', 'Customer', 'Only before the bank accepts. After that, withdrawal is a request the bank decides on.'],
+];
+
+const permissions = [
+  ['See a case', 'Their own cases', 'Cases at their bank', 'Cases at their bank', 'No case content, only the technical log'],
+  ['File, submit or withdraw (before acceptance)', 'Yes', 'No', 'No', 'No'],
+  ['Accept, decline, ask for more, record steps, close', 'No', 'Yes', 'Yes', 'No'],
+  ['Escalate a case with a reason', 'No', 'Yes', 'Yes', 'No'],
+  ['Record how an escalation was resolved', 'No', 'No', 'Yes', 'No'],
+  ['Change wait thresholds', 'No', 'No', 'Yes', 'No'],
+  ['Edit or delete the case history', 'No one, including administrators. A correction is a new event.', '', '', ''],
+];
+
+const stakeholders = [
+  ['Scam victim', 'Get a complete report to their bank quickly; know what happens next', 'Uses Kip or not', 'The customer view'],
+  ['Relative filing on their behalf', 'Help a parent or partner who is in shock', 'Uses Kip or not', 'Supported; the bank must reach the account owner before accepting'],
+  ['Victim’s bank: fraud and support staff', 'Complete reports, fewer repeat calls, a clear queue', 'High: decides whether a third-party intake is accepted', 'Simulated bank console'],
+  ['Team lead at the bank', 'Stuck cases, escalations, honest KPIs', 'Medium: sets wait thresholds and process', 'Lead role in the console'],
+  ['Receiving bank', 'A correct Form 01 request; acts on the receiving account', 'High for the outcome, but outside Kip', 'Recorded by hand as an event'],
+  ['Banking association and State Bank', 'The rules: Decision 71 and the SIMO fraud database', 'Sets the process Kip must follow', 'Not integrated; rules taken from public documents'],
+  ['Police', 'Criminal case, which runs separately from the bank process', 'Can be asked for documents', '“Police document received” is a recorded event'],
+];
+
+const backlog = [
+  ['P0', 'Customer withdrawal requests and corrections return the case to “needs you” and start the reply clock', 'An unread withdrawal hides real work', 'Shipped'],
+  ['P0', 'Early close from the interbank and response states', 'Every state needs an exit for the same business reasons', 'Shipped'],
+  ['P0', '“Ask for more” shows earlier requests and answers, and suggests missing Form 01 fields', 'Each repeat round costs the customer time while money may still move', 'Shipped'],
+  ['P0', 'Call card on the emergency page; the form asks whether the customer already called', 'Links the phone report to the written case', 'Shipped'],
+  ['P0', 'KPI fixes: declines excluded from first-time complete; cases currently in each stage', 'Honest metrics; stuck stages become visible', 'Shipped'],
+  ['P1', 'Escalation to a team lead with an audit trail', 'Hard cases need an owner above the case handler', 'Shipped'],
+  ['P1', 'Workload per staff member', 'Fair distribution of cases', 'Not built: low value with one staff user per demo bank'],
+  ['P1', 'A recorded “no response from the receiving bank” exit', 'Cases with no answer need an honest ending', 'Not built: the wording needs business confirmation'],
+  ['P1', 'KPIs as database views, paging of the queue', 'Needed at thousands of cases per bank', 'Not built: not needed at demo scale'],
+  ['P2', 'Business-day thresholds with an official holiday calendar', 'Thresholds in hours ignore holidays', 'Not built: no official source yet'],
+  ['P2', 'Customer notifications by email or in the bank’s app', 'Customers should not need to check the page', 'Not built: needs real integrations'],
+  ['P2', 'Interviews with victims and call-centre staff', 'All personas are still hypotheses', 'Not done yet'],
 ];
 
 const reviews = [
@@ -39,22 +97,24 @@ const reviews = [
 ];
 ---
 <CaseStudy
-  title="Kịp: helping scam victims report to their bank"
-  seoTitle="Kịp case study"
-  description="Kịp is a working B2B2C fintech demo: scam victims in Vietnam file one structured case and follow their bank’s handling, while bank staff work the same case in a console."
-  lede="In the hours after a scam transfer, the money may still be traceable, but victims are often stressed and their reports are incomplete. Kịp is a demo that helps a victim send a complete report to their own bank, and shows both the customer and the bank what the next step is."
+  title="Kip: helping scam victims report to their bank"
+  seoTitle="Kip case study"
+  description="Kip is a working B2B2C fintech demo: scam victims in Vietnam file one structured case and follow their bank’s handling, while bank staff work the same case in a console."
+  lede="In the hours after a scam transfer, the money may still be traceable, but victims are often stressed and their reports are incomplete. Kip is a demo that helps a victim send a complete report to their own bank, and shows both the customer and the bank what the next step is."
   facts={[
     { k: 'My role', v: 'Solo: research, product decisions, design and delivery' },
-    { k: 'When', v: '7–14 December 2026' },
-    { k: 'Status', v: 'Live demo; every bank and email in it is simulated' },
+    { k: 'When', v: 'December 2026' },
+    { k: 'Status', v: 'Working demo in Vietnamese and English; bank handling and email are simulated; no real users' },
     { k: 'Stack', v: 'Next.js, Supabase (Postgres), Vercel. Free tier only' },
   ]}
   live={{ href: 'https://kip-navy.vercel.app', label: 'Try the live demo' }}
-  prev={{ href: '/work/floaty/', title: 'Floaty' }}
+  code="https://github.com/hqanhpham-dot/kip"
+  prev={{ href: '/work/office-survival/', title: '9 to 5: Office Survival' }}
   next={{ href: '/work/intelligent-finance-platform/', title: 'Intelligent Finance Platform' }}
   toc={toc}
+  status={{ label: 'Working demo, simulated banks', tone: 'demo' }}
 >
-  <Showcase slot="hero" desktop="/img/kip-queue.webp" phone="/img/kip-case.webp" alt="Kịp: the bank console’s queue sorted by who must act, and the customer’s case timeline on a phone" eager />
+  <Showcase slot="hero" desktop="/img/kip-queue.webp" phone="/img/kip-case.webp" alt="Kip: the bank console’s queue sorted by who must act, and the customer’s case timeline on a phone" eager />
 
   <section id="context">
     <h2>Context</h2>
@@ -64,7 +124,7 @@ const reviews = [
       <div><b>1.9M+</b><span>transfers stopped or cancelled after a warning</span></div>
       <div><b>8,000 bn ₫+</b><span>still lost to online scams in 2025</span></div>
     </div>
-    <p>Kịp does not freeze accounts, hold money or connect to a real bank. It focuses on a smaller step: helping the victim’s bank receive a complete report sooner.</p>
+    <p>Kip does not freeze accounts, hold money or connect to a real bank. It focuses on a smaller step: helping the victim’s bank receive a complete report sooner.</p>
   </section>
 
   <section id="problem">
@@ -81,18 +141,18 @@ const reviews = [
 
   <section id="research">
     <h2>Research</h2>
-    <p>I coded 14 scam cases reported in the Vietnamese press: what the scammer asked for, what the victim did next and what got in the way. Press coverage is biased toward dramatic losses and stopped transfers, so I used it for patterns, not frequencies.</p>
+    <p>I coded 13 scam cases reported in the Vietnamese press: what the scammer asked for, what the victim did next and what got in the way. Press coverage is biased toward dramatic losses and stopped transfers, so I used it for patterns, not frequencies.</p>
     <div class="pairs">
       <div><h3>The victim carries the process</h3><p>Each handoff between hotline, police, their own bank and the receiving bank depends on the victim, who is often under stress.</p></div>
       <div><h3>Loss is rarely one transfer</h3><p>Scammers come back with a “wrong transfer note” or a “processing fee” for a second and third payment.</p></div>
       <div><h3>Long silences invite recovery scams</h3><p>When victims hear nothing, fake lawyers step in. One woman lost 1.89 billion ₫, then 1.25 billion ₫ more to a “recovery” service.</p></div>
-      <div><h3>Hotlines can be fake too</h3><p>A number found in a search or a chat can belong to the scammer. Kịp never shows or dials one.</p></div>
+      <div><h3>Hotlines can be fake too</h3><p>A number found in a search or a chat can belong to the scammer. Kip shows only numbers taken from each bank’s official site, with the source linked and the date checked.</p></div>
     </div>
   </section>
 
   <section id="users">
     <h2>Users</h2>
-    <p>All four personas are hypotheses built from the regulation and public reports. None has been validated in interviews yet.</p>
+    <p><strong>Assumed users, not research findings.</strong> All four personas are hypotheses built from the regulation and public reports. None has been validated in interviews yet.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>User</th><th>Moment</th><th>What they need</th></tr></thead>
       <tbody>
@@ -104,20 +164,82 @@ const reviews = [
     </table></div>
   </section>
 
+  <section id="stakeholders">
+    <h2>Stakeholders</h2>
+    <p>Who has a stake in a scam report, and how much each one can help or block a product like Kip. This is my own analysis from the regulation and press reports; I have not yet discussed it with any bank.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Stakeholder</th><th>What they need</th><th>Influence on adoption</th><th>In the demo</th></tr></thead>
+      <tbody>{stakeholders.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>)}</tbody>
+    </table></div>
+  </section>
+
+  <section id="process">
+    <h2>Process (BPMN)</h2>
+    <p>The reporting process as Kip models it. The two banks follow Decision 71; Kip’s part is to collect a complete report, keep one history and show who acts next. Two steps sit outside Kip: the phone call to the bank and the receiving bank’s own checks.</p>
+    <Flow
+      dir="v"
+      title="Reporting a scam transfer: victim, Kip, the victim’s bank and the receiving bank"
+      lanes={['Victim', 'Kip', 'Victim’s bank', 'Receiving bank']}
+      steps={11}
+      nodes={[
+        { id: 'v0', lane: 0, step: 0, text: 'Notices the scam transfer', kind: 'event' },
+        { id: 'v1', lane: 0, step: 1, text: 'Calls own bank’s hotline,|taps “I have called”', kind: 'ext' },
+        { id: 'v2', lane: 0, step: 2, text: 'Files the case|in six short steps' },
+        { id: 'k3', lane: 1, step: 3, text: 'Checks the email code,|creates the case (S2)' },
+        { id: 'b4', lane: 2, step: 4, text: 'Reviews: accept (S3) or|decline with a reason (S5)', kind: 'human' },
+        { id: 'b5', lane: 2, step: 5, text: 'Form 01 fields|complete?', kind: 'human' },
+        { id: 'v6', lane: 0, step: 6, text: 'Answers, or taps|“I don’t have this”' },
+        { id: 'b7', lane: 2, step: 7, text: 'Sends Form 01,|records the step (S6)' },
+        { id: 'r8', lane: 3, step: 8, text: 'Checks the receiving|account and replies', kind: 'ext' },
+        { id: 'b9', lane: 2, step: 9, text: 'Records the reply (S7),|closes the case (S8)' },
+        { id: 'k10', lane: 1, step: 10, text: 'Shows each step|with its real time', kind: 'event' },
+      ]}
+      edges={[
+        { from: 'v0', to: 'v1' },
+        { from: 'v1', to: 'v2' },
+        { from: 'v2', to: 'k3' },
+        { from: 'k3', to: 'b4' },
+        { from: 'b4', to: 'b5', label: 'accepted' },
+        { from: 'b5', to: 'v6', label: 'missing items (S4)' },
+        { from: 'b5', to: 'b7', label: 'complete' },
+        { from: 'v6', to: 'b7', label: 'answer received (back to S3)' },
+        { from: 'b7', to: 'r8', label: 'Form 01' },
+        { from: 'r8', to: 'b9', label: 'reply' },
+        { from: 'b9', to: 'k10' },
+      ]}
+      label="Working demo, both banks simulated"
+      caption="Simplified: early close, withdrawal and escalation are left out here and shown in the lifecycle below. S1 to S8 are the case states."
+      source="Vietnam Banks Association Decision 71/QĐ-HHNH and Kip’s state machine."
+      text={[
+        'The victim notices the scam transfer.',
+        'The victim calls their own bank’s official hotline, using the number Kip lists from the bank’s own site, and taps “I have called”.',
+        'The victim files the case in six short steps. Every field except amount and date accepts “Unknown”.',
+        'Kip checks a six-digit email code and creates the case (state S2, sent to Kip).',
+        'Bank staff review it and either accept (S3) or decline with a reason (S5).',
+        'If Form 01 fields are missing, staff ask for them (S4). The victim answers or taps “I don’t have this”, and the case returns to S3.',
+        'Staff send Form 01 to the receiving bank and record that step (S6). Kip does not send it.',
+        'The receiving bank checks the account and replies (outside Kip).',
+        'Staff record the reply (S7) and close the case with an outcome (S8).',
+        'Kip shows the victim each step with the time it really happened.',
+      ]}
+    />
+  </section>
+
   <section id="solution">
     <h2>Solution</h2>
     <p>Each case has one history that both the customer and the bank can see, so neither side needs to ask for updates.</p>
     <div class="phones3">
-      <figure><img src="/img/kip-khan.webp" alt="Emergency page: call your bank first, then save evidence, then file on Kịp" width="560" height="1212" loading="lazy" decoding="async" /><figcaption>Emergency page: three steps in order, each showing its real status</figcaption></figure>
+      <figure><img src="/img/kip-khan.webp" alt="Emergency page: call your bank first, then save evidence, then file on Kip" width="560" height="1212" loading="lazy" decoding="async" /><figcaption>Emergency page: three steps in order, each showing its real status</figcaption></figure>
       <figure><img src="/img/kip-case.webp" alt="Case page with timestamped milestones and the next one waiting on the bank" width="560" height="1212" loading="lazy" decoding="async" /><figcaption>Case page: real timestamps from the log, and who acts next</figcaption></figure>
       <figure><img src="/img/kip-staff-phone.webp" alt="The bank’s case view on a phone" width="560" height="1212" loading="lazy" decoding="async" /><figcaption>The bank’s case view works on a phone too</figcaption></figure>
     </div>
     <h3>Customer journey</h3>
     <ol>
-      <li><strong>Emergency page.</strong> Call your bank’s official hotline first. A call card says what to say and what to note down. After the call, one tap records the time and moves the main button to “File on Kịp”.</li>
-      <li><strong>Six short filing steps.</strong> Transaction, receiving account, what happened, you and your bank, review, email code. Every unknown field accepts “Chưa biết” (not known yet).</li>
-      <li><strong>Case page.</strong> Milestones with real times from the log; anything not yet done says “not yet” and names who it is waiting on. When the bank asks for more, one tap answers “Tôi không có” (I don’t have it).</li>
+      <li><strong>Emergency page.</strong> Call your bank’s official hotline first; Kip lists the official numbers of 10 large banks with their sources. A call card says what to say and what to note down. After the call, one tap records the time and moves the main button to “Report on Kip”.</li>
+      <li><strong>Six short reporting steps.</strong> Transaction, receiving account, what happened, you and your bank, review, email code. Every field except amount and date accepts “Unknown”.</li>
+      <li><strong>Case page.</strong> Milestones with real times from the log; anything not yet done says “not yet” and names who it is waiting on. When the bank asks for more, the customer can answer “I don’t have this”.</li>
       <li><strong>Summary.</strong> A printable case summary, clearly marked as not a bank document.</li>
+      <li><strong>After reporting.</strong> A page of real next steps for the first 24 hours: what to bring to the local police station, how to file a report in the VNeID app, and how to note down steps the victim took outside Kip.</li>
     </ol>
     <figure><img src="/img/kip-staff-case.webp" alt="Bank console case view: next action, milestones, assignment, priority and internal notes" width="1600" height="1125" loading="lazy" decoding="async" /><figcaption>Bank console: the next action sits at the top; the case is split into Overview, Cross-check, Evidence and Actions.</figcaption></figure>
     <h3>Bank console</h3>
@@ -130,6 +252,106 @@ const reviews = [
     </ol>
   </section>
 
+  <section id="lifecycle">
+    <h2>Case lifecycle</h2>
+    <p>A case has eight states. It changes state only when a named person takes an action; nothing moves on a timer. Each of the ten transitions belongs to one role and is checked in the database, not only in the app.</p>
+    <Flow
+      title="Kip case states and the main transitions"
+      laneCount={2}
+      steps={6}
+      colW={158}
+      nodeW={116}
+      rowH={96}
+      nodes={[
+        { id: 's1', lane: 0, step: 0, text: 'S1|Draft', kind: 'event' },
+        { id: 's2', lane: 0, step: 1, text: 'S2|Sent to Kip' },
+        { id: 's3', lane: 0, step: 2, text: 'S3|Accepted|by bank' },
+        { id: 's6', lane: 0, step: 3, text: 'S6|Interbank request|recorded' },
+        { id: 's7', lane: 0, step: 4, text: 'S7|Response|recorded' },
+        { id: 's8', lane: 0, step: 5, text: 'S8|Closed', kind: 'event' },
+        { id: 's5', lane: 1, step: 1, text: 'S5|Not accepted|(reason given)' },
+        { id: 's4', lane: 1, step: 3, text: 'S4|Needs info|from customer' },
+      ]}
+      edges={[
+        { from: 's1', to: 's2', label: 'T1' },
+        { from: 's2', to: 's3', label: 'T2' },
+        { from: 's3', to: 's6', label: 'T6' },
+        { from: 's6', to: 's7', label: 'T7' },
+        { from: 's7', to: 's8', label: 'T8' },
+        { from: 's2', to: 's5', label: 'T3' },
+        { from: 's3', to: 's4', label: 'T4' },
+        { from: 's4', to: 's3', label: 'T5', dashed: true },
+      ]}
+      legend={false}
+      label="Working demo, defined in code and database"
+      caption="Main path only. T4 can also start from S2 and S6, and T5 returns to whichever state the case was in. Early close (T9) and customer withdrawal (T10) go straight to S8; see the table."
+      source="Kip repository: src/domain/case-state.ts and the transition_defs table, kept in step by a test."
+      text={transitions.map((t) => `${t[0]}: ${t[1]}. Who: ${t[2]}. Rule: ${t[3]}`)}
+    />
+    <div class="tablewrap"><table>
+      <thead><tr><th>Transition</th><th>Change</th><th>Who</th><th>Business rule</th></tr></thead>
+      <tbody>{transitions.map((t) => <tr><td><strong>{t[0]}</strong></td><td>{t[1]}</td><td>{t[2]}</td><td>{t[3]}</td></tr>)}</tbody>
+    </table></div>
+  </section>
+
+  <section id="rules">
+    <h2>Permissions and rules</h2>
+    <p>Permissions are enforced with row-level security in the database, so hiding a button is never the only protection. Each demo visitor gets their own simulated bank, and tests check that one visitor cannot read another’s data.</p>
+    <div class="tablewrap"><table class="perm">
+      <thead><tr><th>Action</th><th>Customer</th><th>Bank staff</th><th>Team lead</th><th>Technical support</th></tr></thead>
+      <tbody>{permissions.map((r) => r[2] === '' ? <tr><td><strong>{r[0]}</strong></td><td colspan="4">{r[1]}</td></tr> : <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{r[4]}</td></tr>)}</tbody>
+    </table></div>
+    <h3>Other business rules</h3>
+    <ul>
+      <li><strong>No promises.</strong> Phrases such as “has been frozen” or “will be refunded” are rejected in the app and again in the database.</li>
+      <li><strong>Sensitive data is not collected.</strong> There is no field for passwords, PINs, one-time codes, ID numbers or full card numbers. Only the last four digits of the sending account are kept, and the description box warns when text looks like a one-time code.</li>
+      <li><strong>Email check, not identity check.</strong> The six-digit code is stored hashed, expires in 10 minutes and locks after 5 wrong tries.</li>
+      <li><strong>Wait thresholds are the bank’s own.</strong> They are hours a team lead sets, not a legal deadline, so the app never says “overdue by law”.</li>
+    </ul>
+  </section>
+
+  <section id="architecture">
+    <h2>Architecture</h2>
+    <Flow
+      dir="v"
+      title="Kip system context"
+      lanes={['Browser', 'Vercel (Next.js)', 'Supabase']}
+      steps={6}
+      colW={236}
+      nodes={[
+        { id: 'a0', lane: 0, step: 0, text: 'Customer pages (phone)|and bank console (desktop)' },
+        { id: 'a1', lane: 1, step: 1, text: 'Server pages, captcha|before a session starts' },
+        { id: 'a2', lane: 2, step: 2, text: 'Auth: one anonymous|session per visitor' },
+        { id: 'a3', lane: 2, step: 3, text: 'transition_case(): the only|way to change a state', kind: 'human' },
+        { id: 'a4', lane: 2, step: 4, text: 'Postgres + row-level security,|append-only case events', kind: 'data' },
+        { id: 'a5', lane: 2, step: 5, text: 'Private evidence storage,|links valid 10 minutes', kind: 'data' },
+        { id: 'a6', lane: 1, step: 5, text: 'Daily job deletes demo|data after 30 days' },
+      ]}
+      edges={[
+        { from: 'a0', to: 'a1', label: 'public key + session' },
+        { from: 'a1', to: 'a2' },
+        { from: 'a2', to: 'a3' },
+        { from: 'a3', to: 'a4', label: 'writes event' },
+        { from: 'a4', to: 'a5' },
+        { from: 'a6', to: 'a5', label: 'purge' },
+      ]}
+      legend={false}
+      label="Working demo, free tiers only"
+      caption="The secret server key never reaches the browser; a check in the build pipeline fails if it does. The highlighted box is where the business rules live."
+      source="Kip repository: docs/architecture.md, vercel.json and the database migrations."
+      text={[
+        'The browser loads the customer pages on a phone or the bank console on a desktop, using only a public key and the user’s session.',
+        'Next.js on Vercel serves the pages and checks a captcha before a demo session starts.',
+        'Supabase Auth gives each visitor one anonymous session.',
+        'A database function, transition_case, is the only way to change a case state. It checks the role, the current state and the business rule, then writes an event.',
+        'Postgres stores the data with row-level security. Case events are append-only: a trigger blocks edits and deletes.',
+        'Evidence files are kept in private storage and opened through links that expire after 10 minutes.',
+        'A daily scheduled job deletes demo data and accounts older than 30 days.',
+      ]}
+    />
+    <p>Monitoring is light, which is deliberate for a free-tier demo: a health endpoint and the hosting platform’s logs. A production version would need alerting and an agreed data-retention policy with the bank.</p>
+  </section>
+
   <section id="decisions">
     <h2>Key decisions</h2>
     <div class="tablewrap"><table>
@@ -139,30 +361,50 @@ const reviews = [
   </section>
 
   <section id="quality">
-    <h2>Quality</h2>
-    <p>The business rules are enforced in the database, so each step can be traced afterwards.</p>
-    <ul>
-      <li><strong>Case lifecycle:</strong> eight states and ten named transitions, each allowed only for a given role and from given states.</li>
-      <li><strong>Append-only history:</strong> events and messages cannot be edited or deleted. Wait clocks, queues and KPIs are all derived from that log.</li>
-      <li><strong>Isolation:</strong> each visitor gets their own simulated bank with sample cases; row-level security keeps visitors apart, and demo data is deleted after 30 days.</li>
-      <li><strong>Security:</strong> content security policy, captcha on session start, private evidence storage with 10-minute links, and a check that no secret key reaches the browser.</li>
-    </ul>
+    <h2>Test evidence</h2>
+    <p>Acceptance criteria were written as rules first and then kept as automated tests, so a later change cannot quietly break them. Every pull request runs lint, type checks, unit tests, database tests, a build, a scan for secret keys in the browser bundle, and end-to-end journeys in a real browser.</p>
     <div class="figures">
-      <div><b>128</b><span>unit tests on business rules, wording and KPIs</span></div>
-      <div><b>75</b><span>database tests on access rules and the state machine</span></div>
-      <div><b>14</b><span>end-to-end journeys, on phone and desktop widths</span></div>
+      <div><b>139</b><span>unit tests: state machine, banned phrases, business days, next steps, KPIs</span></div>
+      <div><b>75</b><span>database tests: access between customers and banks, transitions, append-only history</span></div>
+      <div><b>14</b><span>end-to-end journeys (7 journeys at phone and desktop widths)</span></div>
     </div>
-    <p class="note">Results as of 14 December 2026. Automated accessibility checks (axe) report 0 violations on 10 pages; every pull request runs lint, types, unit, database, build, secret scan and end-to-end checks.</p>
+    <h3>Representative tests</h3>
+    <ul>
+      <li><strong>Access:</strong> customer A cannot read customer B’s case; staff at one bank cannot read another bank’s cases; support sees only the technical log.</li>
+      <li><strong>Lifecycle:</strong> every transition is tried from every state and by every role, and only the allowed ones pass. A customer cannot change a state directly.</li>
+      <li><strong>Integrity:</strong> editing or deleting a case event fails, even for an administrator; submitting twice with the same key creates one case.</li>
+      <li><strong>Wording:</strong> a staff update that promises a freeze or a refund is rejected by the database.</li>
+      <li><strong>Mutation check:</strong> loosening the read rule on cases to “everyone” made 4 access tests fail, as expected.</li>
+    </ul>
+    <p class="note">Counts from the project’s CI run on 14 December 2026 (commit c61c09d, all checks passed). Code and tests: <a href="https://github.com/hqanhpham-dot/kip" target="_blank" rel="noopener">github.com/hqanhpham-dot/kip</a>. Automated accessibility checks (axe) reported 0 violations on 10 pages.</p>
   </section>
 
   <section id="reviews">
     <h2>PM reviews</h2>
-    <p>After the first working version, I reviewed Kịp twice from a product manager’s point of view: I listed the problems a customer or a bank would run into, then ranked the fixes by impact. The reviews found eight issues, and all eight are fixed in the current demo.</p>
+    <p>After the first working version, I reviewed Kip twice from a product manager’s point of view: I listed the problems a customer or a bank would run into, then ranked the fixes by impact. The reviews found eight issues, and all eight are fixed in the current demo.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Gap found</th><th>Impact</th><th>Fix shipped</th></tr></thead>
       <tbody>{reviews.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
     </table></div>
+    <h3>How the fixes were ranked</h3>
+    <p>P0 = needed for the demo to be honest and usable, built in that round. P1 = valuable, but only once there are real banks or more staff. P2 = depends on something outside the project, such as an official holiday calendar or real integrations.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Priority</th><th>Proposal</th><th>Business reason</th><th>Status</th></tr></thead>
+      <tbody>{backlog.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>)}</tbody>
+    </table></div>
     <p>A third pass looked at the screens as a business analyst would: the emergency steps now show their order and status, the filing form went from five crowded steps to six short ones, and progress bars were replaced by milestones with real times.</p>
+  </section>
+
+  <section id="adoption">
+    <h2>Adoption challenges</h2>
+    <p>Kip works as a demo because it controls both sides. A real version would depend on decisions that only banks and regulators can make:</p>
+    <ul>
+      <li><strong>Bank acceptance.</strong> Decision 71 allows online intake, but each bank chooses its own channels. A bank would have to accept a structured report from a third-party app, or run Kip’s flow inside its own app.</li>
+      <li><strong>Integration.</strong> In the demo, staff record the Form 01 step by hand. A real version needs a link to the bank’s case or fraud system, and a way to send Form 01 that the receiving bank accepts.</li>
+      <li><strong>Identity and data.</strong> Kip checks an email address, not a person. A bank would need its own customer authentication and a data-protection agreement.</li>
+      <li><strong>Trust.</strong> Scam victims are, reasonably, wary of new apps. This is why Kip shows only sourced official numbers, marks every simulated step, and promises nothing it cannot do.</li>
+    </ul>
+    <p>The most realistic path is probably as a feature inside a bank’s or e-wallet’s own app, using Kip’s process and rules rather than a separate brand. That is an assumption to test with a bank’s fraud team.</p>
   </section>
 
   <section id="outcome">
@@ -183,14 +425,14 @@ const reviews = [
   <section id="demo">
     <h2>How to try it</h2>
     <ol>
-      <li>Open <a href="https://kip-navy.vercel.app" target="_blank" rel="noopener">kip-navy.vercel.app</a> and choose “Thử bản demo trong 3 phút”.</li>
-      <li>Look at the emergency page: no phone number, a call card with what to say.</li>
-      <li>File a case with sample data, leave one field as “Chưa biết”, and confirm with the simulated email code.</li>
+      <li>Open <a href="https://kip-navy.vercel.app" target="_blank" rel="noopener">kip-navy.vercel.app</a> and choose “Try the demo in 3 minutes”.</li>
+      <li>Look at the emergency page: official bank hotlines with their sources, and a call card with what to say.</li>
+      <li>File a case with <a href="https://kip-navy.vercel.app/report?sample=1" target="_blank" rel="noopener">sample data</a>, leave one field as “Unknown”, and confirm with the simulated email code.</li>
       <li>Switch to the bank console: the case sits in “needs you” with its Form 01 gaps marked.</li>
       <li>Accept it, ask for the missing field, then escalate it to the team lead with a reason.</li>
-      <li>Back as the customer, answer “Tôi không có” in one tap and watch the next step change.</li>
+      <li>Back as the customer, answer “I don’t have this” and watch the next step change.</li>
     </ol>
-    <p class="note">The app is in Vietnamese. Every bank and email in it is simulated, and the site is kept out of search engines on purpose.</p>
+    <p class="note">Every bank and email in the demo is simulated, and the site is kept out of search engines on purpose. You can reset the demo from its “About” page.</p>
   </section>
 
   <section id="lessons">

@@ -25,10 +25,16 @@ public/                  files served as-is
 src/
   data/site.ts           profile, experience, skills, education, case study list, "How I work"
   content/journal/       journal entries, one Markdown file each
-  components/            Header, Footer, Intersection (hero visual), Showcase (screenshots in device frames)
+  components/            Header, Footer, Intersection (hero visual), Showcase (screenshots in device frames),
+                         Flow (process, BPMN and data-flow diagrams as inline SVG, each with a text version)
   layouts/               Base (every page) and CaseStudy
   pages/                 index, work/*, journal/*, 404
   styles/global.css      colours, type scale, shared styles
+tools/
+  cv/cv.html, build.mjs  source of the CV PDF and the script that prints it
+  og/og.html, build.mjs  source of the social preview image
+  check-anchors.mjs      fails if an in-page link points to a section that does not exist
+.github/workflows/check.yml   astro check, build, link and anchor checks on every pull request
 ```
 
 ## Run locally
@@ -66,7 +72,9 @@ Set `draft: true` to keep it off the site while you write.
 
 **Add a case study.** Copy `src/pages/work/shotlist.astro` to a new file such as `src/pages/work/new-project.astro`, edit the content, and add an entry to the `work` list in `src/data/site.ts` with the same `slug`. Put images in `public/img/`.
 
-**Replace the CV.** Upload a new PDF to `public/cv/` with exactly the same name, `Pham-Hoang-Quynh-Anh-CV.pdf`.
+**Replace the CV.** Either upload a new PDF to `public/cv/` with exactly the same name, `Pham-Hoang-Quynh-Anh-CV.pdf`, or edit `tools/cv/cv.html` and run `node tools/cv/build.mjs` (needs Playwright installed: `npm i -g playwright`). Keep the CV and `src/data/site.ts` saying the same thing.
+
+**Diagrams.** Each diagram on a case-study page is a `<Flow>` with a list of steps and arrows. Change the steps there; the text version under the diagram is written next to it and must be updated too.
 
 **Change an image.** Replace the file in `public/img/` with the same name, or upload a new one and update its path.
 
@@ -82,5 +90,5 @@ The site has no contact form on purpose: a form on a free relay service can fail
 
 ## Known limitations
 
-- Kịp and Floaty are separate apps hosted on Vercel; the case studies link to them and show screenshots stored in `public/img/`.
+- Kip and Floaty are separate apps hosted on Vercel; the case studies link to them and show screenshots stored in `public/img/`.
 - The Shotlist live generator is not hosted here, because it needs a server-side API key; the case study shows screenshots.

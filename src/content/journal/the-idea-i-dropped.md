@@ -15,7 +15,7 @@ So I asked a different question: what happens **after** the money has left?
 
 The answer, from the reports I read, was uncomfortable. A victim calls a hotline, is told to go to the police, waits for a document, and only then does the bank-to-bank request start. Meanwhile the money moves through several accounts within hours. Nobody tells the victim where their case stands, and that silence is exactly where "recovery" scammers step in.
 
-That question eventually became [Kịp](/work/kip/): a way for a victim to get a complete report to their own bank fast, and to see who is acting on it.
+That question eventually became [Kip](/work/kip/): a way for a victim to get a complete report to their own bank fast, and to see who is acting on it.
 
 ## What I'm taking from it
 
