@@ -201,8 +201,8 @@ const rounds = [
     <h2>Calculation accuracy</h2>
     <p>The calculation engine is deterministic and never goes through AI. Interest is balance × annual rate × actual days ÷ 365, rounded to the đồng; annuity payments are recomputed when the rate changes. Every figure is labelled as an estimate, because banks differ in rounding and day count.</p>
     <div class="figures">
-      <div><b>193</b><span>unit tests on the loan maths, AI checks and wording</span></div>
-      <div><b>6</b><span>cases checked against an independently written reference calculator</span></div>
+      <div><b>196</b><span>unit tests on the loan maths, AI checks and wording</span></div>
+      <div><b>6</b><span>cases checked against an independently written reference calculator, plus one bank’s published example</span></div>
       <div><b>0 ₫</b><span>running cost a month on free tiers</span></div>
     </div>
     <p>The reference calculator is written separately inside the test file and does not reuse Floaty’s date or loan code. It exists to catch mistakes when someone changes the engine, not to claim that Floaty matches any particular bank’s schedule. The six cases:</p>
@@ -214,7 +214,8 @@ const rounds = [
       <li>Prepaying 200 million ₫ after period 18 with a 2% fee in year 2: same term, lower payment.</li>
       <li>Missing numbers (term or amount of 0): no schedule is produced.</li>
     </ol>
-    <p class="note">193 unit tests passed on 17 December 2026 (my run of the public repository at commit ff61ab7). Continuous integration also runs a browser test of the main journeys on every change. <a href="https://github.com/hqanhpham-dot/floaty" target="_blank" rel="noopener">Code and tests on GitHub</a>.</p>
+    <p>I also checked the engine against a worked example that Techcombank publishes on its website (120 million ₫, 12 months, 12% a year, equal principal). Floaty matches the bank’s first month within 1 đồng; the difference is that the bank drops decimals while Floaty rounds. In the bank’s own months 2 and 3, interest is charged on the full original balance, which contradicts the formula on the same page, so those months are checked against the formula instead. This is a check against a published example, not against a real customer’s schedule.</p>
+    <p class="note">196 unit tests passed on 17 December 2026 (my run of the public repository at commit 70807ae). Continuous integration also runs a browser test of the main journeys on every change. <a href="https://github.com/hqanhpham-dot/floaty" target="_blank" rel="noopener">Code and tests on GitHub</a>.</p>
   </section>
 
   <section id="process">

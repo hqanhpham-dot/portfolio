@@ -1,0 +1,116 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+const toc = [
+  { id: 'idea', label: 'The idea' },
+  { id: 'design', label: 'Game design' },
+  { id: 'scope', label: 'Scope and constraints' },
+  { id: 'quality', label: 'How I tested it' },
+  { id: 'found', label: 'What testing found' },
+  { id: 'open', label: 'Not tested yet' },
+  { id: 'lessons', label: 'Lessons' },
+];
+const day = [
+  ['8:30', 'Clock in', 'Meet HR, find your desk, meet the intern'],
+  ['9:00', 'Inbox chaos', 'Sort 12 emails into urgent, important, normal and suspicious'],
+  ['10:00', 'Finance chaos', 'Approve or flag invoices, then a bank reconciliation'],
+  ['11:30', 'Meeting madness', 'A “quick sync” that should have been an email'],
+  ['13:00', 'Lunch', 'Free roam: gossip, a nap, the vending machine'],
+  ['14:00', 'Emergency', 'One of four, chosen by how the morning went'],
+  ['15:30', 'Management report', 'Build a deck, then survive presenting it'],
+  ['17:00', 'Clock out', 'One last “real quick” request: stay late or leave at five'],
+];
+const found = [
+  ['One “secret” ending caught almost every careful player', 'A reasonable answer to the manager counted as pushing back, and that ending was checked first', 'Tightened the rule, so the common good ending is reachable again'],
+  ['A required step could only be done by the test bot', 'The projector’s use area sat inside the meeting table, so a player walking normally could not reach it', 'Moved the use area; a grid search confirmed all 22 usable objects can be reached on foot'],
+  ['The vending machine blocked the manager’s door', 'Found by a bot that walks with real key presses instead of teleporting', 'Moved the machine'],
+  ['A test bot never chose to stay late', 'Its expected label did not match the real one by a full stop, so one ending had never been reached', 'Fixed the bot and reran every strategy'],
+];
+---
+<CaseStudy
+  title="9 to 5: Office Survival, a comedy game about a first day at work"
+  seoTitle="9 to 5: Office Survival"
+  description="A small browser game: survive one day as a new junior associate, with four office mini-games and 12 endings. Built and tested as a side project."
+  lede="A short browser game about the first day in an office job: emails, invoices, a bank reconciliation, a meeting that should have been an email, and a manager who needs something “real quick”. One run takes 12 to 18 minutes and ends in one of 12 endings."
+  facts={[
+    { k: 'My role', v: 'Solo: concept, writing, game design, build and testing' },
+    { k: 'When', v: 'December 2026' },
+    { k: 'Status', v: 'Playable in the browser; tested in desktop Chromium and phone emulation, not yet with real players' },
+    { k: 'Made with', v: 'Phaser 3, TypeScript, Vite. Free static hosting' },
+  ]}
+  image="/img/g-title.webp"
+  imageW={1280}
+  imageH={760}
+  imageAlt="Title screen of 9 to 5: Office Survival over a top-down cartoon office"
+  caption="Title screen. All art is drawn in code from simple shapes; there are no image or audio files."
+  live={{ href: 'https://nine-to-five-office-survival.vercel.app/', label: 'Play it in the browser' }}
+  prev={{ href: '/work/reset-readiness/', title: 'Reset readiness' }}
+  next={{ href: '/work/kip/', title: 'Kip' }}
+  toc={toc}
+  status={{ label: 'Playable prototype', tone: 'proto' }}
+>
+  <section id="idea">
+    <h2>The idea</h2>
+    <p>Most of my work is about finance processes and the people who run them. This game is the lighter side of that: the same inbox triage, invoice checks and month-end pressure, turned into jokes that people who have worked in an office will recognise. The humour is aimed at office life, never at a group of people.</p>
+  </section>
+
+  <section id="design">
+    <h2>Game design</h2>
+    <p>The day runs on a clock in eight chapters. Four stats (energy, performance, reputation and chaos) change with each choice, and random office events become more likely as chaos rises.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Time</th><th>Chapter</th><th>What happens</th></tr></thead>
+      <tbody>{day.map((r) => <tr><td>{r[0]}</td><td><strong>{r[1]}</strong></td><td>{r[2]}</td></tr>)}</tbody>
+    </table></div>
+    <figure class="shot"><img src="/img/g-inbox.webp" alt="Inbox mini-game: one email at a time, sorted into urgent, important, normal or suspicious" width="1600" height="1000" loading="lazy" decoding="async" /><figcaption>The inbox mini-game. Phishing-style emails go in “suspicious”, a small nod to real security training.</figcaption></figure>
+    <p>Endings depend on how well you work and on combinations of choices. For example, the “healthy boundaries” ending needs good work, at least two deliberate “no”s and leaving at five. Each ending lists what the player actually did to get there and hints at one ending not yet found.</p>
+  </section>
+
+  <section id="scope">
+    <h2>Scope and constraints</h2>
+    <ul>
+      <li><strong>No cost:</strong> a static site on free hosting, no server, no accounts, no analytics.</li>
+      <li><strong>No asset licensing questions:</strong> characters, art and sound are all made in code, so there is nothing third party to license except open fonts and the MIT-licensed engine.</li>
+      <li><strong>Saves stay in the browser:</strong> one save slot, written between scenes.</li>
+      <li><strong>Left out on purpose:</strong> multi-day mode, music, a Vietnamese translation. Each is listed as a later idea, not a promise.</li>
+    </ul>
+  </section>
+
+  <section id="quality">
+    <h2>How I tested it</h2>
+    <ul>
+      <li><strong>Unit tests</strong> on the game rules, including one that checks each of the 12 ending setups leads to its ending.</li>
+      <li><strong>Automated playthroughs</strong> that play a full day through the real interface, one strategy per type of player (careful, lazy, chaotic, always staying late and so on). Fast runs skip walking; real-time runs walk with real key presses or mouse clicks at normal clock speed.</li>
+      <li><strong>A hidden playtest mode</strong> (add <code>?playtest=1</code> to the address) so a tester can jump to any chapter or ending setup without playing a full day.</li>
+      <li><strong>Phone emulation</strong> on three screen sizes, including turning the screen during play.</li>
+    </ul>
+  </section>
+
+  <section id="found">
+    <h2>What testing found</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead>
+      <tbody>{found.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
+    </table></div>
+  </section>
+
+  <section id="open">
+    <h2>Not tested yet</h2>
+    <ul>
+      <li>Real phones and tablets, Safari and Firefox. Phone results so far come from emulation only.</li>
+      <li>Real players. Balance is tuned from bot runs, so the next step is a few people playing it while I watch.</li>
+    </ul>
+  </section>
+
+  <section id="lessons">
+    <h2>Lessons</h2>
+    <div class="pairs">
+      <div><h3>A shortcut in testing can hide a blocker</h3><p>The teleporting bot finished every day, while a person walking could not reach the projector. Testing the way a user actually moves found it.</p></div>
+      <div><h3>Check the rules, not only the outcomes</h3><p>The ending that looked “rare” was in fact the most common. Reading the rule against real runs showed why.</p></div>
+    </div>
+  </section>
+</CaseStudy>
+
+<style>
+  .shot { margin: 24px 0; }
+  .shot img { width: 100%; height: auto; border-radius: 4px; }
+  .shot figcaption { font-size: 14px; color: var(--mute); margin-top: 8px; }
+</style>
