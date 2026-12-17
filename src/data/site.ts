@@ -63,7 +63,6 @@ export const jobs: Job[] = [
     end: 'Now',
     summary: 'Runs the month-end close and owns the internal AI finance platform that now does much of it.',
     did: [
-      'Cut month-end close from about a week to 2–3 hours as Product Owner of the Intelligent Finance Platform, an internal product with 7 AI agents.',
       'Cut month-end close from about a week to 2-3 hours as Product Owner of the Intelligent Finance Platform, an internal product with 7 AI agents.',
       'Turned the finance team’s pain points into PRDs, user stories and a prioritised roadmap, and checked each feature against a live close before release.',
       'Reduced management report preparation from a day to about 2 hours with Power BI dashboards connected to the monthly P&L.',
@@ -191,7 +190,6 @@ export const work: Work[] = [
     when: 'October 2025 to now',
     lead: 'An internal platform with 7 AI agents for invoices, bank reconciliation and expense checks. I work as its Product Owner, and as Financial Controller I also use it every month.',
     points: [
-      'Month-end close from about a week to 2–3 hours',
       'Month-end close from about a week to 2-3 hours',
       'Management reports from a day to about 2 hours',
       'About 94% of AI outputs correct, so a person still reviews each close',
