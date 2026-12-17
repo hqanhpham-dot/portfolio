@@ -31,6 +31,8 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
 
   <section class="wrap proof" aria-label="Highlights">
     <dl>
+      <div><dt>1 week → 2–3 hours</dt><dd>Month-end close at ATNS after the finance platform went live</dd></div>
+      <div><dt>2 working demos</dt><dd>Kịp and Floaty, both open to try in a browser</dd></div>
       <div><dt>1 week to 2-3 hours</dt><dd>Month-end close at ATNS after the finance platform went live</dd></div>
       <div><dt>2 working demos</dt><dd>Kip and Floaty, personal projects open to try in a browser (no real users yet)</dd></div>
       <div><dt>140 of 291</dt><dd>User stories I tracked as PMO in a bank’s Salesforce CRM release at PwC</dd></div>
@@ -63,6 +65,8 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
             ) : (
               <div class="week" role="img" aria-label="Month-end close: five working days before, two to three hours now">
                 <div class="wk-row"><span>Before</span>{['Mon','Tue','Wed','Thu','Fri'].map((d) => <i class="full">{d}</i>)}</div>
+                <div class="wk-row"><span>Now</span><i class="part">2–3 h</i><i></i><i></i><i></i><i></i></div>
+                <p class="wk-big">1 week → 2–3 hours</p>
                 <div class="wk-row"><span>Now</span><i class="part">2-3 h</i><i></i><i></i><i></i><i></i></div>
                 <p class="wk-big">1 week to 2-3 hours</p>
                 <p class="wk-cap">Month-end close at ATNS InfoTech</p>
