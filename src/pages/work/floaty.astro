@@ -15,21 +15,23 @@ const toc = [
   { id: 'numbers', label: 'Calculation accuracy' },
   { id: 'process', label: 'Process and priorities' },
   { id: 'measure', label: 'Metrics and validation plan' },
+  { id: 'lender', label: 'The lender’s side' },
   { id: 'open', label: 'Still open' },
   { id: 'lessons', label: 'Lessons' },
 ];
 
 const split = [
-  ['Read the contract photo', 'Suggests up to 12 fields, each with the exact text it relied on', 'Sends the photo only when the user chooses to scan'],
+  ['Read the contract image', 'Suggests up to 12 fields, each with the exact text it relied on', 'Only the built-in sample contracts can be read; the server refuses any other image'],
   ['Check the suggestions', 'No AI', 'Drops any value with the wrong type or outside a set range'],
-  ['Accept a value', 'No AI', 'Nothing is used until the user confirms or edits each field'],
+  ['Accept a value', 'No AI', 'Nothing is used until the user confirms or edits each field; the time of confirmation is saved'],
   ['Rate after the promo ends', 'Never guesses it', 'Uses the rate the user records from the bank; otherwise shows “not known yet”'],
   ['Interest, schedule, scenarios, prepay and refinance', 'No AI', 'Deterministic code only, the same answer every time'],
   ['Personal information', 'Told to ignore names, ID and account numbers', 'Has no field for them'],
 ];
 
 const failures = [
-  ['AI reading not configured', 'The app says photo reading is unavailable; manual entry and sample data still work'],
+  ['AI reading not configured', 'The app says contract reading is unavailable; manual entry and sample data still work'],
+  ['Image is not one of the built-in samples', 'Refused by the server before reaching the AI service'],
   ['Request not sent from Floaty’s own page', 'Rejected before reaching the AI service'],
   ['Photo too large or not JPEG, PNG or WebP', 'Rejected before reaching the AI service'],
   ['More than 10 reads in 10 minutes from one address', 'Asked to wait, with the number of seconds (a soft limit, kept per server instance)'],
@@ -43,6 +45,7 @@ const priorities = [
   ['P0', 'One rule for the post-promo rate on every screen', 'The moment the promo ends is when users need Floaty most; screens must agree', 'Shipped'],
   ['P0', 'Fix the AI model name and add a fallback model', 'The most distinctive feature must work on the live site and stay free', 'Shipped'],
   ['P0', 'Readable loan summary on phones, correct first post-promo date', 'The summary is what a user takes to the bank', 'Shipped'],
+  ['P0', 'Limit AI reading to the built-in sample contracts', 'On the free AI tier, the provider may use and review inputs, so real contracts should not be sent', 'Shipped'],
   ['P1', 'Test with real borrowers on their own phones', 'Every persona is still a hypothesis from the press', 'Not done yet'],
   ['P1', 'A shared, free store for the AI rate limit', 'The current limit resets when the server restarts', 'Not built'],
   ['P2', 'Automatic base-rate updates per bank', 'Less typing for users', 'Not built: no free, stable public source'],
@@ -54,6 +57,7 @@ const rounds = [
   ['Sprints 2-3', 'Plainer copy, payment tracking, extra-principal simulator, printable report', 'Move from a one-off calculator to something used monthly'],
   ['Audit 2 and launch', 'Overdue reminders, import checks, installable app, monthly check-in', 'Make it safe to rely on'],
   ['PM review', 'Every screen uses the rate the user recorded for the promo end; a clear rule for which period a prepayment starts from', 'Two screens disagreed at the exact moment users need Floaty most'],
+  ['Privacy and trust audit', 'AI reading limited to sample contracts, a Vietnamese landing page, a terms page, a monthly backup reminder', 'A review of the free AI tier’s terms and Vietnam’s 2026 personal data law'],
 ];
 ---
 <CaseStudy
@@ -63,14 +67,14 @@ const rounds = [
   lede="Many home and car loans in Vietnam start with a low fixed rate for 6 to 24 months and then float. The information needed to estimate the new payment is in the contract, but it is spread across several clauses. Floaty brings it together in one place."
   facts={[
     { k: 'My role', v: 'Solo: product decisions, requirements and design; I also built it' },
-    { k: 'When', v: '10-14 December 2026' },
+    { k: 'When', v: 'December 2026' },
     { k: 'Status', v: 'Public working app, free, installable on a phone. No usage data collected' },
     { k: 'Stack', v: 'React, TypeScript, one Vercel function for AI. No database' },
   ]}
   live={{ href: 'https://floaty-ibow.vercel.app/#/mau', label: 'Try it with sample data' }}
   code="https://github.com/hqanhpham-dot/floaty"
   prev={{ href: '/work/intelligent-finance-platform/', title: 'Intelligent Finance Platform' }}
-  next={{ href: '/work/kip/', title: 'Kip' }}
+  next={{ href: '/work/reset-readiness/', title: 'Reset readiness' }}
   toc={toc}
   status={{ label: 'Public working app, no tracked users yet', tone: 'demo' }}
 >
@@ -96,7 +100,7 @@ const rounds = [
   <section id="scope">
     <h2>What I chose not to build</h2>
     <div class="pairs">
-      <div><h3>No bank connection, no account</h3><p>Loan data stays in the browser, which makes the app easier to trust. Backups are a file the user keeps. The one exception is a contract photo the user chooses to scan, which is sent to an AI service to be read (see <a href="#architecture">data flow</a>).</p></div>
+      <div><h3>No bank connection, no account</h3><p>Loan data stays in the browser, which makes the app easier to trust. Backups are a file the user keeps, with a reminder every 30 days. Real contracts are never sent anywhere: AI reading works only on the built-in sample contracts (see <a href="#architecture">data flow</a>).</p></div>
       <div><h3>No lending, referrals or advice</h3><p>Floaty is a calculator and organiser. That keeps it clear of lending and advice regulation and of conflicts of interest.</p></div>
       <div><h3>No push notifications</h3><p>Reminders go into the phone’s own calendar as .ics files, so nothing needs a server.</p></div>
       <div><h3>No invented numbers</h3><p>If the margin or base rate is unknown, Floaty shows “not known yet” and turns the gap into a question to ask the bank.</p></div>
@@ -117,7 +121,7 @@ const rounds = [
   <section id="solution">
     <h2>Solution</h2>
     <ol>
-      <li><strong>Enter a loan three ways:</strong> six numbers in about a minute, a full six-step form, or a photo of the contract read by AI. Each AI-read field shows the text it came from and is not used until the user confirms it.</li>
+      <li><strong>Enter a loan:</strong> six numbers in about a minute, or a full six-step form. To show how contract reading would work, AI can read the built-in sample contracts; each field shows the text it came from and is not used until the user confirms it.</li>
       <li><strong>Overview:</strong> next payment, payments in the next 30 days, estimated balance, which loans change rate soon, and a short to-do list.</li>
       <li><strong>Before the rate changes:</strong> try +1, +2 or +4 points, record the new rate the bank announces, see a schedule split into principal and interest.</li>
       <li><strong>Decide:</strong> keep, prepay or refinance, with fees and insurance counted, plus a side-by-side offer comparison.</li>
@@ -133,16 +137,17 @@ const rounds = [
   <section id="architecture">
     <h2>Architecture and data flow</h2>
     <p>Floaty is a static web app with one small server function. Everything except contract reading runs in the browser and works offline once the app is installed.</p>
+    <p>Contract reading is deliberately limited. On the free tier of the AI service, the provider may use inputs to improve its products and people may review them, and Vietnam’s personal data law, in force since January 2026, treats financial data as sensitive. So the server accepts only the built-in sample contracts, matched by a fingerprint of the file, and there is no upload button. Opening reading to real contracts would need a paid tier with different data terms.</p>
     <Flow
       dir="v"
-      title="Floaty data flow when a user scans a contract photo"
+      title="Floaty data flow when a user asks AI to read a sample contract"
       lanes={['Browser (phone)', 'Floaty server function', 'Google Gemini']}
       steps={8}
       colW={236}
       nodes={[
-        { id: 'f0', lane: 0, step: 0, text: 'User chooses to scan|a contract photo', kind: 'event' },
-        { id: 'f1', lane: 1, step: 1, text: 'Checks origin, size, type|and a per-address limit' },
-        { id: 'f2', lane: 2, step: 2, text: 'Reads the photo; returns|fields + quoted text', kind: 'ai' },
+        { id: 'f0', lane: 0, step: 0, text: 'User asks AI to read|a sample contract', kind: 'event' },
+        { id: 'f1', lane: 1, step: 1, text: 'Accepts only the samples;|checks origin and a limit' },
+        { id: 'f2', lane: 2, step: 2, text: 'Reads the image; returns|fields + quoted text', kind: 'ai' },
         { id: 'f3', lane: 1, step: 3, text: 'Passes JSON back;|stores and logs no content' },
         { id: 'f4', lane: 0, step: 4, text: 'Code checks each value’s|type and range' },
         { id: 'f5', lane: 0, step: 5, text: 'User confirms or edits|every field', kind: 'human' },
@@ -150,8 +155,8 @@ const rounds = [
         { id: 'f7', lane: 0, step: 7, text: 'Saved only in this browser;|backup is a file', kind: 'data' },
       ]}
       edges={[
-        { from: 'f0', to: 'f1', label: 'photo' },
-        { from: 'f1', to: 'f2', label: 'photo + fixed prompt' },
+        { from: 'f0', to: 'f1', label: 'sample image' },
+        { from: 'f1', to: 'f2', label: 'image + fixed prompt' },
         { from: 'f2', to: 'f3' },
         { from: 'f3', to: 'f4', label: 'suggested fields' },
         { from: 'f4', to: 'f5' },
@@ -159,15 +164,15 @@ const rounds = [
         { from: 'f6', to: 'f7' },
       ]}
       label="Shipped in the public app"
-      caption="Manual entry skips the first four steps: nothing leaves the browser. The API key stays on the server, so it never reaches the browser."
+      caption="Manual entry skips the first four steps: nothing leaves the browser. Only the built-in sample contracts can be read. The API key stays on the server, so it never reaches the browser."
       source="Floaty repository: api/read.ts, src/domain/aiRead.ts and src/domain/store.ts."
       text={[
-        'The user chooses to scan a contract photo. Without a scan, nothing leaves the browser.',
-        'Floaty’s server function accepts the request only from Floaty’s own page, checks the photo’s size and type, and limits each address to 10 reads in 10 minutes.',
-        'Google Gemini reads the photo with a fixed prompt and returns suggested fields, each with the exact text it relied on.',
-        'The function passes the JSON back. It does not store the photo or log its content.',
+        'The user asks AI to read one of the built-in sample contracts. Loans entered by hand never leave the browser.',
+        'Floaty’s server function accepts the request only from Floaty’s own page, refuses any image that is not one of the samples, and limits each address to 10 reads in 10 minutes.',
+        'Google Gemini reads the image with a fixed prompt and returns suggested fields, each with the exact text it relied on.',
+        'The function passes the JSON back. It does not store the image or log its content.',
         'Code in the browser checks each value’s type and range and drops anything invalid.',
-        'The user confirms or edits every field. Nothing unconfirmed is used.',
+        'The user confirms or edits every field, and the time of confirmation is saved. Nothing unconfirmed is used.',
         'The deterministic loan engine builds the schedule, scenarios and comparisons.',
         'Data is saved only in the browser’s local storage. A backup is a file the user downloads.',
       ]}
@@ -185,7 +190,7 @@ const rounds = [
 
   <section id="reliability">
     <h2>When things fail</h2>
-    <p>Photo reading depends on a free AI tier, so I listed each way it can fail and what the user sees. In every case, manual entry and the sample data still work.</p>
+    <p>Contract reading depends on a free AI tier, so I listed each way it can fail and what the user sees. In every case, manual entry and the sample data still work.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Failure</th><th>What happens</th></tr></thead>
       <tbody>{failures.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td></tr>)}</tbody>
@@ -196,8 +201,8 @@ const rounds = [
     <h2>Calculation accuracy</h2>
     <p>The calculation engine is deterministic and never goes through AI. Interest is balance × annual rate × actual days ÷ 365, rounded to the đồng; annuity payments are recomputed when the rate changes. Every figure is labelled as an estimate, because banks differ in rounding and day count.</p>
     <div class="figures">
-      <div><b>183</b><span>unit tests on the loan maths, AI checks and wording</span></div>
-      <div><b>6</b><span>cases checked against an independently written reference calculator</span></div>
+      <div><b>196</b><span>unit tests on the loan maths, AI checks and wording</span></div>
+      <div><b>6</b><span>cases checked against an independently written reference calculator, plus one bank’s published example</span></div>
       <div><b>0 ₫</b><span>running cost a month on free tiers</span></div>
     </div>
     <p>The reference calculator is written separately inside the test file and does not reuse Floaty’s date or loan code. It exists to catch mistakes when someone changes the engine, not to claim that Floaty matches any particular bank’s schedule. The six cases:</p>
@@ -209,7 +214,8 @@ const rounds = [
       <li>Prepaying 200 million ₫ after period 18 with a 2% fee in year 2: same term, lower payment.</li>
       <li>Missing numbers (term or amount of 0): no schedule is produced.</li>
     </ol>
-    <p class="note">183 unit tests passed on 14 December 2026 (my run of the public repository at commit 46618cc). Continuous integration also runs a browser test of the main journeys on every change. <a href="https://github.com/hqanhpham-dot/floaty" target="_blank" rel="noopener">Code and tests on GitHub</a>.</p>
+    <p>I also checked the engine against a worked example that Techcombank publishes on its website (120 million ₫, 12 months, 12% a year, equal principal). Floaty matches the bank’s first month within 1 đồng; the difference is that the bank drops decimals while Floaty rounds. In the bank’s own months 2 and 3, interest is charged on the full original balance, which contradicts the formula on the same page, so those months are checked against the formula instead. This is a check against a published example, not against a real customer’s schedule.</p>
+    <p class="note">196 unit tests passed on 17 December 2026 (my run of the public repository at commit 70807ae). Continuous integration also runs a browser test of the main journeys on every change. <a href="https://github.com/hqanhpham-dot/floaty" target="_blank" rel="noopener">Code and tests on GitHub</a>.</p>
   </section>
 
   <section id="process">
@@ -245,12 +251,18 @@ const rounds = [
     </ol>
   </section>
 
+  <section id="lender">
+    <h2>The lender’s side</h2>
+    <p>Floaty answers the question for one borrower. I also asked it from the bank’s side: when thousands of loans leave their promo rate, who will struggle, and does a warning like Floaty’s actually help? That is a separate SQL analysis on a synthetic book of 40,000 loans, including a randomised pilot of the warning.</p>
+    <p><a href="/work/reset-readiness/">Read the Reset readiness analysis</a></p>
+  </section>
+
   <section id="open">
     <h2>Still open</h2>
     <ul>
       <li><strong>No real users yet.</strong> Next: five moderated sessions with borrowers whose promo ends within six months, on their own phones.</li>
       <li><strong>Base rates are entered by hand.</strong> There is no free, stable public source, and I chose not to scrape or guess.</li>
-      <li><strong>Photo reading depends on a free AI tier:</strong> it takes 14 to 29 seconds a page and can be unavailable when the service is busy. Manual entry and the sample data always work.</li>
+      <li><strong>Contract reading is a demonstration only.</strong> It works on the sample contracts, takes about 10 to 30 seconds a page and can be unavailable when the free service is busy. Reading real contracts would need a paid AI tier with different data terms.</li>
     </ul>
   </section>
 

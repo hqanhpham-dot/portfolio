@@ -124,7 +124,7 @@ export const skills = [
   {
     name: 'Data and analytics',
     items: 'SQL, Python (pandas), R for panel econometrics and time series, Power BI, Excel, simple simulation',
-    where: 'Graduation thesis; Power BI reporting at ATNS; the loan maths in Floaty',
+    where: 'Reset readiness SQL analysis; graduation thesis; Power BI reporting at ATNS; the loan maths in Floaty',
   },
   {
     name: 'Finance and strategy',
@@ -175,10 +175,11 @@ export type Work = {
   live?: { href: string; label: string };
   code?: string;
   shots?: { desktop?: string; phone?: string; alt: string };
+  figure?: { src: string; w: number; h: number; alt: string };
 };
 
 // Order = order on the home page. The work product comes first: it is the only one with real users and results.
-// Kip second (the most complete personal project), Floaty third.
+// Kip second (the most complete personal project), Floaty third, then the SQL analysis built on Floaty's question.
 export const work: Work[] = [
   {
     slug: 'intelligent-finance-platform',
@@ -223,17 +224,35 @@ export const work: Work[] = [
     lead: 'Many home and car loans in Vietnam start with a low promotional rate and then float. Floaty estimates what a borrower will pay after the promotion ends, and compares keeping the loan, paying part of it early, or refinancing.',
     points: [
       'Loan maths is plain code, checked against an independently written reference in 6 cases',
-      'AI only reads contract photos; every field it suggests waits for the user to confirm it',
-      'No account or bank connection; loan data stays in the browser, and only photos the user chooses are sent to be read',
+      'AI only reads contract images; every field it suggests waits for the user to confirm it',
+      'No account or bank connection; loan data stays in the browser. AI reading is limited to built-in sample contracts, so no real contract leaves the phone',
     ],
     tags: ['Fintech', 'Consumer', 'Working product'],
     live: { href: 'https://floaty-ibow.vercel.app/#/mau', label: 'Try it with sample data' },
     code: 'https://github.com/hqanhpham-dot/floaty',
     shots: { phone: '/img/fl-loan.webp', alt: 'Floaty on a phone: a sample home loan showing the payment after the promo period ends' },
   },
+  {
+    slug: 'reset-readiness',
+    title: 'Reset readiness',
+    kind: 'Personal project, SQL analysis',
+    status: { label: 'Analysis on synthetic data', tone: 'proto' },
+    myRole: 'Solo: question, synthetic data design, SQL, analysis and recommendation',
+    when: 'December 2026',
+    lead: 'The lender’s side of Floaty. On a synthetic book of 40,000 home loans, I used SQL to size the wave of loans leaving their promo rate, find who will struggle, rank who to call first, and read a randomised pilot of an early warning.',
+    points: [
+      'The pilot cut 30+ day lates from 3.66% to 2.57%, but customers leaving rose from 6.97% to 9.29%',
+      'On stated cost assumptions, warning everyone loses about 147m ₫ per 1,000 customers',
+      'Recommends pairing the warning with a retention step and a three-arm test',
+    ],
+    tags: ['SQL', 'Experiment', 'Lending'],
+    code: 'https://github.com/hqanhpham-dot/floaty/tree/main/analytics',
+    figure: { src: '/img/rr-experiment.svg', w: 520, h: 354, alt: 'Chart from the pilot: late payments fall with the warning, while customers refinancing out rise' },
+  },
 ];
 
 export const moreWork = [
+  { title: '9 to 5: Office Survival', note: 'Playable browser game, side project, 2026', text: 'A comedy game about a first day at work, with inbox, invoice, reconciliation and presentation mini-games and 12 endings. Tested with automated playthroughs; not yet with real players.', href: '/work/office-survival/' },
   { title: 'Shotlist', note: 'Prototype, not hosted, one day, 2026', text: 'Turns a product brief into three video ad concepts, nine hooks to test and checked prompts for video models.', href: '/work/shotlist/' },
   { title: 'House Credit Vietnam product case', note: 'AIESEC H4TF, team leader, top 5, 2026', text: 'Reframed a lending complaint as a decision-confidence problem through user research, then designed a Customer, System, AI and Human workflow in BPMN with a 5-phase, $220K rollout plan.' },
   { title: 'Determinants of Vietnam’s pharmaceutical imports', note: 'Graduation thesis, FTU, 2026', text: 'A gravity-model panel of 649 observations across 59 exporting countries, estimated with PPML and fixed effects and tested with 13 robustness checks in R.' },
@@ -248,6 +267,8 @@ export const samples = [
   { type: 'Business rules', title: 'Permissions and rules in Kip', what: 'What a customer, staff member, team lead and support can see and do.', href: '/work/kip/#rules' },
   { type: 'Before / after', title: 'Month-end close at ATNS', what: 'Manual steps before, AI agents plus a human review gate after.', href: '/work/intelligent-finance-platform/#before-after' },
   { type: 'Data flow', title: 'Where AI stops and plain calculation starts in Floaty', what: 'What stays in the browser, what is sent to the AI service, and what the user must confirm.', href: '/work/floaty/#architecture' },
+  { type: 'SQL analysis', title: 'Who to call first when promo rates end', what: 'A scored priority list built with window functions and a running balance total.', href: '/work/reset-readiness/#priority' },
+  { type: 'Experiment readout', title: 'A warning that cut lates but pushed customers out', what: 'A randomised pilot with a guardrail metric, a power check and a value model.', href: '/work/reset-readiness/#experiment' },
   { type: 'Prioritisation', title: 'Review findings ranked P0 to P2', what: 'Gaps found in my own builds, why each was ranked, and what shipped.', href: '/work/kip/#reviews' },
 ];
 
@@ -259,7 +280,7 @@ export const competencies = [
   { skill: 'Process modelling (BPMN)', work: 'Process flows at PwC and SmartOSC; 4-lane BPMN in the H4TF case', site: 'Kip reporting process; ATNS before and after' },
   { skill: 'Stakeholder management', work: 'Weekly and monthly status reports as PMO; coordinating development, QA, architecture and DevOps on UAT defects at PwC', site: 'Kip stakeholder map' },
   { skill: 'UAT and release checks', work: '12 UAT defects handled at PwC; each ATNS feature checked against a live close', site: 'Test evidence on the Kip and Floaty pages' },
-  { skill: 'SQL and data analysis', work: 'Power BI reporting on the monthly P&L at ATNS; DataCamp SQL Associate', site: 'Retail fulfilment analysis; KPI definitions in Kip' },
+  { skill: 'SQL and data analysis', work: 'Power BI reporting on the monthly P&L at ATNS; DataCamp SQL Associate', site: 'Reset readiness: 10 SQL queries, a randomised pilot readout and a value model; KPI definitions in Kip' },
   { skill: 'Agile delivery', work: 'Scrum at SmartOSC and AVT; backlog and roadmap at ATNS', site: 'Review rounds and release order in Kip and Floaty' },
 ];
 
