@@ -19,7 +19,7 @@ const toc = [
 const questions = [
   ['How many loans reset, and when?', '01_reset_wave.sql', 'Date arithmetic, grouping by month'],
   ['How much do payments jump, and who crosses 40% of income?', '02_affordability.sql', 'Annuity formula in SQL, case buckets'],
-  ['Does a bigger jump lead to more lates and more exits?', '03_shock_vs_outcomes.sql, 04_event_time_curve.sql', 'Cohorts, event-time alignment'],
+  ['Does a bigger jump lead to more late payments and more exits?', '03_shock_vs_outcomes.sql, 04_event_time_curve.sql', 'Cohorts, event-time alignment'],
   ['Who should get a call when capacity is limited?', '05_priority_list.sql', 'Window functions: row_number, running totals'],
   ['Did the randomised pilot work?', '06_experiment.sql, 09_power.sql', 'Two-proportion z-test, sample size'],
   ['Is the warning worth the money?', '08_value_model.sql, 10_who_benefits.sql', 'Value model, break-even, segment split'],
@@ -88,7 +88,7 @@ from ranked order by priority;`;
 
   <section id="wave">
     <h2>1. Size of the wave</h2>
-    <p>8,018 active loans, about 18,000 billion ₫ of balance, leave their promo rate in the next 12 months. 886 reset in December 2026 alone, and the largest payment jumps (on average +15%) come in the first two months. The team has little time to prepare.</p>
+    <p>8,018 active loans, about 18 trillion ₫ of balance, leave their promo rate in the next 12 months. 886 reset in December 2026 alone, and the largest payment jumps (on average +15%) come in the first two months. The team has little time to prepare.</p>
   </section>
 
   <section id="jump">
@@ -125,7 +125,7 @@ from ranked order by priority;`;
       <div><b>419m ₫</b><span>lost through customers who leave, per 1,000</span></div>
       <div><b>11.7m ₫</b><span>the cost of a lost customer at which the warning breaks even</span></div>
     </div>
-    <p>On these assumptions, warning everyone loses about 147 million ₫ per 1,000 customers. Splitting by payment jump did not change the answer: the warning cut lates most in the high-jump group, but exits rose there too. The break-even figure tells finance which number matters most.</p>
+    <p>On these assumptions, warning everyone loses about 147 million ₫ per 1,000 customers. Splitting by payment jump did not change the answer: the warning cut late payments most in the high-jump group, but exits rose there too. The break-even figure tells finance which number matters most.</p>
   </section>
 
   <section id="funnel">
