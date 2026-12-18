@@ -130,7 +130,7 @@ export const skills = [
   },
   {
     name: 'Finance and strategy',
-    items: 'Financial controlling, month-end close, management reporting, business plans, go-to-market research',
+    items: 'Financial controlling, month-end close, cash flow, management reporting, business plans, go-to-market research',
     where: 'Financial Controller and business development at ATNS',
   },
   {
