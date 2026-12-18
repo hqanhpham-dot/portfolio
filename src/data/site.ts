@@ -67,10 +67,12 @@ export const jobs: Job[] = [
     did: [
       'Cut month-end close from about a week to 2-3 hours as Product Owner of the Intelligent Finance Platform, an internal product with 7 AI agents.',
       'Turned the finance team’s pain points into PRDs, user stories and a prioritised roadmap, and checked each feature against a live close before release.',
+      'Prepare budgets, forecasts and cash flow reports, plus quarterly and annual reports for management. Accountants handle payments; my side is finance and reporting.',
+      'Report on receivables, payables and payroll, compile data for the external tax provider, work with auditors and wrote SOPs for the finance and accounting team.',
       'Reduced management report preparation from a day to about 2 hours with Power BI dashboards connected to the monthly P&L.',
       'Since August 2026, also write business plans and support go-to-market work for Qatar; generated 2 new leads through pitching, client meetings and outreach.',
     ],
-    tools: 'PRD, backlog and roadmap, Power BI, Excel',
+    tools: 'Budgeting, forecasting, cash flow, PRD, backlog and roadmap, Power BI, Excel',
   },
   {
     org: 'AVT Consulting and Technology',
@@ -130,7 +132,7 @@ export const skills = [
   },
   {
     name: 'Finance and strategy',
-    items: 'Financial controlling, month-end close, cash flow, management reporting, business plans, go-to-market research',
+    items: 'Budgeting, forecasting, cash flow, month-end close, quarterly and annual reporting, receivables and payables, audit and tax support, SOPs, business plans',
     where: 'Financial Controller and business development at ATNS',
   },
   {
