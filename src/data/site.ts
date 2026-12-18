@@ -59,7 +59,7 @@ export const jobs: Job[] = [
   },
   {
     org: 'ATNS InfoTech',
-    context: 'Technology services company, remote role',
+    context: 'Technology services company; remote, full-time from October 2025 to September 2026 and on contract since October 2026',
     role: 'Junior Financial Controller and Product Owner',
     start: 'Oct 2025',
     end: 'Now',
