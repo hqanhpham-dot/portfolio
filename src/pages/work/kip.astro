@@ -364,9 +364,9 @@ const reviews = [
     <h2>Test evidence</h2>
     <p>Acceptance criteria were written as rules first and then kept as automated tests, so a later change cannot quietly break them. Every pull request runs lint, type checks, unit tests, database tests, a build, a scan for secret keys in the browser bundle, and end-to-end journeys in a real browser.</p>
     <div class="figures">
-      <div><b>139</b><span>unit tests: state machine, banned phrases, business days, next steps, KPIs</span></div>
-      <div><b>75</b><span>database tests: access between customers and banks, transitions, append-only history</span></div>
-      <div><b>14</b><span>end-to-end journeys (7 journeys at phone and desktop widths)</span></div>
+      <div><b>146</b><span>unit tests: state machine, banned phrases, business days, next steps, KPIs</span></div>
+      <div><b>78</b><span>database tests: access between customers and banks, transitions, append-only history</span></div>
+      <div><b>18</b><span>end-to-end runs (9 journeys at phone and desktop widths, including the Vietnamese interface)</span></div>
     </div>
     <h3>Representative tests</h3>
     <ul>
@@ -376,7 +376,7 @@ const reviews = [
       <li><strong>Wording:</strong> a staff update that promises a freeze or a refund is rejected by the database.</li>
       <li><strong>Mutation check:</strong> loosening the read rule on cases to “everyone” made 4 access tests fail, as expected.</li>
     </ul>
-    <p class="note">Counts from the project’s CI run on 14 December 2026 (commit c61c09d, all checks passed). Code and tests: <a href="https://github.com/hqanhpham-dot/kip" target="_blank" rel="noopener">github.com/hqanhpham-dot/kip</a>. Automated accessibility checks (axe) reported 0 violations on 10 pages.</p>
+    <p class="note">Counts from the project’s CI run on 17 December 2026 (commit a83534d, all checks passed). Code and tests: <a href="https://github.com/hqanhpham-dot/kip" target="_blank" rel="noopener">github.com/hqanhpham-dot/kip</a>. Automated accessibility checks (axe) reported 0 violations on 10 pages.</p>
   </section>
 
   <section id="reviews">

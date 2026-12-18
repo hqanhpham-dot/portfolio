@@ -13,7 +13,7 @@ export const profile = {
   cv: '/cv/Pham-Hoang-Quynh-Anh-CV.pdf',
   description:
     'Quỳnh Anh is an early-career business analyst in Hanoi. She works on fintech requirements and finance processes, and has built two working fintech demos, Kip and Floaty.',
-  availability: 'Graduating from Foreign Trade University in December 2026. Looking for Business Analyst, Product Analyst or Associate Product Manager roles in Hanoi or remote.',
+  availability: 'Graduating from Foreign Trade University in December 2026 and available full-time from February 2027. Looking for Business Analyst, Product Analyst, Associate Product Manager or graduate programme roles. Based in Hanoi and open to relocating, including to Ho Chi Minh City.',
 };
 
 export type Job = {
@@ -36,10 +36,12 @@ export const jobs: Job[] = [
     end: 'Now',
     summary: 'Requirements for a global client’s fintech platform, and presales for new projects.',
     did: [
-      'Translate the client’s fintech platform requirements into user stories, use cases and process flows inside Scrum sprints.',
-      'Support presales in winning client projects, including AI agent solutions on Microsoft Azure for a council client.',
+      'Run discovery workshops and stakeholder interviews for a global client’s fintech platform, then map as-is and to-be processes and the gaps between them.',
+      'Write user stories, acceptance criteria and Figma wireframes, prioritise the backlog for Scrum sprints and support QA during UAT.',
+      'Prepare work breakdown structures and effort estimates, maintain a requirements traceability matrix and manage change requests.',
+      'Support presales with proposals and effort estimates, including an AI agent solution on Microsoft Azure for a council client.',
     ],
-    tools: 'Scrum, user stories, use cases, process flows, Microsoft Azure',
+    tools: 'Discovery workshops, as-is and to-be process maps, user stories, acceptance criteria, Figma, WBS, traceability matrix, Scrum',
   },
   {
     org: 'PwC Vietnam',
@@ -65,10 +67,12 @@ export const jobs: Job[] = [
     did: [
       'Cut month-end close from about a week to 2-3 hours as Product Owner of the Intelligent Finance Platform, an internal product with 7 AI agents.',
       'Turned the finance team’s pain points into PRDs, user stories and a prioritised roadmap, and checked each feature against a live close before release.',
+      'Prepare budgets, forecasts and cash flow reports, plus quarterly and annual reports for management. Accountants handle payments; my side is finance and reporting.',
+      'Report on receivables, payables and payroll, compile data for the external tax provider, work with auditors and wrote SOPs for the finance and accounting team.',
       'Reduced management report preparation from a day to about 2 hours with Power BI dashboards connected to the monthly P&L.',
       'Since August 2026, also write business plans and support go-to-market work for Qatar; generated 2 new leads through pitching, client meetings and outreach.',
     ],
-    tools: 'PRD, backlog and roadmap, Power BI, Excel',
+    tools: 'Budgeting, forecasting, cash flow, PRD, backlog and roadmap, Power BI, Excel',
   },
   {
     org: 'AVT Consulting and Technology',
@@ -80,7 +84,7 @@ export const jobs: Job[] = [
     did: [
       'Defined customer journeys and functional and non-functional requirements (PRD, BRD, SRS).',
       'Coordinated sprint planning across business, tech and design for 3 of the project’s 5 Scrum sprints.',
-      'Co-coordinated 2 product demo sessions at Startup Showcase Expo 2025 x VINASA for 60+ attendees.',
+      'Co-organised 2 product demo sessions at Startup Showcase Expo 2025 x VINASA for 60+ attendees.',
     ],
     tools: 'PRD, BRD, SRS, Scrum, Jira',
   },
@@ -128,7 +132,7 @@ export const skills = [
   },
   {
     name: 'Finance and strategy',
-    items: 'Financial controlling, month-end close, management reporting, business plans, go-to-market research',
+    items: 'Budgeting, forecasting, cash flow, month-end close, quarterly and annual reporting, receivables and payables, audit and tax support, SOPs, business plans',
     where: 'Financial Controller and business development at ATNS',
   },
   {
@@ -153,7 +157,7 @@ export const education = [
 ];
 
 export const awards = [
-  { title: 'Top 5, H4TF Product Management Season 3', note: 'House Credit Vietnam × AIESEC, team leader, 2026' },
+  { title: 'Top 5, H4TF Product Management Season 3', note: 'Home Credit Vietnam × AIESEC, team leader, 2026' },
   { title: 'Consolation Prize, FTU Student Scientific Research', note: 'Economic uncertainty and food security in Vietnam, 2026' },
   { title: 'IBM Product Manager Professional Certificate', note: '2024' },
   { title: 'DataCamp SQL Associate', note: '2026' },
@@ -207,7 +211,7 @@ export const work: Work[] = [
     points: [
       'Turned the banking association’s reporting process (Decision 71) into an 8-state case lifecycle with clear owners',
       'Customer app and bank console share one append-only case history',
-      'Two PM reviews of my own build found eight gaps; all eight are fixed',
+      'Two product reviews of the first build found eight P0 gaps; all eight are fixed',
     ],
     tags: ['Fintech', 'B2B2C', 'Working product'],
     live: { href: 'https://kip-navy.vercel.app', label: 'Try the live demo' },
@@ -241,7 +245,7 @@ export const work: Work[] = [
     when: 'December 2026',
     lead: 'The lender’s side of Floaty. On a synthetic book of 40,000 home loans, I used SQL to size the wave of loans leaving their promo rate, find who will struggle, rank who to call first, and read a randomised pilot of an early warning.',
     points: [
-      'The pilot cut 30+ day lates from 3.66% to 2.57%, but customers leaving rose from 6.97% to 9.29%',
+      'In the pilot, late payments of 30+ days fell from 3.66% to 2.57%, but customers leaving rose from 6.97% to 9.29%',
       'On stated cost assumptions, warning everyone loses about 147m ₫ per 1,000 customers',
       'Recommends pairing the warning with a retention step and a three-arm test',
     ],
@@ -254,7 +258,7 @@ export const work: Work[] = [
 export const moreWork = [
   { title: '9 to 5: Office Survival', note: 'Playable browser game, side project, 2026', text: 'A comedy game about a first day at work, with inbox, invoice, reconciliation and presentation mini-games and 12 endings. Tested with automated playthroughs; not yet with real players.', href: '/work/office-survival/' },
   { title: 'Shotlist', note: 'Prototype, not hosted, one day, 2026', text: 'Turns a product brief into three video ad concepts, nine hooks to test and checked prompts for video models.', href: '/work/shotlist/' },
-  { title: 'House Credit Vietnam product case', note: 'AIESEC H4TF, team leader, top 5, 2026', text: 'Reframed a lending complaint as a decision-confidence problem through user research, then designed a Customer, System, AI and Human workflow in BPMN with a 5-phase, $220K rollout plan.' },
+  { title: 'Home Credit Vietnam product case', note: 'AIESEC H4TF, team leader, top 5, 2026', text: 'Reframed a lending complaint as a decision-confidence problem through user research, then designed a Customer, System, AI and Human workflow in BPMN with a 5-phase, $220K rollout plan.' },
   { title: 'Determinants of Vietnam’s pharmaceutical imports', note: 'Graduation thesis, FTU, 2026', text: 'A gravity-model panel of 649 observations across 59 exporting countries, estimated with PPML and fixed effects and tested with 13 robustness checks in R.' },
   { title: 'Economic uncertainty and food security in Vietnam', note: 'Student research, consolation prize, 2026', text: 'A monthly 2008-2023 series with a PCA-based digitalisation index, estimated with ARDL models.' },
   { title: 'Retail fulfilment BI analysis', note: 'Independent project', text: 'Found a warehouse-level fulfilment anomaly through SQL root-cause analysis of a synthetic 6,000-order dataset across 4 regions and 3 warehouses.' },
@@ -268,7 +272,7 @@ export const samples = [
   { type: 'Before / after', title: 'Month-end close at ATNS', what: 'Manual steps before, AI agents plus a human review gate after.', href: '/work/intelligent-finance-platform/#before-after' },
   { type: 'Data flow', title: 'Where AI stops and plain calculation starts in Floaty', what: 'What stays in the browser, what is sent to the AI service, and what the user must confirm.', href: '/work/floaty/#architecture' },
   { type: 'SQL analysis', title: 'Who to call first when promo rates end', what: 'A scored priority list built with window functions and a running balance total.', href: '/work/reset-readiness/#priority' },
-  { type: 'Experiment readout', title: 'A warning that cut lates but pushed customers out', what: 'A randomised pilot with a guardrail metric, a power check and a value model.', href: '/work/reset-readiness/#experiment' },
+  { type: 'Experiment readout', title: 'A warning that cut late payments but pushed customers out', what: 'A randomised pilot with a guardrail metric, a power check and a value model.', href: '/work/reset-readiness/#experiment' },
   { type: 'Prioritisation', title: 'Review findings ranked P0 to P2', what: 'Gaps found in my own builds, why each was ranked, and what shipped.', href: '/work/kip/#reviews' },
 ];
 
