@@ -31,12 +31,12 @@ export const jobs: Job[] = [
   {
     org: 'SmartOSC',
     context: 'Digital commerce and technology consultancy, full-time',
-    role: 'Fresher Business Analyst',
+    role: 'Business Analyst',
     start: 'Oct 2026',
     end: 'Now',
     summary: 'Requirements for a global client’s fintech platform, and presales for new projects.',
     did: [
-      'Run discovery workshops and stakeholder interviews for a global client’s fintech platform, then map as-is and to-be processes and the gaps between them.',
+      'Support discovery workshops and stakeholder interviews for a global client’s fintech platform, then map as-is and to-be processes and the gaps between them.',
       'Write user stories, acceptance criteria and Figma wireframes, prioritise the backlog for Scrum sprints and support QA during UAT.',
       'Prepare work breakdown structures and effort estimates, maintain a requirements traceability matrix and manage change requests.',
       'Support presales with proposals and effort estimates, including an AI agent solution on Microsoft Azure for a council client.',
@@ -47,13 +47,13 @@ export const jobs: Job[] = [
     org: 'PwC Vietnam',
     context: 'Salesforce CRM rollout for a leading Vietnamese bank',
     role: 'Salesforce Consulting Intern',
-    start: 'Jul 2026',
+    start: 'Aug 2026',
     end: 'Oct 2026',
     summary: 'Functional analysis and PMO work on a bank’s CRM release.',
     did: [
-      'Delivered functional analysis for the Opportunity and Lead Management module: user stories, a BRD and process flows.',
-      'Tracked about 140 of 291 Release 1.5 user stories (48%) as PMO, with weekly and monthly status reports.',
-      'Handled 12 UAT defects raised by the client’s testers, coordinating fixes across development, QA, technical architecture and DevOps.',
+      'Wrote 6 user stories, the BRD and the handover document for the Opportunity and Lead Management module.',
+      'Supported PMO coordination and project tracking, with weekly and monthly status reports.',
+      'Supported retesting of 12 UAT defects raised by the client’s testers, working with development, QA, architecture and DevOps.',
     ],
     tools: 'Salesforce, BRD, UAT, release tracking',
   },
@@ -97,7 +97,7 @@ export const jobs: Job[] = [
     summary: 'Quality checks on AI training data.',
     did: [
       'Flagged mislabelled samples in AI model training data for retraining during UAT.',
-      'Contributed to redesigning annotation and data-mapping pipelines, supporting an estimated 12% reduction in release time.',
+      'Contributed to redesigning annotation and data-mapping pipelines.',
     ],
   },
   {
@@ -157,11 +157,11 @@ export const education = [
 ];
 
 export const awards = [
-  { title: 'Top 5, H4TF Product Management Season 3', note: 'Home Credit Vietnam × AIESEC, team leader, 2026' },
+  { title: 'Semi-finalist, H4TF Product Management Season 3', note: 'Home Credit Vietnam × AIESEC, team leader, 2026' },
   { title: 'Consolation Prize, FTU Student Scientific Research', note: 'Economic uncertainty and food security in Vietnam, 2026' },
   { title: 'IBM Product Manager Professional Certificate', note: '2024' },
   { title: 'DataCamp SQL Associate', note: '2026' },
-  { title: 'Youth Union Secretary, FTU', note: 'Leading a 28-person class team for 3 years; helped run a faculty conference of about 300 attendees' },
+  { title: 'Youth Union Secretary, FTU', note: 'Leading a 28-person class team for 3 years' },
 ];
 
 export type Status = { label: string; tone: 'shipped' | 'demo' | 'proto' };
@@ -258,8 +258,8 @@ export const work: Work[] = [
 export const moreWork = [
   { title: '9 to 5: Office Survival', note: 'Playable browser game, side project, 2026', text: 'A comedy game about a first day at work, with inbox, invoice, reconciliation and presentation mini-games and 12 endings. Tested with automated playthroughs; not yet with real players.', href: '/work/office-survival/' },
   { title: 'Shotlist', note: 'Prototype, not hosted, one day, 2026', text: 'Turns a product brief into three video ad concepts, nine hooks to test and checked prompts for video models.', href: '/work/shotlist/' },
-  { title: 'Home Credit Vietnam product case', note: 'AIESEC H4TF, team leader, top 5, 2026', text: 'Reframed a lending complaint as a decision-confidence problem through user research, then designed a Customer, System, AI and Human workflow in BPMN with a 5-phase, $220K rollout plan.' },
-  { title: 'Determinants of Vietnam’s pharmaceutical imports', note: 'Graduation thesis, FTU, 2026', text: 'A gravity-model panel of 649 observations across 59 exporting countries, estimated with PPML and fixed effects and tested with 13 robustness checks in R.' },
+  { title: 'Home Credit Vietnam product case', note: 'AIESEC H4TF, team leader, semi-finalist, 2026', text: 'Reframed a lending complaint as a decision-confidence problem through user research, then designed a Customer, System, AI and Human workflow in BPMN with a 5-phase rollout plan.' },
+  { title: 'Determinants of Vietnam’s pharmaceutical imports', note: 'Graduation thesis in progress, FTU', text: 'A gravity-model panel of 649 observations across 59 exporting countries, estimated with PPML and fixed effects and tested with 13 robustness checks in R.' },
   { title: 'Economic uncertainty and food security in Vietnam', note: 'Student research, consolation prize, 2026', text: 'A monthly 2008-2023 series with a PCA-based digitalisation index, estimated with ARDL models.' },
   { title: 'Retail fulfilment BI analysis', note: 'Independent project', text: 'Found a warehouse-level fulfilment anomaly through SQL root-cause analysis of a synthetic 6,000-order dataset across 4 regions and 3 warehouses.' },
 ] as { title: string; note: string; text: string; href?: string }[];
@@ -281,9 +281,9 @@ export const competencies = [
   { skill: 'Requirement elicitation', work: 'Finance team pain points into PRDs at ATNS; a global client’s requirements at SmartOSC', site: 'Kip and Floaty problem framing from regulation and press cases' },
   { skill: 'BRD, FRD, SRS', work: 'BRD for a bank’s CRM module at PwC; PRD, BRD and SRS at AVT', site: 'Kip business rules and permissions' },
   { skill: 'User stories and acceptance criteria', work: 'User stories at PwC and SmartOSC', site: 'Kip and Floaty: business rules written down, then kept as automated tests' },
-  { skill: 'Process modelling (BPMN)', work: 'Process flows at PwC and SmartOSC; 4-lane BPMN in the H4TF case', site: 'Kip reporting process; ATNS before and after' },
-  { skill: 'Stakeholder management', work: 'Weekly and monthly status reports as PMO; coordinating development, QA, architecture and DevOps on UAT defects at PwC', site: 'Kip stakeholder map' },
-  { skill: 'UAT and release checks', work: '12 UAT defects handled at PwC; each ATNS feature checked against a live close', site: 'Test evidence on the Kip and Floaty pages' },
+  { skill: 'Process modelling (BPMN)', work: 'Process flows at SmartOSC; 4-lane BPMN in the H4TF case', site: 'Kip reporting process; ATNS before and after' },
+  { skill: 'Stakeholder management', work: 'Weekly and monthly status reports as PMO; working with development, QA, architecture and DevOps on UAT retesting at PwC', site: 'Kip stakeholder map' },
+  { skill: 'UAT and release checks', work: 'Supported retesting of 12 UAT defects at PwC; each ATNS feature checked against a live close', site: 'Test evidence on the Kip and Floaty pages' },
   { skill: 'SQL and data analysis', work: 'Power BI reporting on the monthly P&L at ATNS; DataCamp SQL Associate', site: 'Reset readiness: 10 SQL queries, a randomised pilot readout and a value model; KPI definitions in Kip' },
   { skill: 'Agile delivery', work: 'Scrum at SmartOSC and AVT; backlog and roadmap at ATNS', site: 'Review rounds and release order in Kip and Floaty' },
 ];
