@@ -159,7 +159,7 @@ export const education = [
 export const awards = [
   { title: 'Semi-finalist, H4TF Product Management Season 3', note: 'Home Credit Vietnam × AIESEC, team leader, 2026' },
   { title: 'Consolation Prize, FTU Student Scientific Research', note: 'Economic uncertainty and food security in Vietnam, 2026' },
-  { title: 'IBM Product Manager Professional Certificate', note: '2024' },
+  { title: 'Product Management Essentials, Coursera', note: '2024' },
   { title: 'DataCamp SQL Associate', note: '2026' },
   { title: 'Youth Union Secretary, FTU', note: 'Leading a 28-person class team for 3 years' },
 ];
