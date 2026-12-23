@@ -12,7 +12,7 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/quynh-anh-pham-945923161',
   cv: '/cv/Pham-Hoang-Quynh-Anh-CV.pdf',
   description:
-    'Business Analyst in Hanoi working on payments, finance operations, CRM and AI products. Work at SmartOSC, ATNS InfoTech and PwC Vietnam, with case studies, BA documents and live demos.',
+    'Business Analyst in Hanoi working across payments, finance operations and digital products. Work at SmartOSC, ATNS InfoTech and PwC Vietnam, BA documents, two fintech demos and a browser game.',
   based: 'Based in Hanoi and open to relocating.',
 };
 
@@ -66,7 +66,7 @@ export const jobs: Job[] = [
     earlier: 'Junior Financial Controller and Product Owner, Oct 2025 to Sep 2026',
     start: 'Oct 2025',
     end: 'Now',
-    text: ['I started in finance and later took on product work for the company’s internal finance platform.'],
+    text: ['I joined in finance. When the company began building an internal platform for the work my team did by hand, I moved into product work and wrote its requirements as one of its users.'],
     sides: [
       {
         title: 'Finance work',
@@ -94,7 +94,7 @@ export const jobs: Job[] = [
     end: 'Oct 2026',
     text: [
       'A banking client was rolling out Salesforce. I worked on Lead and Opportunity Management, the part that follows a potential customer from first contact to a closed deal.',
-      'I wrote the BRD, six user stories and the handover document, and supported the retesting of 12 UAT defects with the development, QA, architecture and DevOps teams. I also helped the PMO with coordination and tracking. This was requirements and testing work; I did not configure or develop Salesforce.',
+      'I wrote the BRD, six user stories and the handover document, and supported the retesting of 12 UAT defects with the development, QA, architecture and DevOps teams. I also helped the PMO with coordination and tracking. My part was requirements and testing, not configuration.',
     ],
   },
 ];
@@ -144,18 +144,16 @@ export const certificates = [
 
 export type Status = { label: string; tone: 'shipped' | 'demo' | 'proto' };
 
-// Additional projects on the home page, most relevant first. The three main projects are written directly in index.astro,
+// Additional projects on the home page, most relevant first. The featured projects are written directly in index.astro,
 // because each one is told and laid out in its own way.
 export const moreWork = [
-  { title: 'Reset readiness', note: 'SQL analysis on synthetic data, 2026', text: 'Floaty’s question from the lender’s side. Ten SQL queries on 40,000 synthetic home loans show who may struggle when promotional rates end, and whether an early warning is worth sending. On these assumptions, a warning alone is not.', href: '/work/reset-readiness/' },
-  { title: 'Home Credit Vietnam product case', note: 'Team project for H4TF, 2026', text: 'We read a customer complaint about digital lending as a sign that customers did not feel sure enough to decide. Our workflow sets out what the customer, the system, AI and a human adviser each do. I led the team, and we reached the semi-final.' },
   { title: 'Retail fulfilment analysis', note: 'Independent project on synthetic data', text: 'Traced a fulfilment problem to one warehouse in about 6,000 orders, using Python, SQL and Excel.' },
+  { title: 'Home Credit Vietnam product case', note: 'Team project for H4TF, 2026', text: 'We read a customer complaint about digital lending as a sign that customers did not feel sure enough to decide. Our workflow sets out what the customer, the system, AI and a human adviser each do. I led the team, and we reached the semi-final.' },
 ] as { title: string; note: string; text: string; href?: string }[];
 
 export const sideWork = [
   { title: 'Vietnam’s pharmaceutical imports', text: 'Graduation thesis in progress: what drives the imports, studied with a gravity model in R.' },
   { title: 'Economic uncertainty and food security in Vietnam', text: 'Student research with time-series models, 2026. Consolation prize at the university’s research competition.' },
-  { title: '9 to 5: Office Survival', text: 'A playable browser game about a first day at work, with 12 endings.', href: '/work/office-survival/' },
   { title: 'Shotlist', text: 'A one-day prototype that turns a product brief into video ad concepts.', href: '/work/shotlist/' },
 ] as { title: string; text: string; href?: string }[];
 

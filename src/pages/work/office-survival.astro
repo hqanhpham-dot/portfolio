@@ -1,117 +1,198 @@
 ---
 import CaseStudy from '../../layouts/CaseStudy.astro';
+import Flow from '../../components/Flow.astro';
 const toc = [
-  { id: 'idea', label: 'The idea' },
-  { id: 'design', label: 'Game design' },
-  { id: 'scope', label: 'Scope and constraints' },
-  { id: 'quality', label: 'How I tested it' },
-  { id: 'found', label: 'What testing found' },
-  { id: 'open', label: 'Not tested yet' },
-  { id: 'lessons', label: 'Lessons' },
+  { id: 'idea', label: 'Why an office game' },
+  { id: 'day', label: 'One day, eight chapters' },
+  { id: 'choices', label: 'What a choice does' },
+  { id: 'systems', label: 'How the systems connect' },
+  { id: 'endings', label: 'Twelve endings' },
+  { id: 'build', label: 'How it is built' },
+  { id: 'testing', label: 'Testing' },
+  { id: 'open', label: 'What I don’t know yet' },
+  { id: 'lessons', label: 'What I learned' },
 ];
 const day = [
   ['8:30', 'Clock in', 'Meet HR, find your desk, meet the intern'],
-  ['9:00', 'Inbox chaos', 'Sort 12 emails into urgent, important, normal and suspicious'],
-  ['10:00', 'Finance chaos', 'Approve or flag invoices, then a bank reconciliation'],
+  ['9:00', 'Inbox chaos', 'Mini-game: sort 12 emails into urgent, important, normal and suspicious'],
+  ['10:00', 'Finance chaos', 'Two mini-games: approve or reject invoices, then match them to the bank'],
   ['11:30', 'Meeting madness', 'A “quick sync” that should have been an email'],
-  ['13:00', 'Lunch', 'Free roam: gossip, a nap, the vending machine'],
-  ['14:00', 'Emergency', 'One of four, chosen by how the morning went'],
-  ['15:30', 'Management report', 'Build a deck, then survive presenting it'],
+  ['13:00', 'Lunch', 'Free time: gossip, a nap, the vending machine'],
+  ['14:00', 'Emergency', 'One of four, decided by how the morning went'],
+  ['15:30', 'Management report', 'Mini-game: build a deck, then survive presenting it'],
   ['17:00', 'Clock out', 'One last “real quick” request: stay late or leave at five'],
 ];
+// Numbers below come from src/data/lunch.ts, src/data/events.ts and src/data/endings.ts in the game’s repository.
+const chain = [
+  ['Lunch', 'Rosa tells you a rumour about your manager, Derek. You pass it on to Theo.', 'Chaos +8, and the first mean move'],
+  ['20 minutes later', 'Derek has heard it. You can own up, blame Rosa or answer in buzzwords.', 'Owning up: reputation +2, chaos -3. Blaming Rosa: reputation -3, a second mean move'],
+  ['30 minutes after that', 'HR comes for a chat about rumours. You can promise to do better or say you regret nothing.', 'Regretting nothing: chaos +6, a third mean move'],
+  ['5:00 PM', 'With three mean moves and enough chaos, the day can end as Corporate Villain.', 'Derek promotes you out of fear'],
+];
+const endings = [
+  ['Employee of the Month', 'High performance and reputation, and at most one mean move'],
+  ['Healthy Boundaries', 'Good work, energy left, leaving at five, and at least two deliberate “no”s'],
+  ['Finance Jail', 'Three shortcuts with money, such as approving a fake invoice or inventing a number'],
+  ['Corporate Machine', 'Staying late after taking on extra work, or with almost no energy left'],
+  ['Professional Napper', 'Falling asleep twice'],
+  ['The Eternal Intern', 'None of the others. You were fine'],
+];
 const found = [
-  ['One “secret” ending caught almost every careful player', 'A reasonable answer to the manager counted as pushing back, and that ending was checked first', 'Tightened the rule, so the common good ending is reachable again'],
-  ['A required step could only be done by the test bot', 'The projector’s use area sat inside the meeting table, so a player walking normally could not reach it', 'Moved the use area; a grid search confirmed all 22 usable objects can be reached on foot'],
-  ['The vending machine blocked the manager’s door', 'Found by a bot that walks with real key presses instead of teleporting', 'Moved the machine'],
-  ['A test bot never chose to stay late', 'Its expected label did not match the real one by a full stop, so one ending had never been reached', 'Fixed the bot and reran every strategy'],
+  ['A secret ending caught almost every careful player', 'A sensible answer to the manager counted as saying no, and that ending was checked first', 'I tightened the rule, so the ordinary good ending can be reached again'],
+  ['A required step could not be reached on foot', 'The projector’s use area sat inside the meeting table. The fast test bot skipped walking, so it never noticed', 'I moved the area, then checked that all 22 usable objects can be reached'],
+  ['The vending machine blocked the manager’s door', 'It left a gap barely wider than the player', 'I moved the machine'],
+  ['The clock looked frozen', 'It was waiting for the player to finish a task, but the screen did not say so', 'The clock now shows “Waiting on you”'],
 ];
 ---
 <CaseStudy
   ogImage="/og/office-survival.png"
   title="9 to 5: Office Survival, a comedy game about a first day at work"
-  seoTitle="9 to 5: Office Survival"
-  description="A small browser game: survive one day as a new junior associate, with four office mini-games and 12 endings. A tested side project."
-  lede="A short browser game about the first day in an office job: emails, invoices, a bank reconciliation, a meeting that should have been an email, and a manager who needs something “real quick”. One run takes 12 to 18 minutes and ends in one of 12 endings."
+  seoTitle="9 to 5: Office Survival, a browser game"
+  description="A browser game I took from idea to release: eight chapters, four mini-games, 16 office events and 12 endings, built with Phaser 3 and TypeScript."
+  lede="You are the new junior associate. Between 8:30 and 5:00 there are emails, invoices, a bank reconciliation, a meeting that should have been an email, and a manager who needs something “real quick”. How you get through it decides which of 12 endings you see."
   facts={[
-    { k: 'My role', v: 'Concept, writing, game design and testing' },
+    { k: 'My role', v: 'Everything from concept to release: script, game design, development, testing and deployment' },
     { k: 'When', v: 'December 2026' },
-    { k: 'Type', v: 'Side project. Playable in the browser; tested in desktop Chromium and phone emulation, not yet with real players' },
-    { k: 'Made with', v: 'Phaser 3 and TypeScript, with AI coding help' },
+    { k: 'Type', v: 'Personal project, playable in the browser' },
+    { k: 'Built with', v: 'Phaser 3, TypeScript and Vite, using AI coding tools' },
   ]}
-  image="/img/g-title.webp"
-  imageW={1280}
-  imageH={760}
-  imageAlt="Title screen of 9 to 5: Office Survival over a top-down cartoon office"
-  caption="Title screen. All art is drawn in code from simple shapes; there are no image or audio files."
+  image="/img/g-meeting.webp"
+  imageW={1600}
+  imageH={1000}
+  imageAlt="The 11:30 meeting: five characters around a table, a question from Derek the manager and four possible answers. The clock, the current task and four stats are at the top"
+  caption="The 11:30 meeting. The four bars at the top right are energy, performance, reputation and chaos."
   live={{ href: 'https://nine-to-five-office-survival.vercel.app/', label: 'Play it in the browser' }}
-  back={{ href: '/#side-projects', label: 'side projects' }}
-  next={{ href: '/work/shotlist/', title: 'Shotlist' }}
+  code="https://github.com/hqanhpham-dot/9_to_5"
+  prev={{ href: '/work/intelligent-finance-platform/', title: 'Intelligent Finance Platform' }}
+  next={{ href: '/work/kip/', title: 'Kip' }}
   toc={toc}
-  status={{ label: 'Playable prototype', tone: 'proto' }}
+  status={{ label: 'Playable now, no login', tone: 'demo' }}
 >
+  <Fragment slot="brief">
+    <p>I made this game on my own. I wrote the characters and dialogue, designed the rules, built and tested it, and put it online. I used AI coding tools for the development.</p>
+    <p>The design centres on how one choice leads to another. The game remembers what you did in the morning and brings it back in the afternoon.</p>
+  </Fragment>
+
   <section id="idea">
-    <h2>The idea</h2>
-    <p>Most of my work is about finance processes and the people who run them. This game is the lighter side of that: the same inbox triage, invoice checks and month-end pressure, turned into jokes that people who have worked in an office will recognise.</p>
+    <h2>Why an office game</h2>
+    <p>Most of my work is about finance processes and the people who run them. This game is the lighter side of that: the same inbox, invoice checks and month-end pressure, turned into jokes that people who have worked in an office will recognise.</p>
+    <p>A full run takes roughly 12 to 18 minutes, short enough for a break. To make a second run worthwhile there are 12 endings, and each one hints at another you have not found.</p>
   </section>
 
-  <section id="design">
-    <h2>Game design</h2>
-    <p>The day runs on a clock in eight chapters. Four stats (energy, performance, reputation and chaos) change with each choice, and random office events become more likely as chaos rises.</p>
+  <section id="day">
+    <h2>One day, eight chapters</h2>
+    <p>The working day gives the game its structure. A clock runs through every chapter, so a detour to help a colleague costs minutes you may need later. Scripted chapters such as the meeting sit between freer ones such as lunch.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Time</th><th>Chapter</th><th>What happens</th></tr></thead>
       <tbody>{day.map((r) => <tr><td>{r[0]}</td><td><strong>{r[1]}</strong></td><td>{r[2]}</td></tr>)}</tbody>
     </table></div>
-    <figure class="shot"><img src="/img/g-inbox.webp" alt="Inbox mini-game: one email at a time, sorted into urgent, important, normal or suspicious" width="1600" height="1000" loading="lazy" decoding="async" /><figcaption>The inbox mini-game. Phishing-style emails go in “suspicious”, a small nod to real security training.</figcaption></figure>
-    <p>Endings depend on how well you work and on combinations of choices. For example, the “healthy boundaries” ending needs good work, at least two deliberate “no”s and leaving at five. Each ending lists what the player actually did to get there and hints at one ending not yet found.</p>
+    <figure><img src="/img/g-invoice.webp" alt="The invoice mini-game: one invoice on screen, with buttons to approve, reject, ask about it or flag it" width="1600" height="1000" loading="lazy" decoding="async" /><figcaption>Invoice Chaos. Some invoices are duplicates, some are fake, and one is a lunch menu.</figcaption></figure>
   </section>
 
-  <section id="scope">
-    <h2>Scope and constraints</h2>
+  <section id="choices">
+    <h2>What a choice does</h2>
+    <p>Most choices change one or more of the four stats. Some are also remembered, and the game brings them back later. Here is what can follow from one piece of gossip.</p>
+    <ol class="chain">
+      {chain.map((c) => <li><p class="at">{c[0]}</p><p>{c[1]}</p><p class="fx">{c[2]}</p></li>)}
+    </ol>
+    <figure><img src="/img/g-rumour.webp" alt="Lunch break: Rosa asks whether you will tell anyone. The answers are “My lips are sealed” and “I’m telling Theo immediately”" width="1600" height="1000" loading="lazy" decoding="async" /><figcaption>Where the chain starts. Keeping the secret earns three points of reputation instead.</figcaption></figure>
+  </section>
+
+  <section id="systems">
+    <h2>How the systems connect</h2>
+    <p>Choices and mini-games feed the stats. The stats then decide what the office does to you.</p>
+    <Flow
+      title="How choices, stats, events and endings connect in 9 to 5"
+      lanes={['During|the day', 'Turning|points']}
+      steps={3}
+      colW={212}
+      legend={false}
+      nodes={[
+        { id: 'choice', lane: 0, step: 0, text: 'Choices and|mini-games' },
+        { id: 'state', lane: 0, step: 1, text: 'Four stats, and a|record of choices' },
+        { id: 'chaos', lane: 0, step: 2, text: 'Chaos Engine:|16 office events' },
+        { id: 'emergency', lane: 1, step: 1, text: '2 PM emergency:|one of four' },
+        { id: 'ending', lane: 1, step: 2, text: '5 PM ending:|one of 12' },
+      ]}
+      edges={[
+        { from: 'choice', to: 'state' },
+        { from: 'state', to: 'chaos' },
+        { from: 'state', to: 'emergency' },
+        { from: 'state', to: 'ending' },
+      ]}
+      caption="Events and the emergency bring new choices, which change the stats again."
+      text={[
+        'Choices and mini-games change the four stats and are recorded.',
+        'The Chaos Engine uses the stats and the record to pick from 16 office events. Each event brings new choices.',
+        'At 2 PM the record of the morning decides which of four emergencies happens.',
+        'At 5 PM the stats and the record decide which of 12 endings the player gets.',
+      ]}
+    />
     <ul>
-      <li><strong>No cost:</strong> a static site on free hosting, no server, no accounts, no analytics.</li>
-      <li><strong>No asset licensing questions:</strong> characters, art and sound are all made in code, so there is nothing third party to license except open fonts and the MIT-licensed engine.</li>
-      <li><strong>Saves stay in the browser:</strong> one save slot, written between scenes.</li>
-      <li><strong>Left out on purpose:</strong> multi-day mode, music, a Vietnamese translation. Each is listed as a later idea, not a promise.</li>
+      <li><strong>Chaos makes the office livelier.</strong> The chance of a random event rises with the chaos stat. Two random events are always at least 30 game minutes apart, so the player gets time to breathe.</li>
+      <li><strong>Mistakes come back.</strong> Miss a double payment on the bank list in the morning, and Mei from Finance comes to tell you the bagel shop was paid twice.</li>
+      <li><strong>The emergency follows from the morning.</strong> Reply to everyone and Theo emails the client. Do badly on the invoices and one goes missing. Upset the printer and it takes revenge. Do none of these and Derek has a “real quick” request.</li>
     </ul>
   </section>
 
-  <section id="quality">
-    <h2>How I tested it</h2>
+  <section id="endings">
+    <h2>Twelve endings</h2>
+    <p>Each ending has a rule built from the final stats and what the player did. The rules are checked in a fixed order and the first match wins, so the more unusual days are recognised before the ordinary ones. Six of the 12:</p>
+    <div class="tablewrap fit"><table>
+      <thead><tr><th>Ending</th><th>How you get there</th></tr></thead>
+      <tbody>{endings.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td></tr>)}</tbody>
+    </table></div>
+    <p>The ending screen explains itself. It lists what you did to earn that ending, so the result feels like a consequence rather than a draw.</p>
+    <figure><img src="/img/g-ending.webp" alt="The Employee of the Month ending: a framed photo, a short story, and a box called “How you got here” with the final performance and reputation" width="1600" height="1000" loading="lazy" decoding="async" /><figcaption>Employee of the Month. “How you got here” is written from that run’s stats and choices.</figcaption></figure>
+  </section>
+
+  <section id="build">
+    <h2>How it is built</h2>
     <ul>
-      <li><strong>Unit tests</strong> on the game rules, including one that checks each of the 12 ending setups leads to its ending.</li>
-      <li><strong>Automated playthroughs</strong> that play a full day through the real interface, one strategy per type of player (careful, lazy, chaotic, always staying late and so on). Fast runs skip walking; real-time runs walk with real key presses or mouse clicks at normal clock speed.</li>
-      <li><strong>A hidden playtest mode</strong> (add <code>?playtest=1</code> to the address) so a tester can jump to any chapter or ending setup without playing a full day.</li>
-      <li><strong>Phone emulation</strong> on three screen sizes, including turning the screen during play.</li>
+      <li><strong>Engine:</strong> Phaser 3 draws the office and moves the characters. Dialogue, mini-games and the on-screen display are ordinary web elements on top.</li>
+      <li><strong>Content kept apart from code:</strong> chapters, events, dialogue and endings sit in their own files, so a rule or a joke can change without touching the engine.</li>
+      <li><strong>Saving:</strong> the game saves in the browser between scenes, and a damaged save is thrown away instead of breaking the game.</li>
+      <li><strong>Settings and controls:</strong> keyboard, mouse or touch, with options for sound, text speed and reduced motion.</li>
+      <li><strong>No servers or bought assets:</strong> it is a static site with no accounts. Characters, furniture and sounds are all made in code.</li>
     </ul>
   </section>
 
-  <section id="found">
-    <h2>What testing found</h2>
+  <section id="testing">
+    <h2>Testing</h2>
+    <p>With this many paths, playing it by hand was not enough. 26 unit tests check the rules. A test bot also plays the whole day through the real screens, with a strategy for each kind of player: careful, lazy, chaotic, always staying late and so on. It has reached all 12 endings.</p>
+    <p>Most bot runs jump between objects to save time. Several walked with real key presses or mouse clicks at normal speed, and those found the problems that mattered most.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead>
       <tbody>{found.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
     </table></div>
+    <p>The full log is in the <a href="https://github.com/hqanhpham-dot/9_to_5/blob/main/QA.md" target="_blank" rel="noopener">QA report on GitHub<span class="sr"> (opens in a new tab)</span></a>.</p>
   </section>
 
   <section id="open">
-    <h2>Not tested yet</h2>
+    <h2>What I don’t know yet</h2>
     <ul>
-      <li>Real phones and tablets, Safari and Firefox. Phone results so far come from emulation only.</li>
-      <li>Real players. Balance is tuned from bot runs, so the next step is a few people playing it while I watch.</li>
+      <li><strong>Whether the balance feels right to people.</strong> It is tuned from bot runs. I have no data on real players, how long they stay or whether they come back.</li>
+      <li><strong>How it runs on real phones, Safari and Firefox.</strong> I tested in desktop Chromium and in phone emulation only.</li>
     </ul>
+    <p>Next I want to watch a few people play it. I would look at where they get stuck, which chapter they stop in, and whether they start a second run.</p>
   </section>
 
   <section id="lessons">
-    <h2>Lessons</h2>
+    <h2>What I learned</h2>
     <div class="pairs">
-      <div><h3>A shortcut in testing can hide a blocker</h3><p>The teleporting bot finished every day, while a person walking could not reach the projector. Testing the way a user actually moves found it.</p></div>
-      <div><h3>Check the rules, not only the outcomes</h3><p>The ending that looked “rare” was in fact the most common. Reading the rule against real runs showed why.</p></div>
+      <div><h3>Test the way people play</h3><p>The bot that skipped walking finished every day. A person could not have reached the projector.</p></div>
+      <div><h3>The order of rules is a design decision</h3><p>The ending I called the rarest turned out to be the most common, only because it was checked before the others.</p></div>
+      <div><h3>Tell the player why they are waiting</h3><p>The clock was working as designed and still looked broken. Three words on the screen fixed it.</p></div>
     </div>
   </section>
 </CaseStudy>
 
 <style>
-  .shot { margin: 24px 0; }
-  .shot img { width: 100%; height: auto; border-radius: var(--radius); }
-  .shot figcaption { font-size: 14px; color: var(--mute); margin-top: 8px; }
+  /* One decision followed through the day: time on the left, what happens, and what it changes. */
+  .chain { list-style: none; margin: 24px 0 32px; padding: 0 !important; border-top: 1px solid var(--ink); }
+  .chain li { display: grid; grid-template-columns: 150px minmax(0, 6fr) minmax(0, 5fr); gap: 4px 28px; margin: 0; padding: 14px 0; border-bottom: 1px solid var(--line); max-width: none; }
+  .chain p { margin: 0; }
+  .chain .at { color: var(--ink); font-weight: 500; }
+  .chain .fx { color: var(--accent); }
+  @media (max-width: 720px) { .chain li { grid-template-columns: minmax(0, 1fr); } }
 </style>

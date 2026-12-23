@@ -66,6 +66,11 @@ from ranked order by priority;`;
   toc={toc}
   status={{ label: 'Analysis on synthetic data', tone: 'proto' }}
 >
+  <Fragment slot="brief">
+    <p>The short answer, on my assumptions: a warning on its own is not worth sending. It cut late payments from 3.66% to 2.57%, but it also raised the share of customers who moved to another bank from 6.97% to 9.29%.</p>
+    <p>I recommended pairing the warning with an offer that gives customers a reason to stay, and testing the two together before any rollout. The data is synthetic, so this shows the method, not a finding about a real bank.</p>
+  </Fragment>
+
   <section id="question">
     <h2>The business question</h2>
     <p>Imagine a retail lending team that plans a “30 days before your rate changes” message, like the one in Floaty. Before sending it to everyone, they need to know whether it reduces late payments, whether it has side effects, and who should get a phone call instead of an app message.</p>
