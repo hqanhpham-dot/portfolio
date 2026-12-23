@@ -4,15 +4,16 @@ import Showcase from '../../components/Showcase.astro';
 import Flow from '../../components/Flow.astro';
 
 const toc = [
+  { id: 'contribution', label: 'My part and AI’s part', group: 'The problem' },
   { id: 'problem', label: 'Problem' },
   { id: 'users', label: 'Users' },
-  { id: 'scope', label: 'What I chose not to build' },
   { id: 'alternatives', label: 'Alternatives' },
+  { id: 'scope', label: 'What I chose not to build', group: 'The design' },
   { id: 'solution', label: 'Solution' },
-  { id: 'architecture', label: 'Architecture and data flow' },
   { id: 'ai', label: 'What AI does, what code does' },
+  { id: 'architecture', label: 'Architecture and data flow' },
   { id: 'reliability', label: 'When things fail' },
-  { id: 'numbers', label: 'Calculation accuracy' },
+  { id: 'numbers', label: 'Calculation accuracy', group: 'The evidence' },
   { id: 'process', label: 'Process and priorities' },
   { id: 'measure', label: 'Metrics and validation plan' },
   { id: 'lender', label: 'The lender’s side' },
@@ -43,33 +44,33 @@ const failures = [
 
 const priorities = [
   ['P0', 'One rule for the post-promo rate on every screen', 'The moment the promo ends is when users need Floaty most; screens must agree', 'Shipped'],
-  ['P0', 'Fix the AI model name and add a fallback model', 'The most distinctive feature must work on the live site and stay free', 'Shipped'],
+  ['P0', 'Fix the AI model name and add a fallback model', 'Contract reading had to work on the live site and stay free', 'Shipped'],
   ['P0', 'Readable loan summary on phones, correct first post-promo date', 'The summary is what a user takes to the bank', 'Shipped'],
   ['P0', 'Limit AI reading to the built-in sample contracts', 'On the free AI tier, the provider may use and review inputs, so real contracts should not be sent', 'Shipped'],
-  ['P1', 'Test with real borrowers on their own phones', 'Every persona is still a hypothesis from the press', 'Not done yet'],
+  ['P1', 'Test with real borrowers on their own phones', 'Everything I know about users comes from the press', 'Not done yet'],
   ['P1', 'A shared, free store for the AI rate limit', 'The current limit resets when the server restarts', 'Not built'],
   ['P2', 'Automatic base-rate updates per bank', 'Less typing for users', 'Not built: no free, stable public source'],
 ];
 
 const rounds = [
   ['MVP', 'Calculator, loan screens, AI contract reading', 'Prove the core question can be answered'],
-  ['Sprint 1', '8 calculation fixes: comparison start period, rates by effective date, empty fields no longer read as 0%', 'An audit found the tool could be confidently wrong'],
+  ['Sprint 1', '8 calculation fixes: comparison start period, rates by effective date, empty fields no longer read as 0%', 'My review found it could show a wrong number without any warning'],
   ['Sprints 2-3', 'Plainer copy, payment tracking, extra-principal simulator, printable report', 'Move from a one-off calculator to something used monthly'],
-  ['Audit 2 and launch', 'Overdue reminders, import checks, installable app, monthly check-in', 'Make it safe to rely on'],
-  ['PM review', 'Every screen uses the rate the user recorded for the promo end; a clear rule for which period a prepayment starts from', 'Two screens disagreed at the exact moment users need Floaty most'],
-  ['Privacy and trust audit', 'AI reading limited to sample contracts, a Vietnamese landing page, a terms page, a monthly backup reminder', 'A review of the free AI tier’s terms and Vietnam’s 2026 personal data law'],
+  ['Second review and launch', 'Overdue reminders, import checks, installable app, monthly check-in', 'Make it safe to rely on'],
+  ['Product review', 'Every screen uses the rate the user recorded for the promo end; a clear rule for which period a prepayment starts from', 'Two screens disagreed at the exact moment users need Floaty most'],
+  ['Privacy review', 'AI reading limited to sample contracts, a Vietnamese landing page, a terms page, a monthly backup reminder', 'A review of the free AI tier’s terms and Vietnam’s 2026 personal data law'],
 ];
 ---
 <CaseStudy
   title="Floaty: estimating loan payments after the promotional rate ends"
-  seoTitle="Floaty case study"
+  seoTitle="Floaty: loan payments after the promo rate"
   description="Floaty is a free web app for Vietnamese home and car borrowers: what you will pay after the promo rate ends, and whether paying down or switching banks is worth it."
-  lede="Many home and car loans in Vietnam start with a low fixed rate for 6 to 24 months and then float. The information needed to estimate the new payment is in the contract, but it is spread across several clauses. Floaty brings it together in one place."
+  lede="Many home and car loans in Vietnam start with a low fixed rate for 6 to 24 months and then float. What you will pay after that depends on several clauses in different parts of the contract. Floaty puts them together and shows the new monthly payment."
   facts={[
-    { k: 'My role', v: 'Solo: product decisions, requirements and design; I also built it' },
+    { k: 'My role', v: 'Product direction, requirements, user flow and testing' },
     { k: 'When', v: 'December 2026' },
-    { k: 'Status', v: 'Public working app, free, installable on a phone. No usage data collected' },
-    { k: 'Stack', v: 'React, TypeScript, one Vercel function for AI. No database' },
+    { k: 'Type', v: 'Personal project. Public and free, with no usage data collected' },
+    { k: 'Built with', v: 'AI coding tools, React, TypeScript. Gemini reads the sample contracts. No database' },
   ]}
   live={{ href: 'https://floaty-ibow.vercel.app/#/mau', label: 'Try it with sample data' }}
   code="https://github.com/hqanhpham-dot/floaty"
@@ -77,12 +78,33 @@ const rounds = [
   next={{ href: '/work/reset-readiness/', title: 'Reset readiness' }}
   toc={toc}
   status={{ label: 'Public working app, no tracked users yet', tone: 'demo' }}
+  ogImage="/og/floaty.png"
 >
+  <Fragment slot="brief">
+    <p>I decided early that AI would only read the contract. The user confirms each value, and ordinary code calculates the payments, so the same loan always gives the same answer. Six loan cases match a separately written calculation.</p>
+    <p>I set the requirements and the scope, including what to leave out, and tested each version. The code was written with AI coding tools.</p>
+    <p>I have not interviewed borrowers yet, and usage is not tracked. The public demo reads only its own sample contracts, so nobody uploads a real one.</p>
+  </Fragment>
   <div slot="hero" class="fl-hero">
     <Showcase phone="/img/fl-home.webp" alt="Floaty overview: next payment, payments in the next 30 days and estimated balance" eager />
     <Showcase phone="/img/fl-loan.webp" alt="A sample home loan: the first payment after the promo ends, estimated at ₫19.4M" eager />
     <Showcase phone="/img/fl-scenario.webp" alt="Rate scenarios: the monthly payment at the recorded rate and two points higher" eager />
   </div>
+
+  <section id="contribution">
+    <h2>My part and AI’s part</h2>
+    <p>I led the product side and used AI coding tools to build it. This is separate from the AI inside Floaty, which only reads contracts.</p>
+    <div class="tablewrap fit"><table>
+      <thead><tr><th>Area</th><th>Who did what</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Product direction</strong></td><td>I chose the problem and kept the product to one question: what will I pay after the promo rate ends?</td></tr>
+        <tr><td><strong>Requirements</strong></td><td>I set the scope, including what to leave out, and the rule that AI never touches the loan maths</td></tr>
+        <tr><td><strong>UX</strong></td><td>I decided that users confirm every field AI reads, and that a missing number shows as “not known yet”</td></tr>
+        <tr><td><strong>Development</strong></td><td>AI coding tools wrote the code from my requirements and feedback. I did not write it all myself</td></tr>
+        <tr><td><strong>Testing</strong></td><td>I went through each version as a borrower would, and ranked what to fix. The automated tests were written with AI help</td></tr>
+      </tbody>
+    </table></div>
+  </section>
 
   <section id="problem">
     <h2>Problem</h2>
@@ -97,6 +119,17 @@ const rounds = [
     <p><strong>Assumed users, not research findings.</strong> Both personas come from press stories, not interviews, and that is the main open risk. The validation plan is under <a href="#measure">Metrics and validation plan</a>.</p>
   </section>
 
+  <section id="alternatives">
+    <h2>Alternatives</h2>
+    <p>What a borrower can use today, from a short search, not a market study:</p>
+    <ul>
+      <li><strong>Generic loan calculators</strong> usually take one fixed rate for the whole term, so they cannot show a promo period, a reset period, a floor or prepayment fees.</li>
+      <li><strong>Asking the bank</strong> gives the official number, but only for the bank’s own offer, and only if the borrower knows which questions to ask.</li>
+      <li><strong>A spreadsheet</strong> works for people who can build one; most borrowers cannot.</li>
+    </ul>
+    <p>So Floaty covers one narrow case: your own contract, before the rate changes. I have not solved how it would pay for itself. A bank or a comparison site could offer it, but both would have a reason to steer the borrower.</p>
+  </section>
+
   <section id="scope">
     <h2>What I chose not to build</h2>
     <div class="pairs">
@@ -105,17 +138,6 @@ const rounds = [
       <div><h3>No push notifications</h3><p>Reminders go into the phone’s own calendar as .ics files, so nothing needs a server.</p></div>
       <div><h3>No invented numbers</h3><p>If the margin or base rate is unknown, Floaty shows “not known yet” and turns the gap into a question to ask the bank.</p></div>
     </div>
-  </section>
-
-  <section id="alternatives">
-    <h2>Alternatives</h2>
-    <p>A short desk review of what a borrower can use today, not a market study:</p>
-    <ul>
-      <li><strong>Generic loan calculators</strong> usually take one fixed rate for the whole term, so they cannot show a promo period, a reset period, a floor or prepayment fees.</li>
-      <li><strong>Asking the bank</strong> gives the official number, but only for the bank’s own offer, and only if the borrower knows which questions to ask.</li>
-      <li><strong>A spreadsheet</strong> works for people who can build one; most borrowers cannot.</li>
-    </ul>
-    <p>Floaty’s position is narrow on purpose: one borrower’s own contract, before the rate resets. How it could pay for itself is open. Options to test later include a free tool offered by a comparison site or a bank, but each has a conflict of interest that would need to be managed.</p>
   </section>
 
   <section id="solution">
@@ -132,6 +154,15 @@ const rounds = [
       <figure><img src="/img/fl-compare.webp" alt="Keep, prepay or refinance: the comparison form pre-filled with the recorded 12% rate" width="560" height="1106" loading="lazy" decoding="async" /><figcaption>Keep, prepay or refinance, pre-filled with the rate the user recorded</figcaption></figure>
       <figure><img src="/img/fl-month.webp" alt="Monthly check-in screen" width="560" height="1106" loading="lazy" decoding="async" /><figcaption>A monthly check-in turns a one-off calculation into a habit</figcaption></figure>
     </div>
+  </section>
+
+  <section id="ai">
+    <h2>What AI does, what code does</h2>
+    <p>AI is used for one task it is good at, reading a messy document, and kept away from the numbers.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Task</th><th>AI</th><th>Plain code and the user</th></tr></thead>
+      <tbody>{split.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
+    </table></div>
   </section>
 
   <section id="architecture">
@@ -179,33 +210,23 @@ const rounds = [
     />
   </section>
 
-  <section id="ai">
-    <h2>What AI does, what code does</h2>
-    <p>AI is used for one task it is good at, reading a messy document, and kept away from the numbers.</p>
-    <div class="tablewrap"><table>
-      <thead><tr><th>Task</th><th>AI</th><th>Plain code and the user</th></tr></thead>
-      <tbody>{split.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
-    </table></div>
-  </section>
-
   <section id="reliability">
     <h2>When things fail</h2>
     <p>Contract reading depends on a free AI tier, so I listed each way it can fail and what the user sees. In every case, manual entry and the sample data still work.</p>
+    <details class="fold"><summary>Show the nine failure cases</summary>
     <div class="tablewrap"><table>
       <thead><tr><th>Failure</th><th>What happens</th></tr></thead>
       <tbody>{failures.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td></tr>)}</tbody>
     </table></div>
+    </details>
   </section>
 
   <section id="numbers">
     <h2>Calculation accuracy</h2>
     <p>The calculation engine is deterministic and never goes through AI. Interest is balance × annual rate × actual days ÷ 365, rounded to the đồng; annuity payments are recomputed when the rate changes. Every figure is labelled as an estimate, because banks differ in rounding and day count.</p>
-    <div class="figures">
-      <div><b>196</b><span>unit tests on the loan maths, AI checks and wording</span></div>
-      <div><b>6</b><span>cases checked against an independently written reference calculator, plus one bank’s published example</span></div>
-      <div><b>0 ₫</b><span>running cost a month on free tiers</span></div>
-    </div>
-    <p>The reference calculator is written separately inside the test file and does not reuse Floaty’s date or loan code. It exists to catch mistakes when someone changes the engine, not to claim that Floaty matches any particular bank’s schedule. The six cases:</p>
+    <p>Three checks stand behind the numbers: 196 unit tests on the loan maths, AI checks and wording; six loan cases compared with a separately written calculator; and one bank’s published example. None of this shows that Floaty works for real borrowers with their own contracts.</p>
+    <p>The reference calculator is written separately inside the test file and does not reuse Floaty’s date or loan code. It exists to catch mistakes when someone changes the engine, not to claim that Floaty matches any particular bank’s schedule.</p>
+    <details class="fold"><summary>Show the six cases</summary>
     <ol>
       <li>Car loan of 700 million ₫ over 7 years, equal principal, 8.2% for 12 months then 13%.</li>
       <li>Home loan of 2 billion ₫ over 25 years, equal payments, two promo tiers (7% then 8.5%) then 12%.</li>
@@ -214,8 +235,9 @@ const rounds = [
       <li>Prepaying 200 million ₫ after period 18 with a 2% fee in year 2: same term, lower payment.</li>
       <li>Missing numbers (term or amount of 0): no schedule is produced.</li>
     </ol>
+    </details>
     <p>I also checked the engine against a worked example that Techcombank publishes on its website (120 million ₫, 12 months, 12% a year, equal principal). Floaty matches the bank’s first month within 1 đồng; the difference is that the bank drops decimals while Floaty rounds. In the bank’s own months 2 and 3, interest is charged on the full original balance, which contradicts the formula on the same page, so those months are checked against the formula instead. This is a check against a published example, not against a real customer’s schedule.</p>
-    <p class="note">196 unit tests passed on 17 December 2026 (my run of the public repository at commit 70807ae). Continuous integration also runs a browser test of the main journeys on every change. <a href="https://github.com/hqanhpham-dot/floaty" target="_blank" rel="noopener">Code and tests on GitHub</a>.</p>
+    <p class="note">196 unit tests passed on 23 December 2026 (public repository, commit 96122b7). Continuous integration also runs a browser test of the main journeys on every change. <a href="https://github.com/hqanhpham-dot/floaty" target="_blank" rel="noopener">Code and tests on GitHub</a>.</p>
   </section>
 
   <section id="process">
@@ -230,7 +252,7 @@ const rounds = [
       <thead><tr><th>Priority</th><th>Proposal</th><th>Reason</th><th>Status</th></tr></thead>
       <tbody>{priorities.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>)}</tbody>
     </table></div>
-    <p>One example from the PM review: a user who had already written down the bank’s new rate opened “Keep, prepay or refinance?” and got an empty field with an error, while the loan page showed the right post-promo payment. The fix was one shared rule applied to seven screens, plus a regression test on the sample data.</p>
+    <p>One example from the product review: a user who had already written down the bank’s new rate opened “Keep, prepay or refinance?” and got an empty field with an error, while the loan page showed the right post-promo payment. The fix was one shared rule applied to seven screens, plus a regression test on the sample data.</p>
   </section>
 
   <section id="measure">
@@ -269,7 +291,7 @@ const rounds = [
   <section id="lessons">
     <h2>Lessons</h2>
     <div class="pairs">
-      <div><h3>Show what is unknown</h3><p>In a money tool, showing “not known yet” is safer than showing a number that looks precise but may be wrong.</p></div>
+      <div><h3>Say when a number is not known</h3><p>With money, “not known yet” is safer than a precise number that may be wrong.</p></div>
       <div><h3>Keep rules consistent across screens</h3><p>The most serious bug came from two screens applying different rules.</p></div>
       <div><h3>A narrow scope helps</h3><p>Keeping Floaty as a calculator and organiser made privacy, cost and regulation easier to manage.</p></div>
     </div>
@@ -279,9 +301,8 @@ const rounds = [
 
 <style>
   .fl-hero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .fl-hero :global(.solo .phone) { width: 70%; }
   .phones2 { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); gap: 24px; margin: 28px 0; }
   .phones2 figure { margin: 0; }
-  .phones2 img { border: 5px solid var(--ink); border-radius: 22px; }
+  .phones2 img { border: 1px solid var(--line-2); border-radius: 12px; }
   @media (max-width: 760px) { .fl-hero { grid-template-columns: minmax(0, 1fr); } .fl-hero > :nth-child(n+2) { display: none; } }
 </style>

@@ -21,18 +21,19 @@ Nothing in this project needs a paid service, an API key or a database.
 public/                  files served as-is
   cv/Pham-Hoang-Quynh-Anh-CV.pdf
   img/                   case study images
-  og.png, favicon.*, robots.txt, _headers, _redirects
+  og.png, og/            social preview images, one per page
+  favicon.*, robots.txt, _headers, _redirects
 src/
-  data/site.ts           profile, experience, skills, education, case study list, "How I work"
+  data/site.ts           profile, outcomes, experience, skills, education, additional projects, BA skills and method
+  data/ba.ts             the BA sample documents (user stories, business rules, traceability), used by two pages
   content/journal/       journal entries, one Markdown file each
-  components/            Header, Footer, Intersection (hero visual), Showcase (screenshots in device frames),
+  components/            Header, Footer, Showcase (screenshots in device frames),
                          Flow (process, BPMN and data-flow diagrams as inline SVG, each with a text version)
   layouts/               Base (every page) and CaseStudy
-  pages/                 index, work/*, journal/*, 404
+  pages/                 index (the three main projects are written here), ba-documentation, work/*, journal/*, 404
   styles/global.css      colours, type scale, shared styles
 tools/
-  cv/cv.html, build.mjs  source of the CV PDF and the script that prints it
-  og/og.html, build.mjs  source of the social preview image
+  og/og.html, build.mjs  template and text of the social preview images
   check-anchors.mjs      fails if an in-page link points to a section that does not exist
 .github/workflows/check.yml   astro check, build, link and anchor checks on every pull request
 ```
@@ -52,7 +53,7 @@ npm run build    # production build into dist/
 
 All of these work from the GitHub website too: open the file, click the pencil icon, edit, then **Commit changes**. Cloudflare deploys within about a minute.
 
-**Change text about you, a job, a skill or an award.** Edit `src/data/site.ts`. Each job has `org`, `role`, dates, a one-line `summary` and a `did` list.
+**Change text about you, a job, a skill or an award.** Edit `src/data/site.ts`. Each job has `org`, `role`, dates, a one-line `summary`, a `key` list that is always visible and an optional `more` list.
 
 **Add a journal entry.** Create `src/content/journal/your-title.md`:
 
@@ -72,9 +73,11 @@ Set `draft: true` to keep it off the site while you write.
 
 **Add a case study.** Copy `src/pages/work/shotlist.astro` to a new file such as `src/pages/work/new-project.astro`, edit the content, and add an entry to the `work` list in `src/data/site.ts` with the same `slug`. Put images in `public/img/`.
 
-**Replace the CV.** Either upload a new PDF to `public/cv/` with exactly the same name, `Pham-Hoang-Quynh-Anh-CV.pdf`, or edit `tools/cv/cv.html` and run `node tools/cv/build.mjs` (needs Playwright installed: `npm i -g playwright`). Keep the CV and `src/data/site.ts` saying the same thing.
+**Replace the CV.** Upload a new PDF to `public/cv/` with exactly the same name, `Pham-Hoang-Quynh-Anh-CV.pdf`. Keep the CV and `src/data/site.ts` saying the same thing.
 
 **Diagrams.** Each diagram on a case-study page is a `<Flow>` with a list of steps and arrows. Change the steps there; the text version under the diagram is written next to it and must be updated too.
+
+**Social preview images.** Edit the text in `tools/og/build.mjs` and run `node tools/og/build.mjs` (needs Playwright). A new page also needs its own entry and an `ogImage` value.
 
 **Change an image.** Replace the file in `public/img/` with the same name, or upload a new one and update its path.
 

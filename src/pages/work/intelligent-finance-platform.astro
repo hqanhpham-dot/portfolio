@@ -2,71 +2,87 @@
 import CaseStudy from '../../layouts/CaseStudy.astro';
 import Flow from '../../components/Flow.astro';
 const toc = [
-  { id: 'context', label: 'Context' },
-  { id: 'problem', label: 'Problem' },
-  { id: 'challenge', label: 'Business challenge' },
-  { id: 'role', label: 'My role' },
+  { id: 'context', label: 'Problem and users' },
+  { id: 'role', label: 'What I did' },
+  { id: 'analysis', label: 'From problem to requirement' },
   { id: 'before-after', label: 'Before and after' },
-  { id: 'approach', label: 'Approach' },
-  { id: 'solution', label: 'Solution' },
+  { id: 'decisions', label: 'Decisions and trade-offs' },
   { id: 'results', label: 'Results' },
-  { id: 'lessons', label: 'Lessons' },
+  { id: 'lessons', label: 'What was harder than expected' },
+];
+
+// Each row follows one step of the close: what was slow, what the platform had to do, what stays with a person.
+const analysis = [
+  ['Invoices were keyed in and matched by hand', 'Read the invoice, then match it with the bank transaction', 'Invoice Capture, Bank Reconciliation'],
+  ['Expenses and their documents were checked one by one', 'Check each expense against its supporting documents', 'Expense Audit'],
+  ['The P&L and reports were rebuilt every month', 'Produce the P&L after review, and show it in a dashboard', 'P&L and Power BI dashboard'],
+];
+
+const decisions = [
+  ['A person reviews every close', 'The AI can still get an item wrong, and managers act on the P&L', 'The close takes 2 to 3 hours instead of running by itself'],
+  ['The review comes before the P&L', 'A mistake in an invoice carries on into bank matching, expense checks and the P&L', 'Managers wait until the review is done'],
+  ['Reports start from managers’ questions', 'Making the old report faster would not tell managers more', 'Time spent on the questions before opening Power BI'],
 ];
 ---
 <CaseStudy
   title="Intelligent Finance Platform: shortening the month-end close"
   seoTitle="Intelligent Finance Platform case study"
-  description="How an internal AI finance platform took month-end close at ATNS InfoTech from about a week to two or three hours, told by its Product Owner, who also uses it every month."
-  lede="At ATNS InfoTech I am Product Owner of our internal AI finance platform, and until September 2026 I was also the Financial Controller who used it every month. I help decide what it should do next. Since it went live, the month-end close has gone from about a week to two or three hours."
+  description="How I turned a finance team’s month-end problems at ATNS InfoTech into requirements for an internal AI platform, with a human review every time."
+  lede="At ATNS InfoTech I worked on the month-end close as a junior controller, and wrote the requirements for the internal AI platform built to speed that work up. The close went from about a week to two or three hours. A person still reviews every one."
   facts={[
-    { k: 'My role', v: 'Product Owner, with the engineering team; Financial Controller until September 2026' },
-    { k: 'When', v: 'October 2025 to now, remote' },
-    { k: 'Users', v: 'Me, a finance team of 2-5, and the CEO through dashboards' },
-    { k: 'Note', v: 'Internal tool. Details are simplified and no client data is shown.' },
+    { k: 'Job title', v: 'Junior Financial Controller and Product Owner' },
+    { k: 'When', v: 'October 2025 to September 2026, remote' },
+    { k: 'Users', v: 'Me, a small finance team, and management through dashboards' },
+    { k: 'Type', v: 'Internal company product, in use. Details are simplified and no company data is shown' },
   ]}
   prev={{ href: '/work/kip/', title: 'Kip' }}
   next={{ href: '/work/floaty/', title: 'Floaty' }}
   toc={toc}
   status={{ label: 'In use internally', tone: 'shipped' }}
+  ogImage="/og/intelligent-finance-platform.png"
 >
+  <Fragment slot="brief">
+    <p>I was one of the platform’s users as well as the person writing its requirements. My product work was the PRDs, the user stories, the roadmap with engineering and support for testing. Engineering built the platform.</p>
+    <p>The close now takes 2-3 hours, review included. That comes from the platform and the whole team, not from me alone. Separately, I rebuilt the management reports, and preparing them went from about a day to two hours. All of these times are working estimates, not audited figures.</p>
+    <p>I cannot show screens or company data, so the diagrams here are simplified.</p>
+  </Fragment>
   <section id="context">
-    <h2>Context</h2>
-    <p>ATNS InfoTech is a technology services company. Its finance work runs through a small team, and I joined as a junior Financial Controller, responsible among other things for the month-end close and management reporting.</p>
-    <div class="week" role="img" aria-label="Before: close took five working days. Now: two to three hours of one day.">
-      <div class="wk-row"><span>Before</span><i class="full">Mon</i><i class="full">Tue</i><i class="full">Wed</i><i class="full">Thu</i><i class="full">Fri</i></div>
-      <div class="wk-row"><span>Now</span><i class="part">2-3 h</i><i></i><i></i><i></i><i></i></div>
-    </div>
-  </section>
-
-  <section id="problem">
-    <h2>Problem</h2>
-    <p>Before the platform, the close took about a week. Three parts took most of the time:</p>
+    <h2>Problem and users</h2>
+    <p>ATNS InfoTech is a technology services company with a small finance team. I joined in October 2025 as a junior controller, and the month-end close and management reporting were part of my job.</p>
+    <p>Three parts took most of the week:</p>
     <ul>
       <li><strong>Invoices</strong> were keyed in and matched by hand.</li>
       <li><strong>Expenses and supporting documents</strong> were checked one by one.</li>
       <li><strong>The P&amp;L and management reports</strong> were rebuilt every month before anyone could read them.</li>
     </ul>
-  </section>
-
-  <section id="challenge">
-    <h2>Business challenge</h2>
-    <p>A week of close means management sees last month’s numbers late, and the finance team spends its time on data entry rather than analysis. The platform had to take over repetitive steps without losing the accuracy a finance process needs, because a figure that is right most of the time still has to be checked by a person.</p>
+    <p>Two groups felt this. The finance team spent its time on data entry, and managers got last month’s numbers late. The platform had to take over the repetitive steps without letting wrong figures through.</p>
   </section>
 
   <section id="role">
-    <h2>My role</h2>
-    <p>I was both a user and the owner. Until September 2026 I did the close every month alongside the team, so the pain was easy to see. As Product Owner, my job is to decide what to fix first and to turn it into work the engineering team can build.</p>
-    <div class="tablewrap"><table>
-      <thead><tr><th>Area</th><th>My part</th><th>Not my part</th></tr></thead>
+    <h2>What I did</h2>
+    <p>My job had two sides. On the finance side, I did the close every month with the team. On the product side, I wrote down what the platform should take over and worked with engineering on what to build first.</p>
+    <div class="tablewrap fit"><table>
+      <thead><tr><th>Area</th><th>Who did what</th></tr></thead>
       <tbody>
-        <tr><td><strong>Requirements</strong></td><td>PRDs and user stories written from the finance users’ pain points</td><td>None</td></tr>
-        <tr><td><strong>Priorities</strong></td><td>Own the product backlog and a prioritised roadmap, with the engineering team</td><td>None</td></tr>
-        <tr><td><strong>Build</strong></td><td>None</td><td>The engineering team builds the platform and its AI agents</td></tr>
-        <tr><td><strong>Release checks</strong></td><td>Check each feature against the live month-end close before release</td><td>None</td></tr>
-        <tr><td><strong>Reporting</strong></td><td>Built the Power BI dashboards connected to the monthly P&amp;L file</td><td>None</td></tr>
+        <tr><td><strong>Requirements</strong></td><td>I wrote the PRDs and user stories from what slowed the finance users down</td></tr>
+        <tr><td><strong>Priorities</strong></td><td>I worked on the roadmap and feature priorities with the engineering team</td></tr>
+        <tr><td><strong>Reporting</strong></td><td>I redesigned the management reports in Power BI</td></tr>
+        <tr><td><strong>Testing</strong></td><td>I supported testing and delivery from the finance users’ side</td></tr>
+        <tr><td><strong>Build</strong></td><td>The engineering team, not me, built the platform and its AI agents</td></tr>
       </tbody>
     </table></div>
-    <p class="note">I did not design the platform’s technical architecture, and because it is an internal system I do not show its code, screens or data here.</p>
+    <p class="note">I did not design the technical architecture.</p>
+  </section>
+
+  <section id="analysis">
+    <h2>From problem to requirement</h2>
+    <p>Each slow step in the close became something the platform had to do. The table shows the main ones, in simplified form.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>What was slow</th><th>What the platform had to do</th><th>Part of the platform</th></tr></thead>
+      <tbody>{analysis.map((d) => <tr><td><strong>{d[0]}</strong></td><td>{d[1]}</td><td>{d[2]}</td></tr>)}</tbody>
+    </table></div>
+    <p>The platform has seven agents in total. The others are Transaction Classification, Invoice Validation, Collection and Management Reporting.</p>
+    <p>I also worked on requirements for a Zoho integration, and supported ERP requirements and sign-off with the Finance, Operations, PMO and Technology teams.</p>
   </section>
 
   <section id="before-after">
@@ -92,65 +108,40 @@ const toc = [
         { from: 'n0', to: 'n1' }, { from: 'n1', to: 'n2' }, { from: 'n2', to: 'n3' }, { from: 'n3', to: 'n4' },
       ]}
       label="In use internally, simplified"
-      caption="Simplified to the main steps. The platform has 7 AI agents; three are shown. Times are working-time estimates from running the close each month."
+      caption="Simplified to the main steps. The platform has 7 AI agents; three are shown. Times are estimates."
       text={[
         'Before (about a week): invoices were keyed in by hand, matched against the bank by hand, expenses and supporting documents were checked one by one, and the P&L and management reports were rebuilt every month before management could read them.',
         'Now (2 to 3 hours): an Invoice Capture agent reads invoices, a Bank Reconciliation agent matches them against bank transactions, and an Expense Audit agent checks expenses.',
-        'The finance team reviews the AI output at every close, because about 94% of outputs are correct, not all of them.',
+        'The finance team reviews the AI output at every close, because the AI can still get an item wrong.',
         'After review, the P&L is produced and the CEO reads it in a Power BI dashboard.',
       ]}
     />
   </section>
 
-  <section id="approach">
-    <h2>Approach</h2>
-    <h3>Errors travel downstream</h3>
-    <p>Invoices feed everything after them: matching against the bank, the expense checks and the P&amp;L. A mistake in an invoice line travels through every later step. That is why the human review sits before the P&amp;L is produced, not after the report is out.</p>
-    <div class="flow" aria-label="Simplified flow of the close today">
-      <span class="ai">Invoice capture</span><span class="ar" aria-hidden="true"></span><span class="ai">Bank reconciliation</span><span class="ar" aria-hidden="true"></span><span class="ai">Expense audit</span><span class="ar" aria-hidden="true"></span><span>P&amp;L</span><span class="ar" aria-hidden="true"></span><span>Dashboard for the CEO</span>
-    </div>
-    <p class="note">Simplified. Outlined boxes are AI agents.</p>
-    <h3>Test against the real close</h3>
-    <p>Every feature is checked against a live month-end close before release, not only against test data. Real bank descriptions and supplier names are messier than test data, and the live close is where that shows up.</p>
-    <h3>Keep a person in the loop</h3>
-    <p>At about 94% accuracy, the AI saves most of the typing and matching, but not the checking. The finance team still reviews each close, and the platform is judged on time saved with that review included.</p>
-  </section>
-
-  <section id="solution">
-    <h2>Solution</h2>
-    <p>The Intelligent Finance Platform now has 7 AI agents, including invoice capture, bank reconciliation and expense audit. For reporting, I connected Power BI dashboards to the monthly P&amp;L file, so the CEO reads the numbers without waiting for a report.</p>
+  <section id="decisions">
+    <h2>Decisions and trade-offs</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Decision</th><th>Why</th><th>Trade-off accepted</th></tr></thead>
+      <tbody>{decisions.map((d) => <tr><td><strong>{d[0]}</strong></td><td>{d[1]}</td><td>{d[2]}</td></tr>)}</tbody>
+    </table></div>
   </section>
 
   <section id="results">
     <h2>Results</h2>
-    <div class="figures">
-      <div><b>1 week to 2-3 h</b><span>month-end close, roughly 93-95% less time</span></div>
-      <div><b>1 day to 2 h</b><span>management report preparation, about 75% less</span></div>
-      <div><b>~94%</b><span>of AI outputs correct, so each close is still reviewed by a person</span></div>
-    </div>
-    <p class="note">How these were measured: the close used to take about a working week of the finance team’s time; with the platform, the same work now takes two to three hours. These are working-time estimates from running the close each month, not a formal time study. The accuracy figure is the share of AI outputs that needed no correction during review.</p>
+    <ul>
+      <li><strong>Month-end close:</strong> from about a week to 2-3 hours, review included. This comes from the platform and the whole team.</li>
+      <li><strong>Management reports:</strong> from about a day to two hours. This comes from the Power BI redesign, not from the platform.</li>
+    </ul>
+    <p>Both are estimates from doing the work each month. Nobody ran a formal time study, and the figures have not been audited. The AI does not close the books by itself: a person checks every close before the P&amp;L.</p>
   </section>
 
   <section id="lessons">
-    <h2>Lessons</h2>
+    <h2>What was harder than expected</h2>
     <div class="pairs">
-      <div><h3>People did not trust the AI at first</h3><p>Even when the output was right, the team kept checking everything by hand, which ate into the time saved. Accuracy alone does not create trust: people need to see why the AI decided something and which items actually need their attention.</p></div>
-      <div><h3>Matching broke on messy names</h3><p>Bank reconciliation failed when the description on a bank transaction did not match the name on the invoice. Real bank data is messier than test data, so matching cannot rely on names alone.</p></div>
+      <div><h3>People did not trust the AI at first</h3><p>Even when the output was right, the team kept checking everything by hand, which ate into the time saved. People also need to see why the AI decided something, and which items need their attention.</p></div>
+      <div><h3>Matching broke on messy names</h3><p>Bank reconciliation failed when the description on a bank transaction did not match the name on the invoice. Matching cannot rely on names alone.</p></div>
     </div>
-    <p>With accuracy around 94%, a full manual review is still needed. The next step I would propose is to show each extracted value beside its source document and send only low-confidence items for review, so the remaining time goes where errors are likely. I would track the correction rate as a product metric next to close time.</p>
+    <p>What I would propose next: show each extracted value beside its source document, and send only the uncertain items for review. I would track how often people correct the AI, next to how long the close takes.</p>
   </section>
 </CaseStudy>
 
-<style>
-  .week { background: var(--navy); color: #dfe5ee; padding: clamp(20px, 3vw, 32px); border-radius: 4px; margin: 24px 0; }
-  .wk-row { display: grid; grid-template-columns: 62px repeat(5, minmax(0, 1fr)); gap: 6px; align-items: center; font-size: 13px; }
-  .wk-row + .wk-row { margin-top: 10px; }
-  .wk-row i { height: 52px; border-radius: 3px; background: rgba(255, 255, 255, .1); font-style: normal; font-size: 12px; padding: 6px 8px; display: flex; align-items: flex-end; }
-  .wk-row i.full { background: #e9e4d8; color: var(--navy); }
-  .wk-row i.part { background: linear-gradient(90deg, var(--burgundy) 0 12%, rgba(255, 255, 255, .1) 12%); padding-left: 18%; }
-  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 18px 0 6px; }
-  .flow span:not(.ar) { border: 1px solid var(--line-2); border-radius: 4px; padding: 9px 13px; font-size: 14px; background: var(--paper); }
-  .flow span.ai { border-color: var(--navy); }
-  .ar { width: 18px; height: 1px; background: var(--line-2); position: relative; }
-  .ar::after { content: ''; position: absolute; right: 0; top: -3px; border: 3.5px solid transparent; border-left: 5px solid var(--line-2); border-right: 0; }
-</style>

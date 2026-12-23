@@ -1,0 +1,215 @@
+---
+import CaseStudy from '../layouts/CaseStudy.astro';
+import Flow from '../components/Flow.astro';
+import { competencies, method } from '../data/site';
+import { repo, stories, rules, trace } from '../data/ba';
+const toc = [
+  { id: 'overview', label: 'How they fit together', group: 'Sample documents' },
+  { id: 'brd', label: 'BRD excerpt' },
+  { id: 'stories', label: 'User stories' },
+  { id: 'use-case', label: 'Use case and flow' },
+  { id: 'business-rules', label: 'Business rules' },
+  { id: 'traceability', label: 'Traceability matrix' },
+  { id: 'more', label: 'More diagrams and tables' },
+  { id: 'skills', label: 'Where each skill was used', group: 'How I work' },
+  { id: 'method', label: 'How I approach a problem' },
+];
+
+// What each document is for, in the order a BA would usually need them.
+const guide = [
+  ['1. Agree on the need', 'BRD excerpt', '#brd', 'Why are we doing this, what is out of scope, and what are we only assuming?', 'Sponsor, business owner'],
+  ['2. Describe who needs what', 'User stories', '#stories', 'What should each user be able to do, and how will we know it works?', 'Product owner, developers, testers'],
+  ['3. Walk through the steps', 'Use case and flow', '#use-case', 'Who does what, in which order, and what if something goes wrong?', 'Business users, developers'],
+  ['4. Set the rules', 'Business rules', '#business-rules', 'What must always be true, whichever screen is used?', 'Business owner, developers, testers'],
+  ['5. Check nothing is missing', 'Traceability matrix', '#traceability', 'Does every requirement have a rule and a test?', 'Testers, project manager'],
+];
+---
+<CaseStudy
+  ogImage="/og/ba-documentation.png"
+  title="BA documentation"
+  seoTitle="BA documentation: BRD, user stories, use case, traceability"
+  description="Sample business analysis documents: a BRD excerpt, user stories with acceptance criteria, a use case with a swimlane flow, business rules and a traceability matrix."
+  lede="Five sample documents about one product. Together they take a business need all the way to the test that checks it."
+  facts={[
+    { k: 'Based on', v: 'Kip, my personal project: a scam-report demo with simulated banks' },
+    { k: 'How they were made', v: 'Written after the demo was working, from its rules and tests, with AI help' },
+    { k: 'Not included', v: 'Documents from SmartOSC, PwC or ATNS, which belong to the companies and their clients' },
+    { k: 'Check it yourself', v: 'The live demo follows the same rules' },
+  ]}
+  live={{ href: 'https://kip-navy.vercel.app', label: 'Open the live demo' }}
+  back={{ href: '/', label: 'home page' }}
+  current="documents"
+  toc={toc}
+  prev={{ href: '/work/payment-requirements/', title: 'Payment platform requirements' }}
+  next={{ href: '/work/kip/', title: 'Kip case study' }}
+>
+  <section id="overview">
+    <h2>How they fit together</h2>
+    <p>Each document answers a different question for different readers.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Step</th><th>Document</th><th>Question it answers</th><th>Who usually reads it</th></tr></thead>
+      <tbody>{guide.map((g) => <tr><td><strong>{g[0]}</strong></td><td><a href={g[2]}>{g[1]}</a></td><td>{g[3]}</td><td>{g[4]}</td></tr>)}</tbody>
+    </table></div>
+    <h3>One requirement, followed through every document</h3>
+    <ol>
+      <li><strong>The need.</strong> Every missing detail can mean another round of questions while the money keeps moving. So one objective in the BRD is fewer repeat requests.</li>
+      <li><strong>The story.</strong> US-02 lets bank staff ask for everything at once, with a reply date.</li>
+      <li><strong>The exception.</strong> What if the customer does not have the item? US-03 lets them say so, and the case moves on.</li>
+      <li><strong>The rules.</strong> BR-05 says a request needs a list and a date. BR-06 says the case then returns to the step it came from.</li>
+      <li><strong>The check.</strong> Both rules have a test in the traceability matrix.</li>
+      <li><strong>The correction.</strong> My review of the first version showed that staff still had to remember what had already been asked. The request screen now shows earlier questions and answers.</li>
+    </ol>
+  </section>
+
+  <section id="brd">
+    <h2>BRD excerpt</h2>
+    <p class="use"><strong>Purpose:</strong> to agree on the problem and the limits before anyone discusses screens. I mark each statement as verified or assumed, so nobody mistakes a guess for a fact.</p>
+    <h3>Business need</h3>
+    <p>After a scam transfer, the victim’s own bank needs a complete report before it can send a request to the receiving bank. Reports often arrive with details missing, and each missing detail can mean another round of questions.</p>
+    <h3>Objectives</h3>
+    <ol>
+      <li>Help a victim send one structured report to their own bank.</li>
+      <li>Show the customer and the bank the same history and the same next step.</li>
+      <li>Reduce repeat requests for information.</li>
+    </ol>
+    <h3>Scope</h3>
+    <div class="tablewrap fit"><table>
+      <thead><tr><th>In scope</th><th>Out of scope</th></tr></thead>
+      <tbody>
+        <tr><td>Emergency guidance and official bank hotlines</td><td>Freezing accounts or recovering money</td></tr>
+        <tr><td>A six-step report that accepts unknown details</td><td>Sending the interbank request (staff record it by hand)</td></tr>
+        <tr><td>A bank console to review, ask, escalate and close</td><td>Connections to real banks or to the police</td></tr>
+        <tr><td>One shared case history</td><td>Checking a person’s identity</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Constraints and assumptions</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Statement</th><th>Type</th><th>Basis</th></tr></thead>
+      <tbody>
+        <tr><td>The victim’s own bank receives the report and contacts the receiving bank</td><td><strong>Verified</strong></td><td>Vietnam Banks Association, Decision 71</td></tr>
+        <tr><td>Online intake is allowed</td><td><strong>Verified</strong></td><td>Vietnam Banks Association, Decision 71</td></tr>
+        <tr><td>Wait thresholds are set by each bank</td><td><strong>Assumption</strong></td><td>No common deadline was found for the later steps</td></tr>
+        <tr><td>Victims will file online in the first hour</td><td><strong>Assumption</strong></td><td>Not tested with real users yet</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Success measures, if a bank used it</h3>
+    <p>The main measure would be the share of cases that are complete the first time, followed by time to first review and repeat requests per case. I have not measured any of these with real users.</p>
+  </section>
+
+  <section id="stories">
+    <h2>User stories</h2>
+    <p class="use"><strong>Purpose:</strong> to give the team something small enough to build and test. Most of my criteria cover what happens when things go wrong, because that is where people read a story differently.</p>
+    {stories.map((s, i) => (
+      <details class="fold story" open={i === 0}>
+        <summary><span class="id">{s.id}</span> {s.title}</summary>
+        <p>As <strong>{s.as}</strong>, I want {s.want}, so that {s.so}.</p>
+        <ol>{s.ac.map((a) => <li><b>Given</b> {a[0]}, <b>when</b> {a[1]}, <b>then</b> {a[2]}.</li>)}</ol>
+      </details>
+    ))}
+  </section>
+
+  <section id="use-case">
+    <h2>Use case and flow</h2>
+    <p class="use"><strong>Purpose:</strong> to show the conversation between people and the system step by step. A user story says what is needed. This shows the order, the handoffs and the exits.</p>
+    <div class="tablewrap fit"><table class="uc">
+      <tbody>
+        <tr><th scope="row">Use case</th><td>UC-02, Request missing information</td></tr>
+        <tr><th scope="row">Main actor</th><td>Bank staff member</td></tr>
+        <tr><th scope="row">Other actor</th><td>Customer</td></tr>
+        <tr><th scope="row">Before it starts</th><td>The case is sent, accepted, or at the interbank step</td></tr>
+        <tr><th scope="row">After it ends</th><td>The case is back in its previous state, with every question and answer in the history</td></tr>
+      </tbody>
+    </table></div>
+    <Flow
+      title="Request missing information, across bank staff, Kip and the customer"
+      lanes={['Bank staff', 'Kip', 'Customer']}
+      steps={7}
+      nodes={[
+        { id: 'a', lane: 0, step: 0, text: 'Opens the case', kind: 'event' },
+        { id: 'b', lane: 1, step: 1, text: 'Shows missing fields|and earlier answers' },
+        { id: 'c', lane: 0, step: 2, text: 'Lists the items and|a reply date', kind: 'human' },
+        { id: 'd', lane: 1, step: 3, text: 'Sets the case to|“Needs info”' },
+        { id: 'e', lane: 2, step: 4, text: 'Answers, or says|“I don’t have this”' },
+        { id: 'f', lane: 1, step: 5, text: 'Returns it to the|“needs you” queue' },
+        { id: 'g', lane: 0, step: 6, text: 'Confirms: back to|the previous state', kind: 'human' },
+      ]}
+      edges={[{ from: 'a', to: 'b' }, { from: 'b', to: 'c' }, { from: 'c', to: 'd' }, { from: 'd', to: 'e' }, { from: 'e', to: 'f' }, { from: 'f', to: 'g' }]}
+      label="Working demo, simulated bank"
+      caption="Main flow of UC-02."
+      source="Kip’s state machine, transitions T4 and T5."
+      text={[
+        'A bank staff member opens the case.',
+        'Kip shows which Form 01 fields are missing, and what was already asked and answered.',
+        'The staff member lists the items needed and a reply date.',
+        'Kip sets the case to “Needs info” and shows the request to the customer.',
+        'The customer answers each item, or says “I don’t have this”.',
+        'Kip puts the case back in the bank’s “needs you” queue.',
+        'The staff member confirms, and the case returns to the state it was in before the request.',
+      ]}
+    />
+    <h3>Alternative and exception flows</h3>
+    <ul>
+      <li><strong>The customer does not have an item.</strong> They say so, the case still moves on, and the item is not suggested again.</li>
+      <li><strong>The reply date passes.</strong> The customer can still answer. The case is not cancelled automatically.</li>
+      <li><strong>No items or no date.</strong> The request is refused until both are given.</li>
+      <li><strong>The customer asks to withdraw.</strong> The request goes to staff as the next action.</li>
+    </ul>
+  </section>
+
+  <section id="business-rules">
+    <h2>Business rules</h2>
+    <p class="use"><strong>Purpose:</strong> to keep in one place the rules that several screens share. When a rule changes, this is the first place to update.</p>
+    <div class="tablewrap fit"><table class="br">
+      <thead><tr><th>ID</th><th>Rule</th></tr></thead>
+      <tbody>{rules.map((x) => <tr><td><strong>{x[0]}</strong></td><td>{x[1]}</td></tr>)}</tbody>
+    </table></div>
+  </section>
+
+  <section id="traceability">
+    <h2>Traceability matrix</h2>
+    <p class="use"><strong>Purpose:</strong> to find requirements nobody tests, and to see what is affected when one changes. “Rule only” means the requirement has a rule but no story in this sample.</p>
+    <p>The tests are in the public repository. Their names are in Vietnamese, so the table says what each one checks.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Requirement</th><th>Story</th><th>Rule</th><th>What the test checks</th><th>Test file</th></tr></thead>
+      <tbody>{trace.map((x) => <tr><td><strong>{x[0]}</strong></td><td class="id">{x[1] || 'Rule only'}</td><td class="id">{x[2]}</td><td>{x[3]}</td><td><a href={repo + x[4]} target="_blank" rel="noopener">{x[4].split('/').pop()}<span class="sr"> for {x[2]} (opens in a new tab)</span></a></td></tr>)}</tbody>
+    </table></div>
+  </section>
+
+  <section id="more">
+    <h2>More diagrams and tables</h2>
+    <ul>
+      <li><a href="/work/kip/#process">BPMN process</a>: reporting a scam transfer across four parties.</li>
+      <li><a href="/work/kip/#lifecycle">State model</a>: eight case states, and who may change them.</li>
+      <li><a href="/work/kip/#rules">Permission matrix</a>: what customers, staff, leads and support can do.</li>
+      <li><a href="/work/kip/#stakeholders">Stakeholder map</a>: who can help or block the product.</li>
+      <li><a href="/work/kip/#reviews">Ranked backlog</a>: findings from P0 to P2, including what was not built.</li>
+      <li><a href="/work/floaty/#architecture">Data flow</a>: where AI stops and ordinary code starts in Floaty.</li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2>Where each skill was used</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Skill</th><th>At work</th><th>On this site</th></tr></thead>
+      <tbody>{competencies.map((c) => <tr><td><strong>{c.skill}</strong></td><td>{c.work}</td><td><a href={c.href}>{c.site}</a></td></tr>)}</tbody>
+    </table></div>
+  </section>
+
+  <section id="method">
+    <h2>How I approach a problem</h2>
+    <div class="pairs">
+      {method.map((m) => <div><h3>{m.title}</h3><p>{m.text} <a href={m.proof.href}>{m.proof.label}</a></p></div>)}
+    </div>
+  </section>
+</CaseStudy>
+
+<style>
+  .use { color: var(--ink) !important; }
+  .story .id { color: var(--accent); font-weight: 600; margin-right: 8px; }
+  .story b { font-weight: 600; color: var(--ink); }
+  .fold.story { margin: 0; border-bottom: 0; }
+  .fold.story:last-of-type { border-bottom: 1px solid var(--line); }
+  :global(.content) .uc th { width: 32%; border-bottom: 1px solid var(--line); vertical-align: top; padding-top: 13px; }
+  .br td:first-child, td.id { white-space: nowrap; }
+  .br td:first-child { width: 72px; }
+</style>

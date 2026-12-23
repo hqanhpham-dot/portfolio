@@ -1,5 +1,5 @@
 ---
-// Real screenshots in simple device frames: a browser window, a phone, or both overlapping.
+// Real screenshots: a wide screen, a phone, or a phone set over the corner of the wide screen.
 interface Props {
   desktop?: string;
   phone?: string;
@@ -12,7 +12,6 @@ const loading = eager ? 'eager' : 'lazy';
 <div class:list={['show', { both: desktop && phone, solo: !desktop }]} role="img" aria-label={alt}>
   {desktop && (
     <div class="browser">
-      <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
       <img src={desktop} alt="" width="1600" height="1125" loading={loading} decoding="async" />
     </div>
   )}
@@ -24,16 +23,13 @@ const loading = eager ? 'eager' : 'lazy';
 </div>
 
 <style>
-  .show { position: relative; padding: clamp(18px, 3vw, 36px); background: var(--navy-soft); border-radius: 6px; overflow: hidden; }
-  .show.solo { display: grid; place-items: center; background: linear-gradient(160deg, var(--burgundy-soft), var(--ivory)); }
-  .browser { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 18px 40px -18px rgba(31, 32, 35, .35); }
-  .both .browser { width: 86%; }
-  .chrome { display: flex; gap: 6px; padding: 9px 12px; background: #eeebe4; }
-  .chrome i { width: 8px; height: 8px; border-radius: 50%; background: #cfc8ba; }
+  .show { position: relative; }
+  .browser { border: 1px solid var(--line-2); overflow: hidden; background: #fff; }
   .browser img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
-  .phone { width: clamp(120px, 30%, 200px); border: 6px solid var(--ink); border-radius: 26px; overflow: hidden; background: var(--ink); box-shadow: 0 22px 40px -16px rgba(31, 32, 35, .45); }
-  .phone img { width: 100%; aspect-ratio: 560 / 1106; object-fit: cover; object-position: top; border-radius: 18px; }
-  .both .phone { position: absolute; right: clamp(14px, 3vw, 32px); bottom: clamp(-60px, -4vw, -30px); }
-  .solo .phone { width: clamp(170px, 42%, 240px); }
-  .both { padding-bottom: clamp(48px, 7vw, 80px); }
+  .phone { width: 100%; max-width: 260px; border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; background: #fff; }
+  .phone img { width: 100%; aspect-ratio: 560 / 1106; object-fit: cover; object-position: top; }
+  .both { padding-bottom: clamp(32px, 5vw, 64px); }
+  .both .browser { width: 88%; }
+  .both .phone { position: absolute; right: 0; bottom: 0; width: clamp(110px, 24%, 220px); }
+  .solo { display: grid; justify-items: center; }
 </style>

@@ -5,7 +5,7 @@ date: 2026-12-06
 tags: [product, fintech, research]
 ---
 
-My first portfolio idea for fintech was a scam checker: paste a suspicious message before you send money, and get a risk level, the likely scam and what to do. I built it. It worked. It had a rule engine, an AI layer and a test set of 70 labelled messages.
+My first portfolio idea for fintech was a scam checker: paste a suspicious message before you send money, and get a risk level, the likely scam and what to do. I got a first version working. It had a rule engine, an AI layer and a test set of 70 labelled messages.
 
 Then I read what the largest e-wallet in Vietnam says about its own fraud work. It already scores transactions with dozens of models and warns more than ten thousand users a day before a risky transfer. My checker was a smaller version of something that already existed.
 

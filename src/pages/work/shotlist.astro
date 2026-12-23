@@ -3,23 +3,22 @@ import CaseStudy from '../../layouts/CaseStudy.astro';
 const toc = [
   { id: 'context', label: 'Context' },
   { id: 'problem', label: 'Problem' },
-  { id: 'challenge', label: 'Business challenge' },
-  { id: 'role', label: 'My role' },
-  { id: 'approach', label: 'Approach' },
+  { id: 'approach', label: 'Decisions' },
   { id: 'solution', label: 'Solution' },
   { id: 'results', label: 'Results and measures' },
   { id: 'lessons', label: 'Lessons' },
 ];
 ---
 <CaseStudy
+  ogImage="/og/shotlist.png"
   title="Shotlist: plan the ad before you generate the video"
   seoTitle="Shotlist case study"
   description="An AI tool that turns a product brief into video ad concepts, hooks to test, a timed storyboard and checked prompts for video models."
   lede="AI video models have made shooting cheap, but deciding what to shoot is still hard. Shotlist turns a product brief into three ad concepts, nine hooks to test, a timed storyboard and prompts for video models, and checks every AI output before you use it."
   facts={[
-    { k: 'My role', v: 'Solo: product decisions, prompt design, build' },
+    { k: 'My role', v: 'Product decisions, prompt design and checks' },
     { k: 'When', v: 'December 2026, one day' },
-    { k: 'Status', v: 'Prototype; not hosted, no real users' },
+    { k: 'Type', v: 'Personal project. Prototype, not hosted, no real users' },
     { k: 'Made with', v: 'Gemini API, HTML and JavaScript, a serverless function' },
   ]}
   image="/img/shotlist.jpg"
@@ -27,8 +26,8 @@ const toc = [
   imageH={897}
   imageAlt="Shotlist: a brief form beside three ad concepts and a storyboard"
   caption="The built-in example: a water bottle brief turned into three concepts with hooks and a 30-second storyboard."
-  prev={{ href: '/work/floaty/', title: 'Floaty' }}
-  next={{ href: '/work/kip/', title: 'Kip' }}
+  back={{ href: '/#side-projects', label: 'side projects' }}
+  prev={{ href: '/work/office-survival/', title: '9 to 5: Office Survival' }}
   toc={toc}
   status={{ label: 'Prototype, not hosted', tone: 'proto' }}
 >
@@ -44,16 +43,8 @@ const toc = [
       <li><strong>No testing.</strong> People rarely prepare several hooks to compare.</li>
     </ul>
   </section>
-  <section id="challenge">
-    <h2>Business challenge</h2>
-    <p>Video generation is expensive in time and credits. The value is in making every generation count: a plan that is ready to shoot, prompts that keep the product consistent, and hooks that can be tested against each other.</p>
-  </section>
-  <section id="role">
-    <h2>My role</h2>
-    <p>A solo project built in one day: I made the product decisions, designed the prompts and the checks, and built the prototype.</p>
-  </section>
   <section id="approach">
-    <h2>Approach</h2>
+    <h2>Decisions</h2>
     <div class="tablewrap"><table>
       <thead><tr><th>Decision</th><th>Why</th></tr></thead>
       <tbody>
@@ -80,6 +71,6 @@ const toc = [
   </section>
   <section id="lessons">
     <h2>Lessons</h2>
-    <p>Most of the quality came from structure around the model, not from the model itself: a fixed output format, deterministic checks and a refusal to invent facts. Those are the same habits I would bring to any AI feature in a finance or banking product.</p>
+    <p>Most of the quality came from structure around the model, not from the model itself: a fixed output format, deterministic checks and a refusal to invent facts.</p>
   </section>
 </CaseStudy>
