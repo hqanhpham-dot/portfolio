@@ -9,7 +9,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
 <Base title="Journal" description="Notes on product, finance, fintech and what Quỳnh Anh learns while building." current="journal">
   <section class="wrap jhead">
     <h1>Journal</h1>
-    <p>Short notes on product, finance and fintech, and on what I learn while building. Written to think out loud, not to have the final word.</p>
+    <p>Short notes on product, finance and fintech, and on what I learn while building.</p>
     {tags.length > 0 && (
       <nav class="tags" aria-label="Topics">
         {tags.map((t) => <a class="tag" href={`/journal/tag/${t}/`}>{t}</a>)}

@@ -70,7 +70,7 @@ const found = [
 >
   <Fragment slot="brief">
     <p>I made this game on my own. I wrote the characters and dialogue, designed the rules, built and tested it, and put it online. I used AI coding tools for the development.</p>
-    <p>The design centres on how one choice leads to another. The game remembers what you did in the morning and brings it back in the afternoon.</p>
+    <p>The game remembers what you did in the morning and brings it back in the afternoon.</p>
   </Fragment>
 
   <section id="idea">
@@ -142,7 +142,7 @@ const found = [
       <thead><tr><th>Ending</th><th>How you get there</th></tr></thead>
       <tbody>{endings.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td></tr>)}</tbody>
     </table></div>
-    <p>The ending screen explains itself. It lists what you did to earn that ending, so the result feels like a consequence rather than a draw.</p>
+    <p>The ending screen lists what you did to earn that ending.</p>
     <figure><img src="/img/g-ending.webp" alt="The Employee of the Month ending: a framed photo, a short story, and a box called “How you got here” with the final performance and reputation" width="1600" height="1000" loading="lazy" decoding="async" /><figcaption>Employee of the Month. “How you got here” is written from that run’s stats and choices.</figcaption></figure>
   </section>
 
@@ -159,8 +159,8 @@ const found = [
 
   <section id="testing">
     <h2>Testing</h2>
-    <p>With this many paths, playing it by hand was not enough. 26 unit tests check the rules. A test bot also plays the whole day through the real screens, with a strategy for each kind of player: careful, lazy, chaotic, always staying late and so on. It has reached all 12 endings.</p>
-    <p>Most bot runs jump between objects to save time. Several walked with real key presses or mouse clicks at normal speed, and those found the problems that mattered most.</p>
+    <p>There are too many paths to check by hand. 26 unit tests check the rules. A test bot also plays the whole day through the real screens, with a strategy for each kind of player: careful, lazy, chaotic, always staying late and so on. It has reached all 12 endings.</p>
+    <p>Most bot runs jump between objects to save time. Several walked with real key presses or mouse clicks at normal speed, and those runs found the projector and vending machine problems below.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead>
       <tbody>{found.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
@@ -179,11 +179,8 @@ const found = [
 
   <section id="lessons">
     <h2>What I learned</h2>
-    <div class="pairs">
-      <div><h3>Test the way people play</h3><p>The bot that skipped walking finished every day. A person could not have reached the projector.</p></div>
-      <div><h3>The order of rules is a design decision</h3><p>The ending I called the rarest turned out to be the most common, only because it was checked before the others.</p></div>
-      <div><h3>Tell the player why they are waiting</h3><p>The clock was working as designed and still looked broken. Three words on the screen fixed it.</p></div>
-    </div>
+    <p>A bot that skips walking can finish a day that a person cannot, so I added runs that move the way a player does.</p>
+    <p>I also learned to check the order of the ending rules. Healthy Boundaries was meant to be the rarest ending, but almost every careful player got it because it was checked before the ordinary good one.</p>
   </section>
 </CaseStudy>
 

@@ -10,7 +10,7 @@ const toc = [
   { id: 'priority', label: '3. Who to call first' },
   { id: 'experiment', label: '4. Did the warning work' },
   { id: 'value', label: '5. Is it worth it' },
-  { id: 'funnel', label: '6. Where the app path leaks' },
+  { id: 'funnel', label: '6. Where warned customers drop off' },
   { id: 'recommendation', label: 'Recommendation' },
   { id: 'limits', label: 'Limits' },
   { id: 'lessons', label: 'Lessons' },
@@ -131,7 +131,7 @@ from ranked order by priority;`;
   </section>
 
   <section id="funnel">
-    <h2>6. Where the app path leaks</h2>
+    <h2>6. Where warned customers drop off</h2>
     <p>Of warned customers, 62% opened the message, 34% compared plans and 16% took an action: setting money aside, prepaying part of the loan or asking for a call. The customers who compare plans are the ones most likely to shop around, which is where a retention offer would fit.</p>
     <figure class="chart narrow"><img src="/img/rr-funnel.svg" alt="Funnel: 100% warned, 62% opened, 34% compared plans, 16% took an action" width="560" height="354" loading="lazy" decoding="async" /></figure>
   </section>
@@ -158,11 +158,7 @@ from ranked order by priority;`;
 
   <section id="lessons">
     <h2>Lessons</h2>
-    <div class="pairs">
-      <div><h3>Always add a guardrail metric</h3><p>Measured on late payments alone, the warning looks like a clear win. The refinancing guardrail changed the recommendation.</p></div>
-      <div><h3>Turn percentages into money</h3><p>A short cost model turned two percentages into a decision, and showed which assumption to check first.</p></div>
-      <div><h3>Keep the scoring explainable</h3><p>A three-part score with written weights is easier for an operations team to trust and adjust than a model they cannot see into.</p></div>
-    </div>
+    <p>If I had measured late payments alone, I would have recommended the warning. Counting the customers who left changed the answer. Putting both in money showed that finance should check the cost of a lost customer first.</p>
     <p class="note">Code, SQL and data generator: <a href="https://github.com/hqanhpham-dot/floaty/tree/main/analytics" target="_blank" rel="noopener">github.com/hqanhpham-dot/floaty/tree/main/analytics</a>. Running <code>python3 run_all.py</code> rebuilds the database and every result.</p>
   </section>
 </CaseStudy>

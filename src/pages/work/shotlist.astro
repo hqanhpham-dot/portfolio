@@ -14,7 +14,7 @@ const toc = [
   title="Shotlist: plan the ad before you generate the video"
   seoTitle="Shotlist case study"
   description="An AI tool that turns a product brief into video ad concepts, hooks to test, a timed storyboard and checked prompts for video models."
-  lede="AI video models have made shooting cheap, but deciding what to shoot is still hard. Shotlist turns a product brief into three ad concepts, nine hooks to test, a timed storyboard and prompts for video models, and checks every AI output before you use it."
+  lede="Shotlist turns a product brief into three ad concepts, nine hooks to test, a timed storyboard and prompts for video models, and checks every AI output before you use it."
   facts={[
     { k: 'My role', v: 'Product decisions, prompt design and checks' },
     { k: 'When', v: 'December 2026, one day' },
@@ -33,14 +33,14 @@ const toc = [
 >
   <section id="context">
     <h2>Context</h2>
-    <p>Small sellers and creators can now generate video with AI models. Short-video ads are judged in their first two or three seconds, and performance marketing is decided by testing several versions rather than by the first idea.</p>
+    <p>Small sellers and creators can now generate video with AI models. In a short video ad the first two or three seconds matter most, so it helps to test several openings.</p>
   </section>
   <section id="problem">
     <h2>Problem</h2>
     <ul>
-      <li><strong>No plan.</strong> Most people type one vague prompt and get a clip that looks good but does not sell.</li>
+      <li><strong>No plan.</strong> One vague prompt can give a clip that looks good but says little about the product.</li>
       <li><strong>Inconsistent product.</strong> When each shot is generated separately, the product changes colour or shape between shots.</li>
-      <li><strong>No testing.</strong> People rarely prepare several hooks to compare.</li>
+      <li><strong>No testing.</strong> With a single video there is nothing to compare.</li>
     </ul>
   </section>
   <section id="approach">
@@ -48,10 +48,10 @@ const toc = [
     <div class="tablewrap"><table>
       <thead><tr><th>Decision</th><th>Why</th></tr></thead>
       <tbody>
-        <tr><td><strong>Plan first, generate video second</strong></td><td>A good shot list makes every expensive generation count.</td></tr>
+        <tr><td><strong>Plan first, generate video second</strong></td><td>Generating video costs money, so it helps to settle the shots first.</td></tr>
         <tr><td><strong>Repeat the product description in every prompt</strong></td><td>Video models have no memory between shots; repetition keeps the product consistent.</td></tr>
         <tr><td><strong>Rule-based checks on top of the language model</strong></td><td>The model is not always right; cheap deterministic checks catch the common failures.</td></tr>
-        <tr><td><strong>Hooks as a test plan, not a single answer</strong></td><td>Performance marketing is decided by testing.</td></tr>
+        <tr><td><strong>Hooks as a test plan, not a single answer</strong></td><td>The seller can compare several openings in real ads.</td></tr>
         <tr><td><strong>No invented facts</strong></td><td>Missing product details stay as placeholders for the seller to fill in.</td></tr>
       </tbody>
     </table></div>
@@ -71,6 +71,6 @@ const toc = [
   </section>
   <section id="lessons">
     <h2>Lessons</h2>
-    <p>Most of the quality came from structure around the model, not from the model itself: a fixed output format, deterministic checks and a refusal to invent facts.</p>
+    <p>Most of the quality came from the fixed output format and the rule-based checks around the model.</p>
   </section>
 </CaseStudy>

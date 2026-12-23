@@ -11,7 +11,7 @@ const toc = [
 const questions = [
   ['How should the system handle failed payments?', 'Someone has to notice the failure, find out why and decide what happens next. If the requirements only cover the normal flow, nobody owns that.'],
   ['How should Pending, Completed and Failed be told apart?', 'Alerts and reconciliation both depend on the status. If two teams read “pending” differently, both go wrong.'],
-  ['When should an alert be triggered, and who should receive it?', 'An alert with no owner gets ignored. Too many alerts hide the important ones.'],
+  ['When should an alert be triggered, and who should receive it?', 'If nobody is named, an alert can be ignored. If there are too many, the important ones are hard to see.'],
   ['How should mismatches be handled during reconciliation?', 'Without an agreed path, each person handles a mismatch in their own way.'],
 ];
 
@@ -36,7 +36,7 @@ const open = [
   ['What if the bank takes a fee from the amount?', 'The amounts will never be equal, so the rule needs an agreed tolerance or a separate fee line.'],
   ['What if one bank transfer covers several payments?', 'A one-to-one rule would report all of them as missing.'],
   ['What if two payments have the same amount and date, and no reference?', 'The system should not guess. A person has to choose.'],
-  ['Who owns an item that nobody has resolved?', 'Without an owner, the list only grows.'],
+  ['Who owns an item that nobody has resolved?', 'Old items would stay on the list with nobody responsible for them.'],
 ];
 
 ---
@@ -45,7 +45,7 @@ const open = [
   title="Payment platform: asking about the exceptions first"
   seoTitle="Payment platform requirements at SmartOSC"
   description="How a business analyst at SmartOSC asks about failed payments, statuses, alerts and reconciliation, with a worked example of reconciliation requirements."
-  lede="At SmartOSC I work on requirements for a payment SaaS platform that covers payment monitoring, transaction classification, reconciliation, exception handling and alerts. A payment that goes through is easy to describe. This page is about the harder question: what should happen when one fails or does not match?"
+  lede="At SmartOSC I work on requirements for a payment SaaS platform that covers payment monitoring, transaction classification, reconciliation, exception handling and alerts. This page covers what I asked the client about payments that fail or do not match."
   facts={[
     { k: 'My role', v: 'Business Analyst, with senior colleagues reviewing my documents' },
     { k: 'When', v: 'October 2026 to now' },
@@ -60,7 +60,7 @@ const open = [
 >
   <Fragment slot="brief">
     <p>I support the client workshops, ask about business rules and write the requirements documents. Senior colleagues review them.</p>
-    <p>Four of my questions were about what happens outside the normal flow: failed payments, statuses, alerts and mismatches. I could have filled those gaps with my own guesses. I asked the client instead.</p>
+    <p>Four of my questions were about what happens outside the normal flow: failed payments, statuses, alerts and mismatches. The answers shaped the exception scenarios I wrote.</p>
     <p>The work is still going on, so there are no business results to report. The client’s answers and documents stay private, so this page ends with a general example of how such requirements are written.</p>
   </Fragment>
   <section id="context">
@@ -106,7 +106,7 @@ const open = [
     </table></div>
     <p>Two rules apply to all four. Only users with a finance role can resolve an item, and nobody can edit the history afterwards.</p>
     <h3>What to settle before anyone builds it</h3>
-    <p>The four requirements look complete until someone asks about the exceptions. These are the questions to take back to the business.</p>
+    <p>Before anyone builds it, I would take these questions back to the business.</p>
     <div class="tablewrap fit"><table>
       <thead><tr><th>Question</th><th>Why the answer changes the requirement</th></tr></thead>
       <tbody>{open.map((q) => <tr><td><strong>{q[0]}</strong></td><td>{q[1]}</td></tr>)}</tbody>
