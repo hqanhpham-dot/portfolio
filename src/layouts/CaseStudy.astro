@@ -2,6 +2,7 @@
 import Base from './Base.astro';
 
 interface Fact { k: string; v: string }
+interface Summary { problem: string; part: string; decision: string; evidence: string; limits: string }
 interface Props {
   title: string;
   seoTitle: string;
@@ -13,20 +14,33 @@ interface Props {
   caption?: string;
   prev?: { href: string; title: string };
   next?: { href: string; title: string };
-  toc: { id: string; label: string }[];
+  /** `group` starts a new heading in the contents list. */
+  toc: { id: string; label: string; group?: string }[];
+  summary?: Summary;
+  /** Which main-navigation link is current. */
+  current?: string;
+  back?: { href: string; label: string };
+  ogImage?: string;
   imageW?: number;
   imageH?: number;
   live?: { href: string; label: string };
   code?: string;
   status?: { label: string; tone: 'shipped' | 'demo' | 'proto' };
 }
-const { title, seoTitle, description, lede, facts, image, imageAlt = '', caption, prev, next, toc, imageW = 1600, imageH = 1060, live, code, status } = Astro.props;
+const { title, seoTitle, description, lede, facts, image, imageAlt = '', caption, prev, next, toc, imageW = 1600, imageH = 1060, live, code, status, summary, current = 'work', back = { href: '/#work', label: 'All projects' }, ogImage } = Astro.props;
+const rows = summary && [
+  ['Problem', summary.problem],
+  ['My part', summary.part],
+  ['Key decision', summary.decision],
+  ['Evidence', summary.evidence],
+  ['Limits', summary.limits],
+];
 const hasHero = Astro.slots.has('hero');
 ---
-<Base title={seoTitle} description={description} image={image || '/og.png'} type="article" current="work">
+<Base title={seoTitle} description={description} image={ogImage || '/og.png'} type="article" current={current}>
   <article class="cs">
     <header class="wrap cs-head">
-      <a class="back" href="/#work">All work</a>
+      <a class="back" href={back.href}>{back.label}</a>
       {status && <p class="cs-status"><span class={`status-chip ${status.tone}`}>{status.label}</span></p>}
       <h1>{title}</h1>
       <p class="lede">{lede}</p>
@@ -35,6 +49,12 @@ const hasHero = Astro.slots.has('hero');
         {facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
       </dl>
     </header>
+    {rows && (
+      <section class="wrap minute" aria-labelledby="minute-h">
+        <h2 id="minute-h">In one minute</h2>
+        <dl>{rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </section>
+    )}
     {hasHero && <div class="wrap hero-fig"><slot name="hero" /></div>}
     {image && (
       <figure class="wrap hero-fig">
@@ -45,11 +65,11 @@ const hasHero = Astro.slots.has('hero');
     <div class="wrap cs-body">
       <details class="toc-m">
         <summary>On this page</summary>
-        <ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>
+        <ol>{toc.map((t) => <>{t.group && <li class="grp">{t.group}</li>}<li><a href={`#${t.id}`}>{t.label}</a></li></>)}</ol>
       </details>
       <nav class="toc" aria-label="On this page">
         <p>On this page</p>
-        <ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>
+        <ol>{toc.map((t) => <>{t.group && <li class="grp">{t.group}</li>}<li><a href={`#${t.id}`}>{t.label}</a></li></>)}</ol>
       </nav>
       <div class="content">
         <slot />
@@ -63,11 +83,11 @@ const hasHero = Astro.slots.has('hero');
 </Base>
 
 <style is:global>
-  .cs-head { padding-top: clamp(40px, 7vw, 96px); }
+  .cs-head { padding-top: clamp(28px, 5vw, 64px); }
   .cs-head .back { font-size: 14px; color: var(--mute); text-decoration: none; }
   .cs-head .back::before { content: '← '; }
   .cs-head .back:hover { color: var(--burgundy); }
-  .cs-head h1 { font-family: var(--serif); font-weight: 400; font-size: var(--step-4); letter-spacing: -0.025em; line-height: 1.02; max-width: 16ch; margin-top: 22px; }
+  .cs-head h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem); letter-spacing: -0.025em; line-height: 1.02; max-width: 20ch; margin-top: 22px; }
   .cs-head .lede { font-size: var(--step-1); line-height: 1.5; color: var(--ink-2); max-width: 36em; margin: 26px 0 0; }
   .cs-live { margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 12px; }
   .cs-status { margin: 22px 0 -8px; }
@@ -75,6 +95,20 @@ const hasHero = Astro.slots.has('hero');
   .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 40px 0 0; padding-top: 18px; border-top: 1px solid var(--ink); }
   .facts dt { font-size: 13px; color: var(--faint); margin-bottom: 4px; }
   .facts dd { margin: 0; font-size: 15px; }
+  .minute { margin-top: clamp(32px, 4vw, 52px); }
+  .minute h2 { font-family: var(--serif); font-weight: 500; font-size: 24px; margin-bottom: 12px; }
+  .minute dl { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 4px clamp(16px, 2.5vw, 28px); }
+  .minute dl div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 20px; padding: 12px 0; }
+  .minute dl div + div { border-top: 1px solid var(--line); }
+  .minute dt { font-weight: 600; font-size: 15px; }
+  .minute dd { margin: 0; color: var(--ink-2); max-width: 46em; font-size: 16px; }
+  .toc .grp, .toc-m .grp { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  .toc .grp { padding: 12px 0 3px 14px; }
+  .toc .grp:first-child { padding-top: 0; }
+  .toc-m .grp { padding-top: 10px; break-after: avoid; }
+  .fold { margin: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .fold > summary { cursor: pointer; padding: 13px 0; font-weight: 500; font-size: 15.5px; color: var(--navy); }
+  .fold > summary:hover { color: var(--burgundy); }
   .hero-fig { margin-top: clamp(36px, 5vw, 64px); margin-bottom: 0; }
   .hero-fig img { width: 100%; border-radius: 4px; background: var(--paper); }
   .hero-fig figcaption { font-size: 14px; color: var(--mute); margin-top: 12px; max-width: 46em; }
@@ -101,8 +135,10 @@ const hasHero = Astro.slots.has('hero');
   .figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 24px 0 8px; padding-top: 16px; border-top: 1px solid var(--ink); }
   .figures b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.05; color: var(--ink); }
   .figures span { font-size: 14px; color: var(--mute); }
-  .tablewrap { overflow-x: auto; margin: 20px 0; }
+  .tablewrap { position: relative; overflow-x: auto; margin: 20px 0; }
   .content table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14.5px; }
+  /* Two-column tables fit a phone, so they never need sideways scrolling. */
+  .content .tablewrap.fit table { min-width: 0; }
   .content th { text-align: left; font-weight: 500; font-size: 13px; color: var(--mute); padding: 10px 14px 10px 0; border-bottom: 1px solid var(--ink); }
   .content td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-2); }
   .content td strong { font-weight: 500; }
@@ -119,6 +155,7 @@ const hasHero = Astro.slots.has('hero');
   .pager a.nx { text-align: right; }
   .pager a:hover { color: var(--burgundy); }
 
+  @media (max-width: 600px) { .minute dl div { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 960px) {
     .cs-body { grid-template-columns: minmax(0, 1fr); }
     .toc { display: none; }
