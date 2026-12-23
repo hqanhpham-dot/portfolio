@@ -44,12 +44,13 @@ select priority, loan_id, round(100 * jump, 1) as jump_pct,
 from ranked order by priority;`;
 ---
 <CaseStudy
+  ogImage="/og/reset-readiness.png"
   title="Reset readiness: who struggles when promo rates end, and does a warning help?"
   seoTitle="Reset readiness SQL case study"
   description="A SQL analysis on a synthetic book of 40,000 Vietnamese home loans: the reset wave, payment shock, a priority list, a randomised warning pilot and its business value."
   lede="Floaty helps one borrower see what happens when their promo rate ends. This analysis asks the same question from the lender’s side: when thousands of loans leave their promo rate, who will struggle, and does warning them early actually help the customer and the bank?"
   facts={[
-    { k: 'My role', v: 'Solo: framing the question, designing the synthetic data, SQL, analysis and recommendation' },
+    { k: 'My role', v: 'Solo project: framing the question, designing the synthetic data, SQL, analysis and recommendation' },
     { k: 'When', v: 'December 2026' },
     { k: 'Status', v: 'Analysis on synthetic data. No real bank or customer data' },
     { k: 'Tools', v: 'SQL (SQLite), Python standard library for data and charts' },
@@ -103,7 +104,7 @@ from ranked order by priority;`;
     <h2>3. Who to call first</h2>
     <p>For the 2,498 loans resetting in the next 90 days, each loan gets a simple score from 0 to 1: 45% payment jump, 35% repayments as a share of income after the reset, 20% recent late months. The weights are a starting assumption that a risk team could change. With an assumed capacity of 150 calls a week, the top 600 get a call. They average a +22% jump and 52% of income, against +13% and 38% for everyone else.</p>
     <p>A running total of balance shows how much of the book each extra call covers, which helps the team argue for more call capacity or less.</p>
-    <pre class="sql"><code>{sqlExcerpt}</code></pre>
+    <pre class="sql" tabindex="0" role="region" aria-label="SQL excerpt, scrollable"><code>{sqlExcerpt}</code></pre>
   </section>
 
   <section id="experiment">
