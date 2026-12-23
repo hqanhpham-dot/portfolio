@@ -17,16 +17,16 @@ const close = [
 ];
 
 // One requirement from the BA documents, followed from story to test.
-const story = stories.find((s) => s.id === 'US-03')!;
-const rule = rules.find((r) => r[0] === 'BR-06')!;
-const test = trace.find((t) => t[2] === 'BR-06')!;
+const story = stories.find((s) => s.id === 'US-01')!;
+const rule = rules.find((r) => r[0] === 'BR-01')!;
+const test = trace.find((t) => t[2] === 'BR-01')!;
 ---
 <Base>
   <section class="hero wrap">
-    <h1>I’m Quỳnh Anh, a Business Analyst working on payments, finance operations and CRM.</h1>
+    <h1>I’m Quỳnh Anh, a Business Analyst in payments, finance operations and CRM.</h1>
     <div class="hero-text">
-      <p>I write requirements for a payment SaaS platform and an AI agent at SmartOSC. Before that I worked in finance at ATNS InfoTech, where I also took on product work, and on a bank’s Salesforce rollout at PwC Vietnam.</p>
-      <p>I am finishing a degree in International Economics at Foreign Trade University in Hanoi. In my own time I design small fintech products, and two of them are live.</p>
+      <p>At SmartOSC I write requirements for a payment SaaS platform and an AI agent. I also work with ATNS InfoTech as a contractor, after a year there in finance and product work. Before SmartOSC I was on a bank’s Salesforce rollout at PwC Vietnam.</p>
+      <p>I am finishing a degree in International Economics at Foreign Trade University in Hanoi. In my own time I design small fintech products, and two have demos you can try.</p>
       <div class="cta">
         <a class="btn" href={profile.cv} target="_blank" rel="noopener">View CV<span class="sr"> (PDF, opens in a new tab)</span></a>
         <a class="btn line" href="#work">See projects</a>
@@ -143,12 +143,25 @@ const test = trace.find((t) => t[2] === 'BR-06')!;
         <p>Client documents stay private, so these samples come from Kip, my personal project. Here is one requirement, followed from the user story to the test that checks it.</p>
         <p><a href="/ba-documentation/">Open the BRD, user stories, use case, business rules and traceability matrix</a></p>
       </div>
-      <dl class="thread">
-        <div><dt>User story</dt><dd class="big">As {story.as}, I want {story.want}, so that {story.so}.</dd></div>
-        <div><dt>Acceptance criterion</dt><dd>Given {story.ac[0][0]}, when {story.ac[0][1]}, then {story.ac[0][2]}.</dd></div>
-        <div><dt>Business rule</dt><dd>{rule[1]}</dd></div>
-        <div><dt>Test</dt><dd>{test[3]}. <a href={repo + test[4]} target="_blank" rel="noopener">See the test file<span class="sr"> on GitHub (opens in a new tab)</span></a></dd></div>
-      </dl>
+      <ol class="trace">
+        <li>
+          <h3>User story <span>{story.id}</span></h3>
+          <p>As {story.as}, I want {story.want}, so that {story.so}.</p>
+        </li>
+        <li>
+          <h3>Acceptance criteria <span>{story.id}</span></h3>
+          {story.ac.slice(0, 2).map((a) => <p><b>Given</b> {a[0]}, <b>when</b> {a[1]}, <b>then</b> {a[2]}.</p>)}
+        </li>
+        <li>
+          <h3>Business rule <span>{rule[0]}</span></h3>
+          <p>{rule[1]}</p>
+        </li>
+        <li>
+          <h3>Test case <span>for {rule[0]}</span></h3>
+          <p>{test[3]}.</p>
+          <p><a href={repo + test[4]} target="_blank" rel="noopener">See the test file<span class="sr"> on GitHub (opens in a new tab)</span></a></p>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -173,13 +186,13 @@ const test = trace.find((t) => t[2] === 'BR-06')!;
     <div class="about">
       <div class="about-text">
         <p>I came to business analysis through finance. At ATNS I helped close the books every month, and a lot of that week was typing, matching and checking. When the company set out to build a platform for that work, I was one of its users and also wrote its requirements.</p>
-        <p>I am early in my career, and business analysis is the work I want to get very good at. I also have a long-term interest in product management. Kip and Floaty are where I practise it.</p>
+        <p>Business analysis is the work I want to keep getting better at. I also have a long-term interest in product management, and Kip and Floaty are where I practise making product decisions.</p>
         {posts.length > 0 && <p>I keep a small <a href="/journal/">journal</a>. The latest entry is {posts.slice(0, 1).map((p) => <a href={`/journal/${p.id}/`}>{p.data.title}</a>)}.</p>}
       </div>
       <dl class="cv-facts">
         <div><dt>Education</dt><dd>{education.title}<br />{education.where}<br />{education.when}. {education.note}</dd></div>
         {skills.map((s) => <div><dt>{s.name}</dt><dd>{s.items}</dd></div>)}
-        <div><dt>Certificates</dt><dd>{certificates.map((c) => <span>{c}</span>)}</dd></div>
+        <div><dt>Certificates</dt><dd>{certificates.map((c) => <span>{c.name}<small>{c.from}</small></span>)}</dd></div>
         <div><dt>University</dt><dd>Youth Union Secretary since 2023, coordinating a class group of 28 students</dd></div>
       </dl>
     </div>
@@ -270,15 +283,16 @@ const test = trace.find((t) => t[2] === 'BR-06')!;
   .pair img { width: 100%; border: 1px solid var(--line-2); border-radius: 12px; }
 
   .band { background: var(--alt); margin-top: clamp(64px, 9vw, 120px); padding: clamp(44px, 6vw, 84px) 0; scroll-margin-top: 60px; }
-  .band .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 28px clamp(32px, 6vw, 88px); }
-  .doc-intro h2 { margin-bottom: 18px; }
-  .thread { margin: 0; }
-  .thread div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 20px; padding: 15px 0; border-top: 1px solid var(--line-2); }
-  .thread div:first-child { border-top: 0; padding-top: 6px; }
-  .thread dt { font-size: 14px; color: var(--mute-band); padding-top: 3px; }
-  .thread dd { margin: 0; }
-  .thread .big { font-family: var(--serif); font-size: 23px; line-height: 1.35; color: var(--ink); }
-  .band { --mute-band: #5f625a; }
+  .doc-intro h2 { margin-bottom: 14px; }
+  .doc-intro p { max-width: 40em; }
+  /* The line shows the trace: each box is checked by the next one. */
+  .trace { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+  .trace li { position: relative; background: var(--paper); border: 1px solid var(--line-2); padding: 18px 18px 6px; font-size: 15px; line-height: 1.55; }
+  .trace li + li::before { content: ''; position: absolute; right: 100%; top: 30px; width: 29px; height: 1px; background: var(--accent); }
+  .trace h3 { font-family: var(--sans); font-size: 15px; font-weight: 600; line-height: 1.5; margin-bottom: 10px; }
+  .trace h3 span { display: block; font-size: 14px; font-weight: 400; color: var(--mute); }
+  .trace li:first-child p { font-family: var(--serif); font-size: 20px; line-height: 1.35; color: var(--ink); }
+  .trace b { font-weight: 600; }
 
   .more { display: grid; grid-template-columns: var(--hang) minmax(0, 1fr); }
   .more article { padding-bottom: 22px; max-width: 44em; }
@@ -295,7 +309,8 @@ const test = trace.find((t) => t[2] === 'BR-06')!;
   .cv-facts div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 0 0 14px; }
   .cv-facts dt { color: var(--mute); }
   .cv-facts dd { margin: 0; }
-  .cv-facts dd span { display: block; margin-bottom: 3px; }
+  .cv-facts dd span { display: block; margin-bottom: 7px; }
+  .cv-facts small { display: block; font-size: 14px; color: var(--mute); }
 
   .contact { display: grid; grid-template-columns: var(--hang) minmax(0, 1fr); }
   .contact p { max-width: 40em; }
@@ -304,9 +319,11 @@ const test = trace.find((t) => t[2] === 'BR-06')!;
   @media (max-width: 960px) {
     .wrap { --hang: 18%; }
     .contact h2 { margin-bottom: 14px; }
+    .trace { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .trace li + li::before { right: auto; left: 30px; top: -23px; width: 1px; height: 23px; }
     .older { grid-template-columns: minmax(0, 1fr); }
     .old { grid-column: 1; margin-bottom: 8px; }
-    .p-ifp, .band .wrap, .about, .contact { grid-template-columns: minmax(0, 1fr); }
+    .p-ifp, .about, .contact { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 720px) {
     .wrap { --hang: 0; }
@@ -321,7 +338,6 @@ const test = trace.find((t) => t[2] === 'BR-06')!;
     /* A phone shows the case list at a readable size instead of the whole screen, tiny. */
     .screen { aspect-ratio: 1 / 1; }
     .screen img { width: 215%; max-width: none; margin-left: -40%; }
-    .thread div { grid-template-columns: minmax(0, 1fr); }
     .cta .btn { padding: 0 15px; }
   }
 </style>
