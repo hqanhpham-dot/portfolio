@@ -4,7 +4,7 @@ const toc = [
   { id: 'context', label: 'The platform' },
   { id: 'role', label: 'What I do' },
   { id: 'questions', label: 'Questions I asked' },
-  { id: 'failed', label: 'What the client confirmed' },
+  { id: 'example', label: 'A worked example' },
   { id: 'limits', label: 'What I cannot show' },
 ];
 
@@ -23,11 +23,20 @@ const domain = [
   ['Reconciliation', 'The payment records are compared with another source, such as the bank’s. Anything that does not match has to be explained'],
 ];
 
-const confirmed = [
-  ['A failed transaction must be properly identified', 'Failed payments get their own scenario, separate from the normal flow'],
-  ['A retry is needed where it applies', 'Retry is written as a condition, not as something that always happens'],
-  ['Alerts are triggered when payment issues occur', 'The alert is part of the expected behaviour, not an extra'],
-  ['Error reasons are kept', 'The error reason is information people need later, for investigation and reconciliation'],
+// A made-up example. It must stay general: nothing here may come from the client's answers or documents.
+const requirements = [
+  ['FR-1', 'Compare each completed payment with the bank statement, using amount, currency, reference and date.', 'Given the same amount, currency and reference, when the dates are within the agreed number of days, then the two records are matched.'],
+  ['FR-2', 'List every payment without a match, and say why: missing at the bank, missing in the platform, or a different amount.', 'Given two records with the same reference and different amounts, when the comparison runs, then the list shows both amounts and the difference.'],
+  ['FR-3', 'Let a finance user match two records by hand, with a note.', 'Given an unmatched payment, when the user tries to match it without a note, then the system refuses.'],
+  ['FR-4', 'Keep a history of how each item was resolved.', 'Given a resolved item, when someone opens it later, then they see who resolved it, when, and the note.'],
+];
+
+const open = [
+  ['How many days apart can two records be and still match?', 'Too few creates false alarms. Too many can hide a real problem.'],
+  ['What if the bank takes a fee from the amount?', 'The amounts will never be equal, so the rule needs an agreed tolerance or a separate fee line.'],
+  ['What if one bank transfer covers several payments?', 'A one-to-one rule would report all of them as missing.'],
+  ['What if two payments have the same amount and date, and no reference?', 'The system should not guess. A person has to choose.'],
+  ['Who owns an item that nobody has resolved?', 'Without an owner, the list only grows.'],
 ];
 
 ---
@@ -35,7 +44,7 @@ const confirmed = [
   ogImage="/og/payment-requirements.png"
   title="Payment platform: asking about the exceptions first"
   seoTitle="Payment platform requirements at SmartOSC"
-  description="How a business analyst at SmartOSC clarified failed payments, transaction statuses, alerts and reconciliation with a client, and turned the answers into requirements."
+  description="How a business analyst at SmartOSC asks about failed payments, statuses, alerts and reconciliation, with a worked example of reconciliation requirements."
   lede="At SmartOSC I work on requirements for a payment SaaS platform that covers payment monitoring, transaction classification, reconciliation, exception handling and alerts. A payment that goes through is easy to describe. This page is about the harder question: what should happen when one fails or does not match?"
   facts={[
     { k: 'My role', v: 'Business Analyst, with senior colleagues reviewing my documents' },
@@ -51,8 +60,8 @@ const confirmed = [
 >
   <Fragment slot="brief">
     <p>I support the client workshops, ask about business rules and write the requirements documents. Senior colleagues review them.</p>
-    <p>Four of my questions were about what happens outside the normal flow: failed payments, statuses, alerts and mismatches. I could have filled those gaps with my own guesses. I asked the client instead, and used the answers on failed payments in the requirements and diagrams.</p>
-    <p>The work is still going on, so there are no business results to report, and I cannot show client documents.</p>
+    <p>Four of my questions were about what happens outside the normal flow: failed payments, statuses, alerts and mismatches. I could have filled those gaps with my own guesses. I asked the client instead.</p>
+    <p>The work is still going on, so there are no business results to report. The client’s answers and documents stay private, so this page ends with a general example of how such requirements are written.</p>
   </Fragment>
   <section id="context">
     <h2>The platform</h2>
@@ -86,17 +95,30 @@ const confirmed = [
     </table></div>
   </section>
 
-  <section id="failed">
-    <h2>What the client confirmed</h2>
-    <p>The client confirmed four points about failed payments. They made it possible to describe the expected behaviour and the exceptions more clearly.</p>
+  <section id="example">
+    <h2>A worked example</h2>
+    <p>I cannot show the client’s requirements, so this example was made for this page. It covers one common case on any payment platform: a payment that does not match the bank statement.</p>
+    <p class="pullq">As a finance officer, I want to see every payment that has no match in the bank statement, so that I can explain it before the books close.</p>
+    <h3>Requirements and how to check them</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>ID</th><th>Requirement</th><th>Acceptance criterion</th></tr></thead>
+      <tbody>{requirements.map((q) => <tr><td class="id"><strong>{q[0]}</strong></td><td>{q[1]}</td><td>{q[2]}</td></tr>)}</tbody>
+    </table></div>
+    <p>Two rules apply to all four. Only users with a finance role can resolve an item, and nobody can edit the history afterwards.</p>
+    <h3>What to settle before anyone builds it</h3>
+    <p>The four requirements look complete until someone asks about the exceptions. These are the questions to take back to the business.</p>
     <div class="tablewrap fit"><table>
-      <thead><tr><th>Confirmed by the client</th><th>How that shapes a requirement</th></tr></thead>
-      <tbody>{confirmed.map((q) => <tr><td><strong>{q[0]}</strong></td><td>{q[1]}</td></tr>)}</tbody>
+      <thead><tr><th>Question</th><th>Why the answer changes the requirement</th></tr></thead>
+      <tbody>{open.map((q) => <tr><td><strong>{q[0]}</strong></td><td>{q[1]}</td></tr>)}</tbody>
     </table></div>
   </section>
 
   <section id="limits">
     <h2>What I cannot show</h2>
-    <p>I leave out the client’s name, documents and system design. This page shows the client’s answers on failed payments only. To see how I structure this kind of document, open the <a href="/ba-documentation/">BA documentation</a>, which uses my own project.</p>
+    <p>I leave out the client’s name, documents and system design. I also leave out how the client answered my questions. To see how I structure this kind of document, open the <a href="/ba-documentation/">BA documentation</a>, which uses my own project.</p>
   </section>
 </CaseStudy>
+
+<style>
+  td.id { white-space: nowrap; }
+</style>
