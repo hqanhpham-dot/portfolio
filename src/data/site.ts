@@ -12,14 +12,14 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/quynh-anh-pham-945923161',
   cv: '/cv/Pham-Hoang-Quynh-Anh-CV.pdf',
   description:
-    'Business analyst in Hanoi. Payment platform requirements at SmartOSC, Product Owner of an AI finance platform at ATNS. Case studies, BA documents and live demos.',
-  availability: 'Available from February 2027. Based in Hanoi, open to relocating.',
+    'Business analyst in Hanoi with product experience in payment SaaS, Salesforce CRM, finance operations and AI products. Case studies, BA documents and live demos.',
+  based: 'Based in Hanoi and open to relocating.',
 };
 
 export type Job = {
   org: string;
   context: string;
-  /** Current or main title first. Earlier titles at the same company follow, with their dates. */
+  /** Formal title, as on the CV. Describe product work in the bullets, not here. Current or main title first. Earlier titles at the same company follow, with their dates. */
   role: string;
   earlier?: string;
   start: string;
@@ -41,12 +41,12 @@ export const jobs: Job[] = [
     role: 'Business Analyst',
     start: 'Oct 2026',
     end: 'Now',
-    summary: 'Requirements for a client’s payment platform and an AI conversational agent, plus presales documents.',
+    summary: 'Requirements for a payment SaaS platform and an AI conversational agent, plus presales documents.',
     key: [
-      'Payment platform: support client discovery workshops for an Azure-based product that classifies incoming and outgoing payments and supports reconciliation.',
-      'Asked the client how to tell pending, completed and failed payments apart, who should be alerted, and what to do about mismatches. Used their answers on failed payments to describe the expected behaviour and the exceptions.',
+      'Payment SaaS on Azure: a platform to classify money coming in and going out, flag transactions that need attention, send alerts and support reconciliation. I support the client discovery workshops.',
+      'Asked the client how to tell pending, completed and failed payments apart, who should be alerted, and what to do when records do not match. Used their answers on failed payments to write the exception scenarios.',
       'Write the BRD, SRS, user stories and use cases, and draw the use case, sequence and swimlane diagrams. Senior colleagues review them.',
-      'AI agent and presales: gather requirements for a conversational agent for a local government client, and prepare presales documents for a council proposal with the solution architects.',
+      'Public sector: gather requirements for an AI conversational agent for a local government client, and prepare presales documents for a council proposal with the solution architects.',
     ],
     tools: 'Miro, draw.io, Google Slides',
     featured: true,
@@ -59,10 +59,10 @@ export const jobs: Job[] = [
     earlier: 'Junior Financial Controller and Product Owner, Oct 2025 to Sep 2026',
     start: 'Oct 2025',
     end: 'Now',
-    summary: 'Product Owner of an internal AI finance platform, after a year as the controller who used it.',
+    summary: 'Finance work and product work on the same internal AI finance platform, then business development.',
     key: [
-      'Worked on the month-end close as a junior controller, and turned what slowed the finance team down into PRDs, user stories and a roadmap for an internal platform with 7 AI agents. Engineering builds it.',
-      'With the platform and the engineering team, helped cut the close from about a week to 2-3 hours. A person still reviews every close.',
+      'Product work: turned what slowed the finance team down into PRDs, user stories and a roadmap for an internal platform. Its 7 AI agents cover the finance back office, from invoices, bank reconciliation and expense checks to collections and management reports. Engineering built it.',
+      'Finance work: did the month-end close with the team as a junior controller. With the platform and the engineering team, helped cut the close from about a week to 2-3 hours. A person still reviews every close.',
       'Worked out which questions the monthly management reports had to answer, then rebuilt them in Power BI. Preparation went from about a day to 2 hours.',
     ],
     more: [
@@ -82,7 +82,7 @@ export const jobs: Job[] = [
     end: 'Oct 2026',
     summary: 'Requirements, UAT and PMO support on a bank’s Salesforce rollout.',
     key: [
-      'Wrote the BRD, 6 user stories and the handover document for Opportunity and Lead Management, the part of the CRM that tracks a bank’s leads and deals.',
+      'Wrote the BRD, 6 user stories and the handover document for Opportunity and Lead Management, the part of Salesforce that follows a potential customer from first contact to a closed deal.',
       'Supported the retesting of 12 UAT defects with the development, QA, architecture and DevOps teams.',
       'Supported the PMO with coordination and project tracking.',
     ],
@@ -146,7 +146,7 @@ export const skills = [
   },
   {
     name: 'Domain',
-    items: 'Payments and reconciliation, month-end close, budgeting and forecasting, CRM, AI output quality',
+    items: 'Payment SaaS and reconciliation, finance operations and month-end close, budgeting and forecasting, CRM sales pipeline, AI agents and AI output quality',
     where: 'SmartOSC, ATNS, PwC, Tbrain.AI',
   },
   {
@@ -198,10 +198,10 @@ export const work: Work[] = [
     title: 'Intelligent Finance Platform',
     kind: 'Internal company product at ATNS InfoTech',
     status: { label: 'In use internally', tone: 'shipped' },
-    when: 'October 2025 to now',
+    when: 'October 2025 to September 2026',
     problem: 'Closing the month took about a week of typing and checking, so managers read last month’s numbers late.',
-    myPart: 'Product Owner, and a user until September 2026. I wrote the requirements and user stories and worked on the roadmap. Engineering builds the platform.',
-    decision: 'Keep a person reviewing every close. The AI is right about 94% of the time on common tasks, so some items still need correcting.',
+    myPart: 'I wrote the PRDs and user stories and worked on the roadmap, while using the platform myself as a junior controller. Engineering built it.',
+    decision: 'Keep a person reviewing every close, because the AI can still get an item wrong and the error would end up in the P&L.',
     evidence: 'The close now takes 2-3 hours of work, review included. This is an estimate, not a time study.',
   },
   {
@@ -211,9 +211,9 @@ export const work: Work[] = [
     status: { label: 'Working demo, simulated banks', tone: 'demo' },
     when: 'December 2026',
     problem: 'People who have just sent money to a scammer often report late or leave details out, and then hear nothing from their bank.',
-    myPart: 'I did the research, wrote the rules, made the product decisions and reviewed the result.',
+    myPart: 'Research, business rules, scope, user flow and testing as a user. The code was written with AI coding tools.',
     decision: 'Design for the victim’s own bank. My first idea was built around an e-wallet, until I read the banking association’s rules.',
-    evidence: 'A demo where a customer and bank staff work on the same case, with public code and tests. No real users yet.',
+    evidence: 'A demo where a customer and bank staff work on the same case, with public code and tests. No real users yet, so interviews are the next step.',
     live: { href: 'https://kip-navy.vercel.app', label: 'Open the live demo' },
     code: 'https://github.com/hqanhpham-dot/kip',
     shots: { desktop: '/img/kip-queue.webp', phone: '/img/kip-case.webp', alt: 'Kip: the bank console’s case queue, with the customer’s case timeline on a phone' },
@@ -225,9 +225,9 @@ export const work: Work[] = [
     status: { label: 'Public working app, no tracked users yet', tone: 'demo' },
     when: 'December 2026',
     problem: 'Borrowers find it hard to work out what they will pay each month once a promotional loan rate ends.',
-    myPart: 'I wrote the requirements, set the scope, made the product decisions and reviewed each version.',
+    myPart: 'Requirements, scope, user flow, the limits on AI and testing as a user. The code was written with AI coding tools.',
     decision: 'AI only reads the contract. The user confirms every field, and ordinary code does the loan maths.',
-    evidence: 'A public app, with 6 loan cases checked against a separate calculation. No usage data yet.',
+    evidence: 'A public app, with 6 loan cases checked against a separate calculation. Not yet tested with borrowers.',
     live: { href: 'https://floaty-ibow.vercel.app/#/mau', label: 'Open it with sample data' },
     code: 'https://github.com/hqanhpham-dot/floaty',
     shots: { phone: '/img/fl-loan.webp', alt: 'Floaty on a phone: a sample home loan showing the payment after the promo period ends' },
@@ -237,12 +237,16 @@ export const work: Work[] = [
 export const moreWork = [
   { title: 'Reset readiness', note: 'SQL analysis on synthetic data, 2026', text: 'The lender’s side of Floaty: 10 SQL queries on 40,000 synthetic home loans to find who may struggle when promo rates end, and whether an early warning is worth sending.', href: '/work/reset-readiness/' },
   { title: 'Home Credit Vietnam product case', note: 'H4TF, team leader, semi-finalist, 2026', text: 'Our team started from a customer complaint about digital lending. We treated it as a problem of customers not feeling sure enough to decide, and designed a workflow that shows what the customer, the system, AI and a human adviser each do, with a five-phase rollout.' },
-  { title: '9 to 5: Office Survival', note: 'Playable browser game, side project, 2026', text: 'A comedy game about a first day at work, with inbox, invoice, reconciliation and presentation mini-games and 12 endings.', href: '/work/office-survival/' },
-  { title: 'Shotlist', note: 'Prototype, not hosted, 2026', text: 'Turns a product brief into three video ad concepts, nine hooks to test and checked prompts for video models.', href: '/work/shotlist/' },
   { title: 'Vietnam’s pharmaceutical imports', note: 'Graduation thesis in progress, FTU', text: 'What drives Vietnam’s pharmaceutical imports, studied with a gravity model in R. Not defended yet.' },
   { title: 'Economic uncertainty and food security in Vietnam', note: 'Student research, consolation prize, 2026', text: 'A time-series study with ARDL models.' },
   { title: 'Retail fulfilment analysis', note: 'Independent project, synthetic data', text: 'Traced a fulfilment problem to warehouse level in about 6,000 synthetic orders, using Python, SQL and Excel.' },
 ] as { title: string; note: string; text: string; href?: string }[];
+
+// Side projects, listed last: they show curiosity, not BA experience.
+export const sideProjects: typeof moreWork = [
+  { title: '9 to 5: Office Survival', note: 'Playable browser game, side project, 2026', text: 'A comedy game about a first day at work, with inbox, invoice, reconciliation and presentation mini-games and 12 endings.', href: '/work/office-survival/' },
+  { title: 'Shotlist', note: 'Prototype, not hosted, 2026', text: 'Turns a product brief into three video ad concepts, nine hooks to test and checked prompts for video models.', href: '/work/shotlist/' },
+];
 
 // Documents shown on the home page. All of them come from Kip, a personal project, so nothing here is a client document.
 export const samples = [

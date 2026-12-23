@@ -1,7 +1,7 @@
 ---
 import CaseStudy from '../../layouts/CaseStudy.astro';
 const toc = [
-  { id: 'context', label: 'The problem' },
+  { id: 'context', label: 'The platform' },
   { id: 'role', label: 'What I do' },
   { id: 'questions', label: 'Questions I asked' },
   { id: 'failed', label: 'What the client confirmed' },
@@ -13,6 +13,14 @@ const questions = [
   ['How should Pending, Completed and Failed be told apart?', 'Alerts and reconciliation both depend on the status. If two teams read “pending” differently, both go wrong.'],
   ['When should an alert be triggered, and who should receive it?', 'An alert with no owner gets ignored. Too many alerts hide the important ones.'],
   ['How should mismatches be handled during reconciliation?', 'Without an agreed path, each person handles a mismatch in their own way.'],
+];
+
+// General knowledge about payment platforms. Keep it free of anything specific to the client.
+const domain = [
+  ['Payments in and out', 'Money comes in from customers and goes out as refunds or payments to suppliers. Each transaction has to be recognised and put in the right group'],
+  ['Status', 'A payment can be waiting, finished or failed, and other teams act on that status'],
+  ['Triage and alerts', 'Most payments need no attention. The platform has to bring forward the few that do, and tell the right person'],
+  ['Reconciliation', 'The payment records are compared with another source, such as the bank’s. Anything that does not match has to be explained'],
 ];
 
 const confirmed = [
@@ -28,7 +36,7 @@ const confirmed = [
   title="Payment platform: asking about the exceptions first"
   seoTitle="Payment platform requirements at SmartOSC"
   description="How a business analyst at SmartOSC clarified failed payments, transaction statuses, alerts and reconciliation with a client, and turned the answers into requirements."
-  lede="At SmartOSC I work on requirements for a client’s Azure-based payment platform. The normal payment is easy to describe. This page is about the harder question: what should happen when a payment fails or does not match?"
+  lede="At SmartOSC I work on requirements for a payment SaaS platform built on Azure. A payment that goes through is easy to describe. This page is about the harder question: what should happen when one fails or does not match?"
   facts={[
     { k: 'My role', v: 'Business Analyst, with senior colleagues reviewing my documents' },
     { k: 'When', v: 'October 2026 to now' },
@@ -49,8 +57,13 @@ const confirmed = [
   next={{ href: '/ba-documentation/', title: 'BA documentation' }}
 >
   <section id="context">
-    <h2>The problem</h2>
-    <p>The platform handles money coming in and going out. It has to classify each transaction, bring forward the ones that need attention, send alerts and support reconciliation, which means checking that the records agree.</p>
+    <h2>The platform</h2>
+    <p>The client’s platform is meant to classify payments coming in and going out, help the team spot problems early, send alerts and support reconciliation.</p>
+    <p>The table explains how these parts work on payment platforms in general. It is not the client’s design.</p>
+    <div class="tablewrap fit"><table>
+      <thead><tr><th>Part</th><th>What happens there</th></tr></thead>
+      <tbody>{domain.map((q) => <tr><td><strong>{q[0]}</strong></td><td>{q[1]}</td></tr>)}</tbody>
+    </table></div>
   </section>
 
   <section id="role">

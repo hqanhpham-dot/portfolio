@@ -19,7 +19,7 @@ const analysis = [
 ];
 
 const decisions = [
-  ['A person reviews every close', 'The AI is right about 94% of the time on common month-end tasks. A wrong figure in a P&L is still wrong', 'The close takes 2 to 3 hours instead of running by itself'],
+  ['A person reviews every close', 'The AI can still get an item wrong, and managers act on the P&L', 'The close takes 2 to 3 hours instead of running by itself'],
   ['The review comes before the P&L', 'A mistake in an invoice carries on into bank matching, expense checks and the P&L', 'Managers wait until the review is done'],
   ['Reports start from managers’ questions', 'Making the old report faster would not tell managers more', 'Time spent on the questions before opening Power BI'],
 ];
@@ -27,11 +27,11 @@ const decisions = [
 <CaseStudy
   title="Intelligent Finance Platform: shortening the month-end close"
   seoTitle="Intelligent Finance Platform case study"
-  description="How a Product Owner at ATNS InfoTech turned a finance team’s month-end problems into requirements for an internal AI platform, with a human review every time."
-  lede="I worked on the month-end close at ATNS InfoTech as a junior controller, and I am Product Owner of the internal AI platform built to speed that work up. The close went from about a week to two or three hours. A person still reviews every one."
+  description="How I turned a finance team’s month-end problems at ATNS InfoTech into requirements for an internal AI platform, with a human review every time."
+  lede="At ATNS InfoTech I worked on the month-end close as a junior controller, and wrote the requirements for the internal AI platform built to speed that work up. The close went from about a week to two or three hours. A person still reviews every one."
   facts={[
-    { k: 'My role', v: 'Product Owner. Also Junior Financial Controller until September 2026' },
-    { k: 'When', v: 'October 2025 to now, remote' },
+    { k: 'Job title', v: 'Junior Financial Controller and Product Owner' },
+    { k: 'When', v: 'October 2025 to September 2026, remote' },
     { k: 'Users', v: 'Me, a small finance team, and management through dashboards' },
     { k: 'Type', v: 'Internal company product, in use. Details are simplified and no company data is shown' },
   ]}
@@ -66,7 +66,7 @@ const decisions = [
 
   <section id="role">
     <h2>What I did</h2>
-    <p>I was a user of the platform and its Product Owner at the same time. I did the close every month with the team, then wrote down what the platform should take over.</p>
+    <p>My job had two sides. On the finance side, I did the close every month with the team. On the product side, I wrote down what the platform should take over and worked with engineering on what to build first.</p>
     <div class="tablewrap fit"><table>
       <thead><tr><th>Area</th><th>Who did what</th></tr></thead>
       <tbody>
@@ -74,7 +74,7 @@ const decisions = [
         <tr><td><strong>Priorities</strong></td><td>I worked on the roadmap and feature priorities with the engineering team</td></tr>
         <tr><td><strong>Reporting</strong></td><td>I redesigned the management reports in Power BI</td></tr>
         <tr><td><strong>Testing</strong></td><td>I supported testing and delivery from the finance users’ side</td></tr>
-        <tr><td><strong>Build</strong></td><td>The engineering team, not me, builds the platform and its AI agents</td></tr>
+        <tr><td><strong>Build</strong></td><td>The engineering team, not me, built the platform and its AI agents</td></tr>
       </tbody>
     </table></div>
     <p class="note">I did not design the technical architecture.</p>
@@ -118,7 +118,7 @@ const decisions = [
       text={[
         'Before (about a week): invoices were keyed in by hand, matched against the bank by hand, expenses and supporting documents were checked one by one, and the P&L and management reports were rebuilt every month before management could read them.',
         'Now (2 to 3 hours): an Invoice Capture agent reads invoices, a Bank Reconciliation agent matches them against bank transactions, and an Expense Audit agent checks expenses.',
-        'The finance team reviews the AI output at every close, because the AI is right about 94% of the time on common tasks.',
+        'The finance team reviews the AI output at every close, because the AI can still get an item wrong.',
         'After review, the P&L is produced and the CEO reads it in a Power BI dashboard.',
       ]}
     />
@@ -137,9 +137,9 @@ const decisions = [
     <div class="figures">
       <div><b>2-3 hours</b><span>for the month-end close, down from about a week, review included</span></div>
       <div><b>2 hours</b><span>to prepare the management reports, down from about a day</span></div>
-      <div><b>~94%</b><span>of common month-end tasks done right by the AI</span></div>
+      <div><b>Every close</b><span>is still reviewed by a person before the P&amp;L</span></div>
     </div>
-    <p class="note">The times are estimates from doing the work each month, not a formal time study. The 94% is one overall figure for common closing tasks, not a rate for each agent. The two time savings are separate: the faster close comes from the platform and the whole team, the faster reports from the Power BI redesign.</p>
+    <p class="note">The times are estimates from doing the work each month, not a formal time study. The two time savings are separate: the faster close comes from the platform and the whole team, the faster reports from the Power BI redesign.</p>
   </section>
 
   <section id="lessons">

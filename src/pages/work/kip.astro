@@ -4,7 +4,8 @@ import Showcase from '../../components/Showcase.astro';
 import Flow from '../../components/Flow.astro';
 
 const toc = [
-  { id: 'context', label: 'Context', group: 'The problem' },
+  { id: 'contribution', label: 'My part and AI’s part', group: 'The problem' },
+  { id: 'context', label: 'Context' },
   { id: 'problem', label: 'Problem' },
   { id: 'research', label: 'Research' },
   { id: 'users', label: 'Users' },
@@ -102,27 +103,42 @@ const reviews = [
   description="Kip is a working demo for scam victims in Vietnam: they send one complete report to their bank and follow it, while bank staff handle the same case in a console."
   lede="Right after a scam transfer, every hour counts, and victims are stressed and forget details. Kip is a demo that helps a victim send one complete report to their own bank, and shows both sides what happens next."
   facts={[
-    { k: 'My role', v: 'Research, requirements, product decisions and reviews' },
+    { k: 'My role', v: 'Product direction, requirements, user flow and testing' },
     { k: 'When', v: 'December 2026' },
     { k: 'Type', v: 'Personal project. Working demo with simulated banks and email, no real users' },
-    { k: 'Built with', v: 'Next.js, Supabase (Postgres), Vercel' },
+    { k: 'Built with', v: 'AI coding tools, Next.js, Supabase (Postgres), Vercel' },
   ]}
   live={{ href: 'https://kip-navy.vercel.app', label: 'Try the live demo' }}
   code="https://github.com/hqanhpham-dot/kip"
-  prev={{ href: '/work/office-survival/', title: '9 to 5: Office Survival' }}
+  prev={{ href: '/ba-documentation/', title: 'BA documentation' }}
   next={{ href: '/work/intelligent-finance-platform/', title: 'Intelligent Finance Platform' }}
   toc={toc}
   status={{ label: 'Working demo, simulated banks', tone: 'demo' }}
   ogImage="/og/kip.png"
   summary={{
     problem: 'Scam victims in Vietnam often report late or leave details out, then hear nothing about their case.',
-    part: 'I read the banking association’s process and 13 press cases, wrote the business rules, made the product decisions and reviewed the result twice.',
+    part: 'I read the banking association’s process and 13 press cases, wrote the business rules, decided the scope and user flow, and reviewed the result twice. The code was written with AI coding tools.',
     decision: 'Design for the victim’s own bank, not an e-wallet. The rules say that bank contacts the one that received the money.',
     evidence: 'A live demo in two languages where a customer and bank staff work on the same case, with public code and tests.',
     limits: 'No bank is involved, nobody has used it for a real case, and I have not interviewed victims or bank staff yet.',
   }}
 >
   <Showcase slot="hero" desktop="/img/kip-queue.webp" phone="/img/kip-case.webp" alt="Kip: the bank console’s queue sorted by who must act, and the customer’s case timeline on a phone" eager />
+
+  <section id="contribution">
+    <h2>My part and AI’s part</h2>
+    <p>I led the product side and used AI coding tools to build it.</p>
+    <div class="tablewrap fit"><table>
+      <thead><tr><th>Area</th><th>Who did what</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Product direction</strong></td><td>I chose the problem, read the rules and press cases, and moved the product from an e-wallet to the victim’s own bank</td></tr>
+        <tr><td><strong>Requirements</strong></td><td>I set the scope, the business rules and what each role may do</td></tr>
+        <tr><td><strong>UX</strong></td><td>I decided the order of the emergency steps, asked for “not known yet” as an answer, and set the tone of the Vietnamese text</td></tr>
+        <tr><td><strong>Development</strong></td><td>AI coding tools wrote the code from my requirements and feedback. I did not write it all myself</td></tr>
+        <tr><td><strong>Testing</strong></td><td>I went through the demo as a customer and as bank staff, and ranked what to fix. The automated tests were written with AI help</td></tr>
+      </tbody>
+    </table></div>
+  </section>
 
   <section id="context">
     <h2>Context</h2>

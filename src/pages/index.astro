@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Showcase from '../components/Showcase.astro';
-import { profile, jobs, skills, education, awards, work, moreWork, samples } from '../data/site';
+import { profile, jobs, skills, education, awards, work, moreWork, sideProjects, samples } from '../data/site';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('journal', ({ data }) => !data.draft))
@@ -13,9 +13,9 @@ const earlier = jobs.filter((j) => !j.featured);
 <Base>
   <section class="hero wrap">
     <div class="hero-text">
-      <p class="who"><span class="role-line">{profile.role}</span><span class="field">Fintech, finance and enterprise technology</span></p>
-      <h1>I turn finance problems into requirements a team can build from.</h1>
-      <p class="intro">I am a Business Analyst at SmartOSC, working on requirements for a payment platform. At ATNS InfoTech I worked on the month-end close and, as Product Owner, helped shape the AI platform that made the close faster. There are also two fintech projects here that you can open and try.</p>
+      <p class="who"><span class="role-line">{profile.role}</span><span class="field">Payments, finance operations, CRM and AI products</span></p>
+      <h1>I turn complex business needs into clear requirements and better products.</h1>
+      <p class="intro">I am a Business Analyst at SmartOSC, working on a payment SaaS platform and an AI agent. I have also written requirements for a bank’s Salesforce rollout at PwC and for an internal AI finance platform at ATNS. My own two products, Kip and Floaty, are live for you to try.</p>
       <div class="cta">
         <a class="btn" href={profile.cv} target="_blank" rel="noopener">View CV<span class="sr"> (PDF, opens in a new tab)</span></a>
         <a class="btn line" href="#work">See projects</a>
@@ -24,15 +24,15 @@ const earlier = jobs.filter((j) => !j.featured);
     </div>
     <dl class="glance" aria-label="At a glance">
       <div><dt>Now</dt><dd>Business Analyst, SmartOSC</dd></div>
-      <div><dt>Also</dt><dd>Product Owner, ATNS InfoTech (contractor)</dd></div>
+      <div><dt>Also</dt><dd>Business Development and Product Owner, ATNS InfoTech (contractor)</dd></div>
       <div><dt>Before</dt><dd>Salesforce Consulting Intern, PwC Vietnam</dd></div>
       <div><dt>Education</dt><dd>International Economics, Foreign Trade University, GPA 3.66/4.0</dd></div>
-      <div><dt>Availability</dt><dd>{profile.availability}</dd></div>
+      <div><dt>Location</dt><dd>{profile.based}</dd></div>
     </dl>
   </section>
 
   <section class="block wrap" id="experience">
-    <div class="sec-head"><h2>Experience</h2><p>A client’s payment platform, an internal finance product and a bank’s Salesforce rollout.</p></div>
+    <div class="sec-head"><h2>Experience</h2><p>Payment SaaS, AI agents, finance operations and a bank’s Salesforce rollout.</p></div>
     <ol class="tl">
       {main.map((j) => (
         <li>
@@ -132,9 +132,18 @@ const earlier = jobs.filter((j) => !j.featured);
   </section>
 
   <section class="block wrap" id="more-work">
-    <div class="sec-head"><h2>More projects and research</h2><p>Data analysis, a product competition, side projects and university research.</p></div>
+    <div class="sec-head"><h2>More projects and research</h2><p>Data analysis, a product competition and university research.</p></div>
     <div class="other">
       {moreWork.map((m) => (
+        <details>
+          <summary><span class="o-t">{m.title}</span><span class="o-n">{m.note}</span></summary>
+          <p>{m.text}{m.href && <> <a href={m.href}>Read more<span class="sr"> about {m.title}</span></a></>}</p>
+        </details>
+      ))}
+    </div>
+    <h3 class="sub-h" id="side-projects">Side projects</h3>
+    <div class="other">
+      {sideProjects.map((m) => (
         <details>
           <summary><span class="o-t">{m.title}</span><span class="o-n">{m.note}</span></summary>
           <p>{m.text}{m.href && <> <a href={m.href}>Read more<span class="sr"> about {m.title}</span></a></>}</p>
@@ -148,8 +157,8 @@ const earlier = jobs.filter((j) => !j.featured);
     <div class="about">
       <div class="about-text">
         <p class="pull">I started in finance: first studying economics, then helping to close the books every month.</p>
-        <p>Doing the month-end close at ATNS showed me how much of it was typing, matching and checking. As Product Owner of the platform for that same work, I could write requirements from the user’s side, because I was one of the users.</p>
-        <p>I am early in my career. Business analysis is what I do now and want to get very good at. In the long run I want to manage products in banking or fintech.</p>
+        <p>Doing the month-end close at ATNS showed me how much of it was typing, matching and checking. When I wrote the requirements for a platform to take over that work, I was also one of its users.</p>
+        <p>I am early in my career. Business analysis is what I do now and want to get very good at. In the long run I want to move into product management.</p>
         {posts.length > 0 && <p class="jr">From the <a href="/journal/">journal</a>: {posts.map((p) => <a href={`/journal/${p.id}/`}>{p.data.title}</a>)}</p>}
       </div>
       <dl class="skills">
@@ -175,7 +184,7 @@ const earlier = jobs.filter((j) => !j.featured);
   <section class="block wrap" id="contact">
     <div class="contact">
       <h2>Contact</h2>
-      <p class="muted">I am looking for Business Analyst, Product Analyst, Associate Product Manager or technology consulting roles, and graduate programmes, in fintech, finance or enterprise technology. {profile.availability}</p>
+      <p class="muted">I am looking for Business Analyst, Product Analyst, Associate Product Manager or technology consulting roles, and graduate programmes. Payments, finance and CRM are the areas I know best, and I am open to other industries. {profile.based}</p>
       <div class="cta">
         <a class="btn" href={`mailto:${profile.email}`}>{profile.email}</a>
         <a class="btn line" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a>

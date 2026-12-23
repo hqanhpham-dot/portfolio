@@ -4,7 +4,8 @@ import Showcase from '../../components/Showcase.astro';
 import Flow from '../../components/Flow.astro';
 
 const toc = [
-  { id: 'problem', label: 'Problem', group: 'The problem' },
+  { id: 'contribution', label: 'My part and AI’s part', group: 'The problem' },
+  { id: 'problem', label: 'Problem' },
   { id: 'users', label: 'Users' },
   { id: 'alternatives', label: 'Alternatives' },
   { id: 'scope', label: 'What I chose not to build', group: 'The design' },
@@ -66,10 +67,10 @@ const rounds = [
   description="Floaty is a free web app for Vietnamese home and car borrowers: what you will pay after the promo rate ends, and whether paying down or switching banks is worth it."
   lede="Many home and car loans in Vietnam start with a low fixed rate for 6 to 24 months and then float. What you will pay after that depends on several clauses in different parts of the contract. Floaty puts them together and shows the new monthly payment."
   facts={[
-    { k: 'My role', v: 'Requirements, scope, product decisions and reviews' },
+    { k: 'My role', v: 'Product direction, requirements, user flow and testing' },
     { k: 'When', v: 'December 2026' },
     { k: 'Type', v: 'Personal project. Public and free, with no usage data collected' },
-    { k: 'Built with', v: 'React, TypeScript, Gemini for reading contracts. No database' },
+    { k: 'Built with', v: 'AI coding tools, React, TypeScript. Gemini reads the sample contracts. No database' },
   ]}
   live={{ href: 'https://floaty-ibow.vercel.app/#/mau', label: 'Try it with sample data' }}
   code="https://github.com/hqanhpham-dot/floaty"
@@ -80,7 +81,7 @@ const rounds = [
   ogImage="/og/floaty.png"
   summary={{
     problem: 'Borrowers find it hard to work out what they will pay after a promotional rate ends, because the terms are spread across the contract.',
-    part: 'I wrote the requirements, decided what to leave out, made the product decisions and reviewed each version.',
+    part: 'I wrote the requirements, decided what to leave out and how AI may be used, and reviewed each version. The code was written with AI coding tools.',
     decision: 'AI only reads the contract and the user confirms each field. All loan maths is ordinary code, so the same input always gives the same answer.',
     evidence: 'A public app, 196 unit tests, and 6 loan cases checked against a separately written calculation.',
     limits: 'I have not interviewed borrowers yet, and I do not track usage. AI reads only the built-in sample contracts, to protect real documents.',
@@ -91,6 +92,21 @@ const rounds = [
     <Showcase phone="/img/fl-loan.webp" alt="A sample home loan: the first payment after the promo ends, estimated at ₫19.4M" eager />
     <Showcase phone="/img/fl-scenario.webp" alt="Rate scenarios: the monthly payment at the recorded rate and two points higher" eager />
   </div>
+
+  <section id="contribution">
+    <h2>My part and AI’s part</h2>
+    <p>I led the product side and used AI coding tools to build it. This is separate from the AI inside Floaty, which only reads contracts.</p>
+    <div class="tablewrap fit"><table>
+      <thead><tr><th>Area</th><th>Who did what</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Product direction</strong></td><td>I chose the problem and kept the product to one question: what will I pay after the promo rate ends?</td></tr>
+        <tr><td><strong>Requirements</strong></td><td>I set the scope, including what to leave out, and the rule that AI never touches the loan maths</td></tr>
+        <tr><td><strong>UX</strong></td><td>I decided that users confirm every field AI reads, and that a missing number shows as “not known yet”</td></tr>
+        <tr><td><strong>Development</strong></td><td>AI coding tools wrote the code from my requirements and feedback. I did not write it all myself</td></tr>
+        <tr><td><strong>Testing</strong></td><td>I went through each version as a borrower would, and ranked what to fix. The automated tests were written with AI help</td></tr>
+      </tbody>
+    </table></div>
+  </section>
 
   <section id="problem">
     <h2>Problem</h2>
