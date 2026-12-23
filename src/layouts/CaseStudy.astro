@@ -54,14 +54,10 @@ const hasBrief = Astro.slots.has('brief');
       </figure>
     )}
     <div class="wrap cs-body">
-      <details class="toc-m">
+      <details class="toc">
         <summary>On this page</summary>
         <ol>{toc.map((t) => <>{t.group && <li class="grp">{t.group}</li>}<li><a href={`#${t.id}`}>{t.label}</a></li></>)}</ol>
       </details>
-      <nav class="toc" aria-label="On this page">
-        <p>On this page</p>
-        <ol>{toc.map((t) => <>{t.group && <li class="grp">{t.group}</li>}<li><a href={`#${t.id}`}>{t.label}</a></li></>)}</ol>
-      </nav>
       <div class="content">
         <slot />
       </div>
@@ -81,7 +77,6 @@ const hasBrief = Astro.slots.has('brief');
   .cs-head .lede { font-size: var(--step-1); line-height: 1.5; color: var(--ink-2); max-width: 36em; margin: 26px 0 0; }
   .cs-live { margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 12px; }
   .cs-status { margin: 22px 0 -8px; }
-  .toc-m { display: none; }
   .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 40px 0 0; padding-top: 18px; border-top: 1px solid var(--ink); }
   .facts dt { font-size: 13px; color: var(--mute); margin-bottom: 4px; }
   .facts dd { margin: 0; font-size: 15px; }
@@ -91,10 +86,9 @@ const hasBrief = Astro.slots.has('brief');
   .split .facts { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .brief p { max-width: 40em; color: var(--ink-2); }
   .brief p:last-child { margin-bottom: 0; }
-  .toc .grp, .toc-m .grp { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  .toc .grp { font-size: 12.5px; font-weight: 600; color: var(--ink); }
   .toc .grp { padding: 12px 0 3px 14px; }
   .toc .grp:first-child { padding-top: 0; }
-  .toc-m .grp { padding-top: 10px; break-after: avoid; }
   .fold { margin: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .fold > summary { cursor: pointer; padding: 13px 0; font-weight: 500; font-size: 15.5px; color: var(--ink); }
   .fold > summary:hover { color: var(--accent); }
@@ -104,7 +98,8 @@ const hasBrief = Astro.slots.has('brief');
 
   .cs-body { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); margin-top: clamp(48px, 7vw, 96px); }
   .toc { position: sticky; top: 92px; align-self: start; font-size: 14px; }
-  .toc p { color: var(--mute); margin: 0 0 10px; }
+  .toc summary { color: var(--mute); margin: 0 0 10px; cursor: pointer; width: fit-content; list-style: none; }
+  .toc summary::-webkit-details-marker { display: none; }
   .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
   .toc a { display: block; padding: 5px 0 5px 14px; color: var(--mute); text-decoration: none; margin-left: -1px; border-left: 1px solid transparent; }
   .toc a:hover { color: var(--ink); }
@@ -144,16 +139,19 @@ const hasBrief = Astro.slots.has('brief');
   @media (max-width: 760px) { .split { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 960px) {
     .cs-body { grid-template-columns: minmax(0, 1fr); }
-    .toc { display: none; }
-    .toc-m { display: block; position: sticky; top: 68px; z-index: 5; background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: -24px calc(-1 * var(--gutter)) 24px; padding: 0 var(--gutter); }
-    .toc-m summary { cursor: pointer; padding: 12px 0; font-size: 15px; font-weight: 500; color: var(--ink); }
-    .toc-m ol { list-style: none; margin: 0; padding: 0 0 12px; columns: 2; column-gap: 20px; font-size: 15px; }
-    .toc-m a { display: block; padding: 6px 0; color: var(--ink); text-decoration: none; }
+    /* Clear both sticky bars: the header and the contents list. */
+    .content > section { scroll-margin-top: 136px; }
+    .toc { top: 68px; z-index: 5; background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: -24px calc(-1 * var(--gutter)) 24px; padding: 0 var(--gutter); }
+    .toc summary { width: auto; margin: 0; padding: 12px 0; font-size: 15px; font-weight: 500; color: var(--ink); list-style: revert; }
+    .toc summary::-webkit-details-marker { display: revert; }
+    .toc ol { border: 0; padding: 0 0 12px; columns: 2; column-gap: 20px; font-size: 15px; }
+    .toc .grp { padding: 10px 0 0; break-after: avoid; }
+    .toc a { padding: 6px 0; margin: 0; border: 0; color: var(--ink); }
     .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .pairs div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   }
   @media print {
-    .site-head, .toc, .toc-m, .pager, .cs-live, footer, .textver summary { display: none !important; }
+    .site-head, .toc, .pager, .cs-live, footer, .textver summary { display: none !important; }
     .textver[open] ol, .textver ol { display: block; }
     body { background: #fff; font-size: 11pt; }
     .cs-body { display: block; margin-top: 16px; }
@@ -187,7 +185,12 @@ const hasBrief = Astro.slots.has('brief');
     }
   }, { rootMargin: '-30% 0px -65% 0px' });
   links.forEach((a) => { const el = document.querySelector(a.getAttribute('href')!); if (el) io.observe(el); });
-  // The phone table of contents closes after a jump, so it does not cover the section.
-  const tocm = document.querySelector<HTMLDetailsElement>('.toc-m');
-  tocm?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { tocm.open = false; }));
+  // On small screens the contents list closes after a jump, so it does not cover the section.
+  // One contents list: open beside the text on wide screens, a closed bar on small ones.
+  const toc = document.querySelector<HTMLDetailsElement>('.toc');
+  const wide = matchMedia('(min-width: 961px)');
+  const fit = () => { if (toc) toc.open = wide.matches; };
+  fit();
+  wide.addEventListener('change', fit);
+  links.forEach((a) => a.addEventListener('click', () => { if (toc && !wide.matches) toc.open = false; }));
 </script>
