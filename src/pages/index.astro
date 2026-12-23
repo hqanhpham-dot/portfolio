@@ -23,10 +23,10 @@ const test = trace.find((t) => t[2] === 'BR-01')!;
 ---
 <Base>
   <section class="hero wrap">
-    <h1>I’m Quỳnh Anh, a Business Analyst in payments, finance operations and CRM.</h1>
+    <h1>I’m Quỳnh Anh, a Business Analyst working across payments, finance operations and digital products.</h1>
     <div class="hero-text">
       <p>At SmartOSC I write requirements for a payment SaaS platform and an AI agent. I also work with ATNS InfoTech as a contractor, after a year there in finance and product work. Before SmartOSC I was on a bank’s Salesforce rollout at PwC Vietnam.</p>
-      <p>I am finishing a degree in International Economics at Foreign Trade University in Hanoi. In my own time I design small fintech products, and two have demos you can try.</p>
+      <p>I am finishing a degree in International Economics at Foreign Trade University in Hanoi. In my own time I design and build products: <a href="#p-kip">two fintech demos</a> and <a href="/work/office-survival/">a browser game</a>, all open to try.</p>
       <div class="cta">
         <a class="btn" href={profile.cv} target="_blank" rel="noopener">View CV<span class="sr"> (PDF, opens in a new tab)</span></a>
         <a class="btn line" href="#work">See projects</a>
@@ -84,6 +84,7 @@ const test = trace.find((t) => t[2] === 'BR-01')!;
 
   <section class="block wrap" id="work">
     <h2 class="h-sec">Projects</h2>
+    <p class="p-intro">The first is company work. The others are my own, and I used AI coding tools to build the game, Kip and Floaty.</p>
 
     <article class="p-ifp">
       <div class="p-text">
@@ -100,7 +101,21 @@ const test = trace.find((t) => t[2] === 'BR-01')!;
       </table>
     </article>
 
-    <article class="p-kip">
+    <article class="p-game">
+      <div class="p-text">
+        <p class="status">Personal project, playable in the browser</p>
+        <h3><a href="/work/office-survival/">9 to 5: Office Survival</a></h3>
+        <p>A comedy game about surviving your first day in an office. I made it on my own, from the concept and script to the game systems, testing and release.</p>
+        <p>It has eight chapters, four mini-games and 12 endings. A choice can come back later: share a rumour at lunch and your manager hears it, then HR does.</p>
+        <p class="links"><a class="btn" href="https://nine-to-five-office-survival.vercel.app/" target="_blank" rel="noopener">Play 9 to 5<span class="sr"> (opens in a new tab)</span></a><a href="/work/office-survival/">How it works</a><a href="https://github.com/hqanhpham-dot/9_to_5" target="_blank" rel="noopener">Code<span class="sr"> for 9 to 5 on GitHub (opens in a new tab)</span></a></p>
+      </div>
+      <figure>
+        <img src="/img/g-rumour.webp" alt="Lunch break in 9 to 5: Rosa shares a rumour and the player chooses to keep it or tell Theo. The clock and four stats sit at the top" width="1600" height="1000" loading="lazy" decoding="async" />
+        <figcaption>1:00 PM, lunch. Keep the rumour or pass it on. Both are remembered.</figcaption>
+      </figure>
+    </article>
+
+    <article class="p-kip" id="p-kip">
       <figure>
         <div class="screen"><img src="/img/kip-queue.webp" alt="Kip’s bank console: a list of scam reports, each with its next action, waiting time, amount and missing details" width="1600" height="1125" loading="lazy" decoding="async" /></div>
         <figcaption>The bank’s side of Kip. Cases are grouped by who has to act next. The banks and the data are simulated.</figcaption>
@@ -112,7 +127,7 @@ const test = trace.find((t) => t[2] === 'BR-01')!;
       </div>
       <div class="p-text second">
         <p>I first planned it for e-wallets. Then I read the Vietnam Banks Association’s process, which starts with the victim’s own bank, and rebuilt the idea around that bank.</p>
-        <p>I worked on the research, business rules, scope, user flows and testing. The code was written with AI coding tools.</p>
+        <p>I worked on the research, business rules, scope, user flows and testing.</p>
         <p class="links"><a class="btn" href="https://kip-navy.vercel.app" target="_blank" rel="noopener">Open the Kip demo<span class="sr"> (opens in a new tab)</span></a><a href="/work/kip/">Read the Kip case study</a><a href="https://github.com/hqanhpham-dot/kip" target="_blank" rel="noopener">Code<span class="sr"> for Kip on GitHub (opens in a new tab)</span></a></p>
       </div>
     </article>
@@ -123,7 +138,7 @@ const test = trace.find((t) => t[2] === 'BR-01')!;
         <h3><a href="/work/floaty/">Floaty</a></h3>
         <p>Many home loans in Vietnam start with a low promotional rate. In the sample loan here, the payment goes from ₫12.9M to ₫19.4M a month when that rate ends. Floaty shows borrowers the new number before it arrives.</p>
         <p>AI only reads the loan contract, and the user confirms each value it finds. Ordinary code does the maths, so the same loan always gives the same answer. Six loan cases match a separate calculation. That checks the maths, not whether the app works for real borrowers.</p>
-        <p>I set the requirements, the scope and the limits on AI, and tested each version. The code was written with AI coding tools.</p>
+        <p>I set the requirements, the scope and the limits on AI, and tested each version.</p>
         <p class="links"><a class="btn" href="https://floaty-ibow.vercel.app/#/mau" target="_blank" rel="noopener">Open Floaty with sample data<span class="sr"> (opens in a new tab)</span></a><a href="/work/floaty/">Read the Floaty case study</a><a href="https://github.com/hqanhpham-dot/floaty" target="_blank" rel="noopener">Code<span class="sr"> for Floaty on GitHub (opens in a new tab)</span></a></p>
       </div>
       <figure>
@@ -133,6 +148,19 @@ const test = trace.find((t) => t[2] === 'BR-01')!;
         </div>
         <figcaption>One sample loan, and what happens to it at two different rates.</figcaption>
       </figure>
+    </article>
+
+    <article class="p-reset">
+      <figure>
+        <img src="/img/rr-experiment.svg" alt="Paired bars from the simulated pilot. Late payments fall from 3.66% to 2.57% with the warning, while refinancing to another bank rises from 6.97% to 9.29%" width="520" height="354" loading="lazy" decoding="async" />
+      </figure>
+      <div class="p-text">
+        <p class="status">Personal project, SQL analysis on synthetic data</p>
+        <h3><a href="/work/reset-readiness/">Reset readiness</a></h3>
+        <p>Floaty’s question from the bank’s side: is it worth warning borrowers before their promotional rate ends? I answered it with ten SQL queries on 40,000 synthetic home loans.</p>
+        <p>In the simulated pilot, the warning cut late payments but also sent more customers to other banks. On my cost assumptions it loses money, so I recommended testing it together with a retention offer.</p>
+        <p class="links"><a href="/work/reset-readiness/">Read the analysis</a><a href="https://github.com/hqanhpham-dot/floaty/tree/main/analytics" target="_blank" rel="noopener">SQL and data<span class="sr"> for Reset readiness on GitHub (opens in a new tab)</span></a></p>
+      </div>
     </article>
   </section>
 
@@ -185,8 +213,8 @@ const test = trace.find((t) => t[2] === 'BR-01')!;
     <h2 class="h-sec">About</h2>
     <div class="about">
       <div class="about-text">
-        <p>I came to business analysis through finance. At ATNS I helped close the books every month, and a lot of that week was typing, matching and checking. When the company set out to build a platform for that work, I was one of its users and also wrote its requirements.</p>
-        <p>Business analysis is the work I want to keep getting better at. I also have a long-term interest in product management, and Kip and Floaty are where I practise making product decisions.</p>
+        <p>I study International Economics and came to business analysis through finance. At ATNS I helped close the books every month, and a lot of that week was typing, matching and checking. When the company set out to build a platform for that work, I was one of its users and also wrote its requirements. That kind of work is what I do now at SmartOSC, for payments.</p>
+        <p>Kip, Floaty and 9 to 5 are where I make the product decisions myself: who it is for, what to leave out, and what to fix first. Business analysis is the work I want to keep getting better at, and I have a long-term interest in product management.</p>
         {posts.length > 0 && <p>I keep a small <a href="/journal/">journal</a>. The latest entry is {posts.slice(0, 1).map((p) => <a href={`/journal/${p.id}/`}>{p.data.title}</a>)}.</p>}
       </div>
       <dl class="cv-facts">
@@ -201,7 +229,7 @@ const test = trace.find((t) => t[2] === 'BR-01')!;
   <section class="block wrap contact" id="contact">
     <h2 class="h-sec">Contact</h2>
     <div>
-      <p>I am looking for Business Analyst, Product Analyst, Associate Product Manager and technology consulting roles, and for graduate programmes in banking and technology. {profile.based}</p>
+      <p>I am looking for Business Analyst, Product Analyst, Product Operations, Associate Product Manager and technology consulting roles in finance, technology and games. I am also applying to graduate programmes in banking and technology. {profile.based}</p>
       <p class="mail"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
       <p class="links">
         <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a>
@@ -272,7 +300,14 @@ const test = trace.find((t) => t[2] === 'BR-01')!;
   .p-ifp tbody tr + tr > * { border-top: 1px solid var(--line); }
   .p-ifp tbody tr:last-child td:last-child { color: var(--accent); font-weight: 500; }
 
-  .p-kip { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 26px clamp(32px, 5vw, 72px); }
+  .p-intro { max-width: 42em; margin: 14px 0 0; }
+  .p-game { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px clamp(32px, 5vw, 72px); align-items: center; }
+  .p-game img { width: 100%; border: 1px solid var(--line-2); }
+
+  .p-reset { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px clamp(32px, 5vw, 72px); align-items: center; }
+  .p-reset img { width: 100%; border: 1px solid var(--line); }
+
+  .p-kip { scroll-margin-top: 84px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 26px clamp(32px, 5vw, 72px); }
   .p-kip figure { grid-column: 1 / -1; }
   .screen { border: 1px solid var(--line-2); overflow: hidden; aspect-ratio: 1600 / 1000; }
   .screen img { width: 100%; }
@@ -323,11 +358,11 @@ const test = trace.find((t) => t[2] === 'BR-01')!;
     .trace li + li::before { right: auto; left: 30px; top: -23px; width: 1px; height: 23px; }
     .older { grid-template-columns: minmax(0, 1fr); }
     .old { grid-column: 1; margin-bottom: 8px; }
-    .p-ifp, .about, .contact { grid-template-columns: minmax(0, 1fr); }
+    .p-ifp, .p-game, .about, .contact { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 720px) {
     .wrap { --hang: 0; }
-    .outcomes, .more, .contact, .tl > li, .sides, .p-kip, .p-floaty { grid-template-columns: minmax(0, 1fr); }
+    .outcomes, .more, .contact, .tl > li, .sides, .p-kip, .p-floaty, .p-reset { grid-template-columns: minmax(0, 1fr); }
     .outcomes h2, .more h2 { margin-bottom: 16px; }
     .outcomes li { padding-bottom: 20px; }
     .caveat { grid-column: 1; }
@@ -338,6 +373,7 @@ const test = trace.find((t) => t[2] === 'BR-01')!;
     /* A phone shows the case list at a readable size instead of the whole screen, tiny. */
     .screen { aspect-ratio: 1 / 1; }
     .screen img { width: 215%; max-width: none; margin-left: -40%; }
+    .p-game img { aspect-ratio: 1 / 1; object-fit: cover; }
     .cta .btn { padding: 0 15px; }
   }
 </style>

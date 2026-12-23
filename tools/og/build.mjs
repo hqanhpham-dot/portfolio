@@ -5,14 +5,14 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const cards = {
-  'og.png': ['Payments, finance operations and CRM', 'Experience, projects and BA documents'],
+  'og.png': ['Payments, finance operations and digital products', 'Experience, projects and BA documents'],
   'og/payment-requirements.png': ['Payment platform: asking about the exceptions first', 'Requirements work at SmartOSC'],
   'og/ba-documentation.png': ['BRD, user stories, use case and traceability', 'BA documentation samples'],
   'og/intelligent-finance-platform.png': ['Month-end close, from about a week to 2-3 hours', 'Intelligent Finance Platform, ATNS InfoTech'],
   'og/kip.png': ['Kip: a clear next step after a scam transfer', 'Personal project, working demo with simulated banks'],
   'og/floaty.png': ['Floaty: see your loan payment after the promo rate ends', 'Personal project, public working app'],
   'og/reset-readiness.png': ['Who may struggle when promotional loan rates end?', 'Reset readiness, SQL on synthetic data'],
-  'og/office-survival.png': ['9 to 5: Office Survival', 'A playable browser game, side project'],
+  'og/office-survival.png': ['9 to 5: Office Survival', 'A browser game: 8 chapters, 12 endings'],
   'og/shotlist.png': ['Shotlist: plan the ad before you generate the video', 'Prototype, side project'],
 };
 
