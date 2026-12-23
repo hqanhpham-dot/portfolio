@@ -1,5 +1,5 @@
 ---
-title: I spent a day building a scam checker, then dropped it
+title: I thought I had a good idea
 description: I started building a scam-message checker. Then I read what a large e-wallet already does to warn people, and it led me to a different question.
 date: 2026-12-06
 tags: [product, fintech, research]
