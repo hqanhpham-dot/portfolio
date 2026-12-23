@@ -55,7 +55,7 @@ export const jobs: Job[] = [
     end: 'Now',
     text: [
       'I work on requirements for a client’s payment SaaS platform, built on Azure. It covers payment monitoring, transaction classification, reconciliation, exception handling and alerts.',
-      'I support the client workshops and write the BRD, SRS, user stories, use cases and diagrams, which senior colleagues review. In the workshops I asked what should happen when a payment fails, who should be alerted, and how to handle records that do not match. The exception scenarios in the requirements came out of those questions.',
+      'I support the client workshops and write the BRD, SRS, user stories, use cases and diagrams, which senior colleagues review. In the workshops I asked about failed payments, alerts and records that do not match.',
       'I also gather requirements for an AI conversational agent for a public-sector client, and help the solution architects prepare proposals.',
     ],
     link: { href: '/work/payment-requirements/', label: 'The payment questions, and why I asked them' },
@@ -79,13 +79,12 @@ export const jobs: Job[] = [
       {
         title: 'Product work',
         items: [
-          'Wrote PRDs and user stories from what slowed the finance team down, and worked on the roadmap with engineering.',
-          'The platform has seven AI agents, for work such as invoice capture, bank reconciliation, expense checks and management reporting. Engineering built them.',
+          'Wrote PRDs and user stories, and worked on the roadmap with engineering, who built the platform and its seven AI agents.',
           'Worked on requirements for a Zoho integration, and supported testing.',
         ],
       },
     ],
-    after: 'As a contractor I now support business development: client discovery, outreach and pitching for two leads in Qatar.',
+    after: 'Since October 2026 I have continued as a contractor alongside my SmartOSC role, supporting client discovery, outreach and pitching for two leads in Qatar.',
     link: { href: '/work/intelligent-finance-platform/', label: 'Case study: the finance platform' },
   },
   {
@@ -132,13 +131,15 @@ export const education = {
   title: 'Bachelor of International Economics',
   where: 'Foreign Trade University, Hanoi',
   when: 'Sep 2023 - Dec 2026 (expected)',
-  note: 'GPA 3.66 / 4.0',
+  note: 'GPA 3.66/4.0',
 };
 
+// Names as confirmed by the owner. Add a link only when there is a real credential page.
 export const certificates = [
-  'DataCamp SQL Associate and Python Developer Associate, 2026',
-  'Business Analysis Foundation, Hai Lua, 2025',
-  'Product Management Essentials, Coursera, 2024',
+  { name: 'SQL Associate', from: 'DataCamp, 2026' },
+  { name: 'Python Developer Associate', from: 'DataCamp, 2026' },
+  { name: 'Business Analysis Foundation', from: 'Hai Lua, 2025' },
+  { name: 'Product Management Essentials', from: 'Coursera, 2024' },
 ];
 
 export type Status = { label: string; tone: 'shipped' | 'demo' | 'proto' };
