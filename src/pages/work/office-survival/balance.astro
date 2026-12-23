@@ -1,7 +1,7 @@
 ---
 import CaseStudy from '../../../layouts/CaseStudy.astro';
 const toc = [
-  { id: 'stats', label: 'What each stat is for' },
+  { id: 'stats', label: 'Why four stats' },
   { id: 'tension', label: 'One question, three prices' },
   { id: 'chaos', label: 'How chaos reaches the ending' },
   { id: 'changes', label: 'What I changed after testing' },
@@ -36,7 +36,7 @@ const changes = [
   title="Balancing 9 to 5"
   seoTitle="Balancing 9 to 5: Office Survival"
   description="How the four stats, the Chaos Engine and the ending rules work together in 9 to 5, and what I changed after testing."
-  lede="The game has four stats, 16 office events and 12 endings. This page explains what each stat is for, how chaos changes a run, and which rules I changed after testing."
+  lede="The game has four stats, 16 office events and 12 endings. This page explains why there are four stats, how chaos changes a run, and which rules I changed after testing."
   facts={[
     { k: 'Game', v: '9 to 5: Office Survival, a personal project' },
     { k: 'Tested with', v: 'A test bot with one strategy per ending, and six informal players' },
@@ -55,8 +55,9 @@ const changes = [
   </Fragment>
 
   <section id="stats">
-    <h2>What each stat is for</h2>
-    <p>Each stat asks the player a different question. Can you keep going? Are you doing the work? Do people like you? How strange is this day getting?</p>
+    <h2>Why four stats</h2>
+    <p>I wanted the game to have the different pressures people balance at work, so each stat stands for one of them and moves with the player’s decisions. Four felt like enough to create real trade-offs without being hard to keep track of.</p>
+    <p>The aim was for decisions to have consequences. I didn’t want one answer to always be the best, or the game to be about pushing every number as high as it goes.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Stat</th><th>Starts at</th><th>What moves it</th><th>What it does</th></tr></thead>
       <tbody>{stats.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>)}</tbody>
@@ -66,7 +67,7 @@ const changes = [
 
   <section id="tension">
     <h2>One question, three prices</h2>
-    <p>Four stats are only useful if they pull against each other. In one version of the 2 PM emergency, Derek has a “real quick” request and still wants his four o’clock report. You have three answers:</p>
+    <p>Here is one of those trade-offs. In one version of the 2 PM emergency, Derek has a “real quick” request and still wants his four o’clock report. You have three answers:</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Answer</th><th>Energy</th><th>Performance</th><th>Reputation</th><th>Chaos</th><th>Time</th></tr></thead>
       <tbody>{answers.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
