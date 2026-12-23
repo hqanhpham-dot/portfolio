@@ -61,7 +61,7 @@ export const jobs: Job[] = [
     end: 'Now',
     summary: 'Product Owner of an internal AI finance platform, after a year as the controller who used it.',
     key: [
-      'Ran the month-end close as a junior controller, and turned what slowed the finance team down into PRDs, user stories and a roadmap for an internal platform with 7 AI agents. Engineering builds it.',
+      'Worked on the month-end close as a junior controller, and turned what slowed the finance team down into PRDs, user stories and a roadmap for an internal platform with 7 AI agents. Engineering builds it.',
       'With the platform and the engineering team, helped cut the close from about a week to 2-3 hours. A person still reviews every close.',
       'Worked out which questions the monthly management reports had to answer, then rebuilt them in Power BI. Preparation went from about a day to 2 hours.',
     ],
