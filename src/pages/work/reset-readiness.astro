@@ -121,11 +121,7 @@ from ranked order by priority;`;
   <section id="value">
     <h2>5. Is it worth it?</h2>
     <p>I assumed 25 million ₫ of cost for each loan that reaches 30 days late and 18 million ₫ of lost margin for each customer who leaves. Both are placeholders for finance to replace.</p>
-    <div class="figures">
-      <div><b>274m ₫</b><span>saved in collections per 1,000 warned customers</span></div>
-      <div><b>419m ₫</b><span>lost through customers who leave, per 1,000</span></div>
-      <div><b>11.7m ₫</b><span>the cost of a lost customer at which the warning breaks even</span></div>
-    </div>
+    <p>For every 1,000 customers warned, the bank would save about 274 million ₫ in collections and lose about 419 million ₫ through customers who leave. The warning breaks even only if a lost customer costs less than 11.7 million ₫.</p>
     <p>On these assumptions, warning everyone loses about 147 million ₫ per 1,000 customers. Splitting by payment jump did not change the answer: the warning cut late payments most in the high-jump group, but exits rose there too. The break-even figure tells finance which number matters most.</p>
   </section>
 
@@ -168,8 +164,8 @@ from ranked order by priority;`;
 
 <style>
   .chart { margin: 24px 0; }
-  .chart img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+  .chart img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
   .chart.narrow img { max-width: 560px; }
-  .sql { overflow-x: auto; background: var(--paper, #f6f2ec); border: 1px solid var(--line); border-radius: 4px; padding: 16px 18px; font-size: 13.5px; line-height: 1.5; }
+  .sql { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; font-size: 13.5px; line-height: 1.5; }
   .sql code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 </style>

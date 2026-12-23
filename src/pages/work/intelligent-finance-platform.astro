@@ -40,21 +40,15 @@ const decisions = [
   toc={toc}
   status={{ label: 'In use internally', tone: 'shipped' }}
   ogImage="/og/intelligent-finance-platform.png"
-  summary={{
-    problem: 'Closing the month took about a week of typing, matching and checking, so managers read last month’s numbers late.',
-    part: 'I wrote the PRDs and user stories, worked on the roadmap with engineering, and supported testing. Engineering built the platform.',
-    decision: 'Keep a person’s review before the P&L, instead of aiming for full automation.',
-    evidence: 'Close: about a week to 2-3 hours. Management reports: about a day to 2 hours. Both are estimates of working time.',
-    limits: 'I cannot show screens or data. The faster close is the result of the platform and the whole team, not of me alone.',
-  }}
 >
+  <Fragment slot="brief">
+    <p>I was one of the platform’s users as well as the person writing its requirements. My product work was the PRDs, the user stories, the roadmap with engineering and support for testing. Engineering built the platform.</p>
+    <p>The close now takes 2-3 hours, review included. That comes from the platform and the whole team, not from me alone. Separately, I rebuilt the management reports, and preparing them went from about a day to two hours. All of these times are working estimates, not audited figures.</p>
+    <p>I cannot show screens or company data, so the diagrams here are simplified.</p>
+  </Fragment>
   <section id="context">
     <h2>Problem and users</h2>
     <p>ATNS InfoTech is a technology services company with a small finance team. I joined in October 2025 as a junior controller, and the month-end close and management reporting were part of my job.</p>
-    <div class="week" role="img" aria-label="Before: close took five working days. Now: two to three hours of one day.">
-      <div class="wk-row"><span>Before</span><i class="full">Mon</i><i class="full">Tue</i><i class="full">Wed</i><i class="full">Thu</i><i class="full">Fri</i></div>
-      <div class="wk-row"><span>Now</span><i class="part">2-3 h</i><i></i><i></i><i></i><i></i></div>
-    </div>
     <p>Three parts took most of the week:</p>
     <ul>
       <li><strong>Invoices</strong> were keyed in and matched by hand.</li>
@@ -134,12 +128,11 @@ const decisions = [
 
   <section id="results">
     <h2>Results</h2>
-    <div class="figures">
-      <div><b>2-3 hours</b><span>for the month-end close, down from about a week, review included</span></div>
-      <div><b>2 hours</b><span>to prepare the management reports, down from about a day</span></div>
-      <div><b>Every close</b><span>is still reviewed by a person before the P&amp;L</span></div>
-    </div>
-    <p class="note">The times are estimates from doing the work each month, not a formal time study. The two time savings are separate: the faster close comes from the platform and the whole team, the faster reports from the Power BI redesign.</p>
+    <ul>
+      <li><strong>Month-end close:</strong> from about a week to 2-3 hours, review included. This comes from the platform and the whole team.</li>
+      <li><strong>Management reports:</strong> from about a day to two hours. This comes from the Power BI redesign, not from the platform.</li>
+    </ul>
+    <p>Both are estimates from doing the work each month. Nobody ran a formal time study, and the figures have not been audited. The AI does not close the books by itself: a person checks every close before the P&amp;L.</p>
   </section>
 
   <section id="lessons">
@@ -152,11 +145,3 @@ const decisions = [
   </section>
 </CaseStudy>
 
-<style>
-  .week { background: var(--navy); color: #dfe5ee; padding: clamp(20px, 3vw, 32px); border-radius: 4px; margin: 24px 0; }
-  .wk-row { display: grid; grid-template-columns: 62px repeat(5, minmax(0, 1fr)); gap: 6px; align-items: center; font-size: 13px; }
-  .wk-row + .wk-row { margin-top: 10px; }
-  .wk-row i { height: 52px; border-radius: 3px; background: rgba(255, 255, 255, .1); font-style: normal; font-size: 12px; padding: 6px 8px; display: flex; align-items: flex-end; }
-  .wk-row i.full { background: #e9e4d8; color: var(--navy); }
-  .wk-row i.part { background: linear-gradient(90deg, var(--burgundy) 0 12%, rgba(255, 255, 255, .1) 12%); padding-left: 18%; }
-</style>

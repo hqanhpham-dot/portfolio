@@ -24,12 +24,13 @@ public/                  files served as-is
   og.png, og/            social preview images, one per page
   favicon.*, robots.txt, _headers, _redirects
 src/
-  data/site.ts           profile, experience, skills, education, projects, BA skills and method
+  data/site.ts           profile, outcomes, experience, skills, education, additional projects, BA skills and method
+  data/ba.ts             the BA sample documents (user stories, business rules, traceability), used by two pages
   content/journal/       journal entries, one Markdown file each
   components/            Header, Footer, Showcase (screenshots in device frames),
                          Flow (process, BPMN and data-flow diagrams as inline SVG, each with a text version)
   layouts/               Base (every page) and CaseStudy
-  pages/                 index, ba-documentation, work/*, journal/*, 404
+  pages/                 index (the three main projects are written here), ba-documentation, work/*, journal/*, 404
   styles/global.css      colours, type scale, shared styles
 tools/
   og/og.html, build.mjs  template and text of the social preview images

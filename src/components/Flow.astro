@@ -90,35 +90,35 @@ const drawn = edges.map((e) => ({ e, ...route(e) }));
 const uid = `f${Math.abs([...title].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)).toString(36)}`;
 ---
 <figure class="flow-fig">
-  {label && <p class="flow-label"><span class="status-chip">{label}</span></p>}
+  {label && <p class="flow-label status">{label}</p>}
   <div class="flow-scroll" tabindex="0" role="region" aria-label={`Diagram: ${title}. A text version follows.`}>
     <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-labelledby={`${uid}-t`} class={W > 860 ? 'wide' : 'narrow'}>
       <title id={`${uid}-t`}>{title}</title>
       <defs>
         <marker id={`${uid}-a`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="#3a3c41" />
+          <path d="M0,0 L10,5 L0,10 z" fill="#42463d" />
         </marker>
       </defs>
       {!V && lanes.map((l, i) => (
         <g>
-          <rect x="0" y={i * rowH} width={W} height={rowH} fill={i % 2 ? '#f6f3ec' : '#fbf9f4'} />
-          <line x1="0" x2={W} y1={i * rowH} y2={i * rowH} stroke="#e2ddd2" />
+          <rect x="0" y={i * rowH} width={W} height={rowH} fill={i % 2 ? '#f6f5f0' : '#fbfaf7'} />
+          <line x1="0" x2={W} y1={i * rowH} y2={i * rowH} stroke="#d9d9d0" />
           <text x="12" y={i * rowH + rowH / 2} class="lane" dominant-baseline="middle">
             {l.split('|').map((t, j, arr) => <tspan x="12" dy={j === 0 ? `${-(arr.length - 1) * 0.6}em` : '1.2em'}>{t}</tspan>)}
           </text>
         </g>
       ))}
-      {!V && lanes.length > 0 && <line x1={headW} x2={headW} y1="0" y2={H} stroke="#cfc8ba" />}
+      {!V && lanes.length > 0 && <line x1={headW} x2={headW} y1="0" y2={H} stroke="#c3c4b9" />}
       {V && lanes.map((l, i) => (
         <g>
-          <rect x={pad + i * colW} y="0" width={colW} height={H} fill={i % 2 ? '#f6f3ec' : '#fbf9f4'} />
-          <line x1={pad + i * colW} x2={pad + i * colW} y1="0" y2={H} stroke="#e2ddd2" />
+          <rect x={pad + i * colW} y="0" width={colW} height={H} fill={i % 2 ? '#f6f5f0' : '#fbfaf7'} />
+          <line x1={pad + i * colW} x2={pad + i * colW} y1="0" y2={H} stroke="#d9d9d0" />
           <text x={pad + i * colW + colW / 2} y="24" class="lane" text-anchor="middle">{l}</text>
         </g>
       ))}
-      {V && lanes.length > 0 && <line x1={pad} x2={pad + laneCount * colW} y1={headH} y2={headH} stroke="#cfc8ba" />}
+      {V && lanes.length > 0 && <line x1={pad} x2={pad + laneCount * colW} y1={headH} y2={headH} stroke="#c3c4b9" />}
       {drawn.map((r) => (
-        <path d={r.d} fill="none" stroke="#3a3c41" stroke-width="1.3" stroke-dasharray={r.e.dashed ? '4 4' : undefined} marker-end={`url(#${uid}-a)`} />
+        <path d={r.d} fill="none" stroke="#42463d" stroke-width="1.3" stroke-dasharray={r.e.dashed ? '4 4' : undefined} marker-end={`url(#${uid}-a)`} />
       ))}
       {nodes.map((n) => {
         const p = pos.get(n.id)!;
@@ -158,32 +158,32 @@ const uid = `f${Math.abs([...title].reduce((h, c) => (h * 31 + c.charCodeAt(0)) 
 <style is:global>
   .flow-fig { margin: 28px 0 32px; }
   .flow-label { margin: 0 0 10px; }
-  .flow-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); }
+  .flow-scroll { overflow-x: auto; border: 1px solid var(--line); background: var(--paper); }
   .flow-scroll svg { width: 100%; height: auto; font-family: var(--sans); }
   .flow-scroll svg.narrow { min-width: 600px; }
   .flow-scroll svg.wide { min-width: 700px; }
-  .flow-scroll .lane { font-size: 12.5px; font-weight: 600; fill: #3a3c41; }
-  .flow-scroll .node rect { fill: #fff; stroke: #3a3c41; stroke-width: 1.2; }
-  .flow-scroll .node text { font-size: 12.5px; fill: #1f2023; }
-  .flow-scroll .node.ai rect { fill: #e5e9f0; stroke: #263a59; stroke-width: 1.6; }
-  .flow-scroll .node.human rect { fill: #f3e6e8; stroke: #7b2335; stroke-width: 1.6; }
-  .flow-scroll .node.event rect { fill: #fbf9f4; }
-  .flow-scroll .node.ext rect { fill: #f6f3ec; stroke-dasharray: 5 4; }
-  .flow-scroll .node.data rect { fill: #fbf9f4; stroke: #6b6862; }
-  .flow-scroll .elabel { font-size: 11.5px; fill: #3a3c41; paint-order: stroke; stroke: #fbf9f4; stroke-width: 4px; stroke-linejoin: round; }
+  .flow-scroll .lane { font-size: 12.5px; font-weight: 600; fill: #42463d; }
+  .flow-scroll .node rect { fill: #fff; stroke: #42463d; stroke-width: 1.2; }
+  .flow-scroll .node text { font-size: 12.5px; fill: #242720; }
+  .flow-scroll .node.ai rect { fill: #ecede7; stroke: #242720; stroke-width: 1.6; }
+  .flow-scroll .node.human rect { fill: #f0e6e2; stroke: #8b514b; stroke-width: 1.6; }
+  .flow-scroll .node.event rect { fill: #fbfaf7; }
+  .flow-scroll .node.ext rect { fill: #f6f5f0; stroke-dasharray: 5 4; }
+  .flow-scroll .node.data rect { fill: #fbfaf7; stroke: #666961; }
+  .flow-scroll .elabel { font-size: 11.5px; fill: #42463d; paint-order: stroke; stroke: #fbfaf7; stroke-width: 4px; stroke-linejoin: round; }
   .flow-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0; margin: 10px 0 0; font-size: 13px; color: var(--mute); }
   .flow-legend li { display: flex; align-items: center; gap: 6px; margin: 0; }
-  .flow-legend i { width: 18px; height: 12px; border: 1.2px solid #3a3c41; border-radius: 2px; background: #fff; }
-  .flow-legend .k-ai { background: #e5e9f0; border-color: #263a59; }
-  .flow-legend .k-human { background: #f3e6e8; border-color: #7b2335; }
-  .flow-legend .k-ext { border-style: dashed; background: #f6f3ec; }
-  .flow-legend .k-data { border-color: #6b6862; background: #fbf9f4; }
+  .flow-legend i { width: 18px; height: 12px; border: 1.2px solid #42463d; border-radius: 2px; background: #fff; }
+  .flow-legend .k-ai { background: #ecede7; border-color: #242720; }
+  .flow-legend .k-human { background: #f0e6e2; border-color: #8b514b; }
+  .flow-legend .k-ext { border-style: dashed; background: #f6f5f0; }
+  .flow-legend .k-data { border-color: #666961; background: #fbfaf7; }
   .flow-hint { display: none; font-size: 13px; color: var(--mute); margin: 8px 0 0; }
   @media (max-width: 760px) { .flow-hint { display: block; } }
   .flow-fig figcaption { font-size: 14px; color: var(--mute); margin-top: 10px; max-width: 46em; }
-  .flow-src { color: var(--faint); }
+  .flow-src { color: var(--mute); }
   .textver { margin-top: 8px; font-size: 14.5px; }
-  .textver summary { cursor: pointer; color: var(--navy); width: fit-content; }
+  .textver summary { cursor: pointer; color: var(--ink); width: fit-content; }
   .textver ol { margin: 8px 0 0; }
   .textver li { margin: 4px 0; }
 </style>

@@ -79,14 +79,12 @@ const rounds = [
   toc={toc}
   status={{ label: 'Public working app, no tracked users yet', tone: 'demo' }}
   ogImage="/og/floaty.png"
-  summary={{
-    problem: 'Borrowers find it hard to work out what they will pay after a promotional rate ends, because the terms are spread across the contract.',
-    part: 'I wrote the requirements, decided what to leave out and how AI may be used, and reviewed each version. The code was written with AI coding tools.',
-    decision: 'AI only reads the contract and the user confirms each field. All loan maths is ordinary code, so the same input always gives the same answer.',
-    evidence: 'A public app, 196 unit tests, and 6 loan cases checked against a separately written calculation.',
-    limits: 'I have not interviewed borrowers yet, and I do not track usage. AI reads only the built-in sample contracts, to protect real documents.',
-  }}
 >
+  <Fragment slot="brief">
+    <p>I decided early that AI would only read the contract. The user confirms each value, and ordinary code calculates the payments, so the same loan always gives the same answer. Six loan cases match a separately written calculation.</p>
+    <p>I set the requirements and the scope, including what to leave out, and tested each version. The code was written with AI coding tools.</p>
+    <p>I have not interviewed borrowers yet, and usage is not tracked. The public demo reads only its own sample contracts, so nobody uploads a real one.</p>
+  </Fragment>
   <div slot="hero" class="fl-hero">
     <Showcase phone="/img/fl-home.webp" alt="Floaty overview: next payment, payments in the next 30 days and estimated balance" eager />
     <Showcase phone="/img/fl-loan.webp" alt="A sample home loan: the first payment after the promo ends, estimated at ₫19.4M" eager />
@@ -226,11 +224,7 @@ const rounds = [
   <section id="numbers">
     <h2>Calculation accuracy</h2>
     <p>The calculation engine is deterministic and never goes through AI. Interest is balance × annual rate × actual days ÷ 365, rounded to the đồng; annuity payments are recomputed when the rate changes. Every figure is labelled as an estimate, because banks differ in rounding and day count.</p>
-    <div class="figures">
-      <div><b>196</b><span>unit tests on the loan maths, AI checks and wording</span></div>
-      <div><b>6</b><span>cases checked against an independently written reference calculator, plus one bank’s published example</span></div>
-      <div><b>0 ₫</b><span>running cost a month on free tiers</span></div>
-    </div>
+    <p>Three checks stand behind the numbers: 196 unit tests on the loan maths, AI checks and wording; six loan cases compared with a separately written calculator; and one bank’s published example. None of this shows that Floaty works for real borrowers with their own contracts.</p>
     <p>The reference calculator is written separately inside the test file and does not reuse Floaty’s date or loan code. It exists to catch mistakes when someone changes the engine, not to claim that Floaty matches any particular bank’s schedule.</p>
     <details class="fold"><summary>Show the six cases</summary>
     <ol>
@@ -307,9 +301,8 @@ const rounds = [
 
 <style>
   .fl-hero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .fl-hero :global(.solo .phone) { width: 70%; }
   .phones2 { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); gap: 24px; margin: 28px 0; }
   .phones2 figure { margin: 0; }
-  .phones2 img { border: 5px solid var(--ink); border-radius: 22px; }
+  .phones2 img { border: 1px solid var(--line-2); border-radius: 12px; }
   @media (max-width: 760px) { .fl-hero { grid-template-columns: minmax(0, 1fr); } .fl-hero > :nth-child(n+2) { display: none; } }
 </style>

@@ -115,14 +115,12 @@ const reviews = [
   toc={toc}
   status={{ label: 'Working demo, simulated banks', tone: 'demo' }}
   ogImage="/og/kip.png"
-  summary={{
-    problem: 'Scam victims in Vietnam often report late or leave details out, then hear nothing about their case.',
-    part: 'I read the banking association’s process and 13 press cases, wrote the business rules, decided the scope and user flow, and reviewed the result twice. The code was written with AI coding tools.',
-    decision: 'Design for the victim’s own bank, not an e-wallet. The rules say that bank contacts the one that received the money.',
-    evidence: 'A live demo in two languages where a customer and bank staff work on the same case, with public code and tests.',
-    limits: 'No bank is involved, nobody has used it for a real case, and I have not interviewed victims or bank staff yet.',
-  }}
 >
+  <Fragment slot="brief">
+    <p>I read the banking association’s process and 13 scam cases from the press. That reading moved the product. My first idea was built around an e-wallet, but the process starts with the victim’s own bank, so Kip does too.</p>
+    <p>I worked on the business rules, scope, user flows and testing, and reviewed the demo twice. The code was written with AI coding tools.</p>
+    <p>You can use both sides of the demo, in English or Vietnamese. No bank is involved, nobody has used it for a real case, and I have not interviewed victims or bank staff yet.</p>
+  </Fragment>
   <Showcase slot="hero" desktop="/img/kip-queue.webp" phone="/img/kip-case.webp" alt="Kip: the bank console’s queue sorted by who must act, and the customer’s case timeline on a phone" eager />
 
   <section id="contribution">
@@ -143,11 +141,6 @@ const reviews = [
   <section id="context">
     <h2>Context</h2>
     <p>Banks in Vietnam now warn many people <em>before</em> a scam transfer. The State Bank’s shared fraud database, SIMO, had warned customers more than 5.6 million times by September 2026, and more than 1.9 million transfers were stopped or cancelled. Even so, more than 8,000 billion ₫ was lost to online scams in 2025.</p>
-    <div class="figures">
-      <div><b>5.6M+</b><span>SIMO warnings to customers, to 28 Sep 2026</span></div>
-      <div><b>1.9M+</b><span>transfers stopped or cancelled after a warning</span></div>
-      <div><b>8,000 bn ₫+</b><span>still lost to online scams in 2025</span></div>
-    </div>
     <p>Those warnings help before the money leaves. Kip looks at what happens after.</p>
   </section>
 
@@ -191,10 +184,12 @@ const reviews = [
   <section id="stakeholders">
     <h2>Stakeholders</h2>
     <p>Who can help or block a product like Kip. This is my own reading of the rules and press reports. I have not discussed it with a bank.</p>
+    <details class="fold"><summary>Show the seven stakeholders</summary>
     <div class="tablewrap"><table>
       <thead><tr><th>Stakeholder</th><th>What they need</th><th>Influence on adoption</th><th>In the demo</th></tr></thead>
       <tbody>{stakeholders.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>)}</tbody>
     </table></div>
+    </details>
   </section>
 
   <section id="process">
@@ -332,10 +327,12 @@ const reviews = [
     <h2>Permissions and rules</h2>
     <p>Permissions are enforced with row-level security in the database, so hiding a button is never the only protection. Each demo visitor gets their own simulated bank, and tests check that one visitor cannot read another’s data.</p>
     <p>The same rules, written as a BRD excerpt, user stories and a traceability matrix, are in the <a href="/ba-documentation/">BA documentation</a>.</p>
+    <details class="fold"><summary>Show who can do what</summary>
     <div class="tablewrap"><table class="perm">
       <thead><tr><th>Action</th><th>Customer</th><th>Bank staff</th><th>Team lead</th><th>Technical support</th></tr></thead>
       <tbody>{permissions.map((r) => r[2] === '' ? <tr><td><strong>{r[0]}</strong></td><td colspan="4">{r[1]}</td></tr> : <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{r[4]}</td></tr>)}</tbody>
     </table></div>
+    </details>
     <h3>Other business rules</h3>
     <ul>
       <li><strong>No promises.</strong> Phrases such as “has been frozen” or “will be refunded” are rejected in the app and again in the database.</li>
@@ -347,6 +344,8 @@ const reviews = [
 
   <section id="architecture">
     <h2>Architecture</h2>
+    <p>Customer pages and the bank console run on Next.js. Every change of state goes through one database function, which checks the role, the current state and the rule before it writes to the history.</p>
+    <details class="fold"><summary>Show the system diagram</summary>
     <Flow
       dir="v"
       title="Kip system context"
@@ -385,16 +384,17 @@ const reviews = [
       ]}
     />
     <p>Monitoring is light, which is deliberate for a free-tier demo: a health endpoint and the hosting platform’s logs. A production version would need alerting and an agreed data-retention policy with the bank.</p>
+    </details>
   </section>
 
   <section id="quality">
     <h2>Test evidence</h2>
     <p>The acceptance criteria are kept as automated tests, so a later change cannot quietly break them. Every pull request runs lint, type checks, unit tests, database tests, a build, a scan for secret keys in the browser bundle, and end-to-end journeys in a real browser.</p>
-    <div class="figures">
-      <div><b>146</b><span>unit tests: state machine, banned phrases, business days, next steps, KPIs</span></div>
-      <div><b>78</b><span>database tests: access between customers and banks, transitions, append-only history</span></div>
-      <div><b>18</b><span>end-to-end runs (9 journeys at phone and desktop widths, including the Vietnamese interface)</span></div>
-    </div>
+    <ul>
+      <li><strong>146 unit tests</strong> cover the state machine, banned phrases, business days, next steps and KPIs.</li>
+      <li><strong>78 database tests</strong> cover access between customers and banks, transitions and the append-only history.</li>
+      <li><strong>18 end-to-end runs</strong> go through nine journeys at phone and desktop widths, including the Vietnamese interface.</li>
+    </ul>
     <details class="fold"><summary>Show representative tests</summary>
     <ul>
       <li><strong>Access:</strong> customer A cannot read customer B’s case; staff at one bank cannot read another bank’s cases; support sees only the technical log.</li>
@@ -454,6 +454,7 @@ const reviews = [
 
   <section id="demo">
     <h2>How to try it</h2>
+    <details class="fold"><summary>Show the six steps</summary>
     <ol>
       <li>Open <a href="https://kip-navy.vercel.app" target="_blank" rel="noopener">kip-navy.vercel.app</a> and choose “Try the demo in 3 minutes”.</li>
       <li>Look at the emergency page: official bank hotlines with their sources, and a call card with what to say.</li>
@@ -463,6 +464,7 @@ const reviews = [
       <li>Back as the customer, answer “I don’t have this” and watch the next step change.</li>
     </ol>
     <p class="note">Every bank and email in the demo is simulated, and the site is kept out of search engines on purpose. You can reset the demo from its “About” page.</p>
+    </details>
   </section>
 
   <section id="lessons">
@@ -479,6 +481,6 @@ const reviews = [
 <style>
   .phones3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 24px 0; }
   .phones3 figure { margin: 0; }
-  .phones3 img { border: 5px solid var(--ink); border-radius: 22px; aspect-ratio: 560 / 1106; object-fit: cover; object-position: top; }
+  .phones3 img { border: 1px solid var(--line-2); border-radius: 12px; aspect-ratio: 560 / 1106; object-fit: cover; object-position: top; }
   @media (max-width: 760px) { .phones3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>

@@ -1,339 +1,327 @@
 ---
 import Base from '../layouts/Base.astro';
-import Showcase from '../components/Showcase.astro';
-import { profile, jobs, skills, education, awards, work, moreWork, sideProjects, samples } from '../data/site';
+import { profile, outcomes, jobs, earlierJobs, skills, education, certificates, moreWork, sideWork } from '../data/site';
+import { repo, stories, rules, trace } from '../data/ba';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('journal', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 2);
-const main = jobs.filter((j) => j.featured);
-const earlier = jobs.filter((j) => !j.featured);
+
+// The month-end close, step by step. The last row is the one a person keeps.
+const close = [
+  ['Invoices', 'Keyed in by hand', 'Read by the Invoice Capture agent'],
+  ['Bank matching', 'Matched by hand', 'Matched by the Bank Reconciliation agent'],
+  ['Expenses', 'Checked one by one', 'Checked by the Expense Audit agent'],
+  ['P&L', 'Rebuilt every month', 'Produced after the finance team’s review'],
+];
+
+// One requirement from the BA documents, followed from story to test.
+const story = stories.find((s) => s.id === 'US-03')!;
+const rule = rules.find((r) => r[0] === 'BR-06')!;
+const test = trace.find((t) => t[2] === 'BR-06')!;
 ---
 <Base>
   <section class="hero wrap">
+    <h1>I’m Quỳnh Anh, a Business Analyst working on payments, finance operations and CRM.</h1>
     <div class="hero-text">
-      <p class="who"><span class="role-line">{profile.role}</span><span class="field">Payments, finance operations, CRM and AI products</span></p>
-      <h1>I turn complex business needs into clear requirements and better products.</h1>
-      <p class="intro">I am a Business Analyst at SmartOSC, working on a payment SaaS platform and an AI agent. I have also written requirements for a bank’s Salesforce rollout at PwC and for an internal AI finance platform at ATNS. My own two products, Kip and Floaty, are live for you to try.</p>
+      <p>I write requirements for a payment SaaS platform and an AI agent at SmartOSC. Before that I worked in finance at ATNS InfoTech, where I also took on product work, and on a bank’s Salesforce rollout at PwC Vietnam.</p>
+      <p>I am finishing a degree in International Economics at Foreign Trade University in Hanoi. In my own time I design small fintech products, and two of them are live.</p>
       <div class="cta">
         <a class="btn" href={profile.cv} target="_blank" rel="noopener">View CV<span class="sr"> (PDF, opens in a new tab)</span></a>
         <a class="btn line" href="#work">See projects</a>
         <a class="btn line" href="#contact">Contact</a>
       </div>
     </div>
-    <dl class="glance" aria-label="At a glance">
-      <div><dt>Now</dt><dd>Business Analyst, SmartOSC</dd></div>
-      <div><dt>Also</dt><dd>Business Development and Product Owner, ATNS InfoTech (contractor)</dd></div>
-      <div><dt>Before</dt><dd>Salesforce Consulting Intern, PwC Vietnam</dd></div>
-      <div><dt>Education</dt><dd>International Economics, Foreign Trade University, GPA 3.66/4.0</dd></div>
-      <div><dt>Location</dt><dd>{profile.based}</dd></div>
-    </dl>
   </section>
 
-  <section class="block wrap" id="experience">
-    <div class="sec-head"><h2>Experience</h2><p>Payment SaaS, AI agents, finance operations and a bank’s Salesforce rollout.</p></div>
-    <ol class="tl">
-      {main.map((j) => (
+  <section class="block wrap outcomes" aria-labelledby="outcomes-h">
+    <h2 id="outcomes-h">Selected outcomes</h2>
+    <ul>
+      {outcomes.map((o) => (
         <li>
-          <p class="when">{j.start} - {j.end}</p>
-          <div class="job">
-            <h3 class="org">{j.org}</h3>
-            <p class="role">{j.role}</p>
-            {j.earlier && <p class="role was">Before: {j.earlier}</p>}
-            <p class="ctx">{j.context}</p>
-            <ul>{j.key.map((d) => <li>{d}</li>)}</ul>
-            {(j.more || j.tools) && (
-              <details class="extra">
-                <summary>More about this role<span class="sr">: {j.org}</span></summary>
-                {j.more && <ul>{j.more.map((d) => <li>{d}</li>)}</ul>}
-                {j.tools && <p class="tools">Tools: {j.tools}</p>}
-              </details>
-            )}
-            {j.link && <a class="more" href={j.link.href}>{j.link.label}</a>}
-          </div>
-        </li>
-      ))}
-    </ol>
-    <h3 class="sub-h">Earlier roles</h3>
-    <ol class="tl old">
-      {earlier.map((j) => (
-        <li>
-          <p class="when">{j.start} - {j.end}</p>
-          <details class="role-row">
-            <summary>
-              <span class="org">{j.org}</span>
-              <span class="role">{j.role}</span>
-              <span class="sum">{j.summary}</span>
-              <span class="chev" aria-hidden="true"></span>
-            </summary>
-            <div class="detail">
-              <p class="ctx">{j.context}</p>
-              <ul>{j.key.map((d) => <li>{d}</li>)}</ul>
-              {j.tools && <p class="tools">Tools: {j.tools}</p>}
-            </div>
-          </details>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <section class="block wrap" id="work">
-    <div class="sec-head"><h2>Projects</h2><p>One internal product from work and two personal projects. The label shows whether it is in use or a demo.</p></div>
-    <div class="cases">
-      {work.map((w, i) => (
-        <article class={`case ${i % 2 ? 'flip' : ''}`}>
-          <div class="case-text">
-            <p class="kind"><span class={`status-chip ${w.status.tone}`}>{w.status.label}</span> <span>{w.kind}, {w.when}</span></p>
-            <h3><a href={`/work/${w.slug}/`}>{w.title}</a></h3>
-            <dl class="brief">
-              <div><dt>Problem</dt><dd>{w.problem}</dd></div>
-              <div><dt>My part</dt><dd>{w.myPart}</dd></div>
-              <div><dt>Key decision</dt><dd>{w.decision}</dd></div>
-              <div><dt>Evidence</dt><dd>{w.evidence}</dd></div>
-            </dl>
-            <div class="links">
-              {w.live && <a class="btn sm" href={w.live.href} target="_blank" rel="noopener">{w.live.label}<span class="sr"> (opens {w.title} in a new tab)</span></a>}
-              <a class="more" href={`/work/${w.slug}/`}>Read the case study<span class="sr">: {w.title}</span></a>
-              {w.code && <a class="live" href={w.code} target="_blank" rel="noopener">Source code<span class="sr"> for {w.title} on GitHub (opens in a new tab)</span></a>}
-            </div>
-          </div>
-          <div class="case-pic">
-            {w.shots ? (
-              <Showcase desktop={w.shots.desktop} phone={w.shots.phone} alt={w.shots.alt} />
-            ) : (
-              <div class="week" role="img" aria-label="Month-end close: about a week before, two to three hours now">
-                <div class="wk-row"><span>Before</span>{['Mon','Tue','Wed','Thu','Fri'].map((d) => <i class="full">{d}</i>)}</div>
-                <div class="wk-row"><span>Now</span><i class="part">2-3 h</i><i></i><i></i><i></i><i></i></div>
-                <p class="wk-big">1 week to 2-3 hours</p>
-                <p class="wk-cap">Month-end close at ATNS InfoTech, working-time estimate</p>
-              </div>
-            )}
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section class="block wrap" id="documents">
-    <div class="sec-head"><h2>BA documentation</h2><p>Client documents stay private, so these samples use Kip, my own project.</p></div>
-    <ul class="samples">
-      {samples.map((x) => (
-        <li>
-          <a href={x.href}>
-            <span class="s-type">{x.type}</span>
-            <span class="s-title">{x.title}</span>
-            <span class="s-what">{x.what}</span>
-          </a>
+          <p class="say">{o.text}</p>
+          <p class="how">{o.note}{o.link && <> <a href={o.link.href}>{o.link.label}</a></>}</p>
         </li>
       ))}
     </ul>
-    <p class="all"><a class="btn line" href="/ba-documentation/">Open all BA documents</a></p>
+    <p class="caveat">The times are working estimates, not audited figures.</p>
   </section>
 
-  <section class="block wrap" id="more-work">
-    <div class="sec-head"><h2>More projects and research</h2><p>Data analysis, a product competition and university research.</p></div>
-    <div class="other">
-      {moreWork.map((m) => (
-        <details>
-          <summary><span class="o-t">{m.title}</span><span class="o-n">{m.note}</span></summary>
-          <p>{m.text}{m.href && <> <a href={m.href}>Read more<span class="sr"> about {m.title}</span></a></>}</p>
-        </details>
+  <section class="block wrap" id="experience">
+    <h2 class="h-sec">Experience</h2>
+    <ol class="tl">
+      {jobs.map((j) => (
+        <li>
+          <p class="when">{j.start} - {j.end}</p>
+          <div class="job">
+            <h3>{j.org}</h3>
+            <p class="role">{j.role}</p>
+            {j.earlier && <p class="role was">Before: {j.earlier}</p>}
+            {j.text.map((t) => <p>{t}</p>)}
+            {j.sides && (
+              <div class="sides">
+                {j.sides.map((x) => <div><h4>{x.title}</h4><ul>{x.items.map((i) => <li>{i}</li>)}</ul></div>)}
+              </div>
+            )}
+            {j.after && <p>{j.after}</p>}
+            {j.link && <p><a href={j.link.href}>{j.link.label}</a></p>}
+          </div>
+        </li>
       ))}
-    </div>
-    <h3 class="sub-h" id="side-projects">Side projects</h3>
-    <div class="other">
-      {sideProjects.map((m) => (
-        <details>
-          <summary><span class="o-t">{m.title}</span><span class="o-n">{m.note}</span></summary>
-          <p>{m.text}{m.href && <> <a href={m.href}>Read more<span class="sr"> about {m.title}</span></a></>}</p>
-        </details>
-      ))}
-    </div>
-  </section>
-
-  <section class="block wrap" id="about">
-    <div class="sec-head"><h2>About</h2><p>From economics to the month-end close, and then to business analysis.</p></div>
-    <div class="about">
-      <div class="about-text">
-        <p class="pull">I started in finance: first studying economics, then helping to close the books every month.</p>
-        <p>Doing the month-end close at ATNS showed me how much of it was typing, matching and checking. When I wrote the requirements for a platform to take over that work, I was also one of its users.</p>
-        <p>I am early in my career. Business analysis is what I do now and want to get very good at. In the long run I want to move into product management.</p>
-        {posts.length > 0 && <p class="jr">From the <a href="/journal/">journal</a>: {posts.map((p) => <a href={`/journal/${p.id}/`}>{p.data.title}</a>)}</p>}
-      </div>
-      <dl class="skills">
-        {skills.map((s) => (
-          <div><dt>{s.name}</dt><dd>{s.items}<span>Used in: {s.where}</span></dd></div>
-        ))}
-      </dl>
-    </div>
-    <div class="edu" id="education">
-      {education.map((e) => (
-        <div class="degree">
-          <h3>{e.title}</h3>
-          <p>{e.where}</p>
-          <p class="muted">{e.when}. {e.note}</p>
+    </ol>
+    <div class="older">
+      <h3>Earlier roles</h3>
+      {earlierJobs.map((j) => (
+        <div class="old">
+          <h4>{j.org}</h4>
+          <p class="role">{j.role}. {j.when}</p>
+          <p>{j.text}</p>
         </div>
       ))}
-      <ul class="awards">
-        {awards.map((a) => <li><strong>{a.title}</strong><span>{a.note}</span></li>)}
+    </div>
+  </section>
+
+  <section class="block wrap" id="work">
+    <h2 class="h-sec">Projects</h2>
+
+    <article class="p-ifp">
+      <div class="p-text">
+        <p class="status">In use inside ATNS InfoTech</p>
+        <h3><a href="/work/intelligent-finance-platform/">Intelligent Finance Platform</a></h3>
+        <p>Closing the month meant about a week of keying in invoices, matching them to the bank and checking expenses one by one. I did that work with the finance team, so I wrote the platform’s requirements as one of its users.</p>
+        <p>The decision that mattered most was to keep a person’s review before the P&amp;L. An agent can still get an item wrong, and managers act on that report. The review is part of the 2-3 hours the close takes now.</p>
+        <p><a href="/work/intelligent-finance-platform/">Read the finance platform case study</a></p>
+      </div>
+      <table>
+        <caption>The close before and after, simplified</caption>
+        <thead><tr><th scope="col"><span class="sr">Step</span></th><th scope="col">Before</th><th scope="col">Now</th></tr></thead>
+        <tbody>{close.map((r) => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
+      </table>
+    </article>
+
+    <article class="p-kip">
+      <figure>
+        <div class="screen"><img src="/img/kip-queue.webp" alt="Kip’s bank console: a list of scam reports, each with its next action, waiting time, amount and missing details" width="1600" height="1125" loading="lazy" decoding="async" /></div>
+        <figcaption>The bank’s side of Kip. Cases are grouped by who has to act next. The banks and the data are simulated.</figcaption>
+      </figure>
+      <div class="p-text">
+        <p class="status">Personal project, working demo, no real users yet</p>
+        <h3><a href="/work/kip/">Kip</a></h3>
+        <p>Someone who has just sent money to a scammer has to report it fast, and it is easy to leave out a detail the bank needs. Kip helps them send one complete report, then lets the customer and the bank follow the same case.</p>
+      </div>
+      <div class="p-text second">
+        <p>I first planned it for e-wallets. Then I read the Vietnam Banks Association’s process, which starts with the victim’s own bank, and rebuilt the idea around that bank.</p>
+        <p>I worked on the research, business rules, scope, user flows and testing. The code was written with AI coding tools.</p>
+        <p class="links"><a class="btn" href="https://kip-navy.vercel.app" target="_blank" rel="noopener">Open the Kip demo<span class="sr"> (opens in a new tab)</span></a><a href="/work/kip/">Read the Kip case study</a><a href="https://github.com/hqanhpham-dot/kip" target="_blank" rel="noopener">Code<span class="sr"> for Kip on GitHub (opens in a new tab)</span></a></p>
+      </div>
+    </article>
+
+    <article class="p-floaty">
+      <div class="p-text">
+        <p class="status">Personal project, public demo, not yet tested with borrowers</p>
+        <h3><a href="/work/floaty/">Floaty</a></h3>
+        <p>Many home loans in Vietnam start with a low promotional rate. In the sample loan here, the payment goes from ₫12.9M to ₫19.4M a month when that rate ends. Floaty shows borrowers the new number before it arrives.</p>
+        <p>AI only reads the loan contract, and the user confirms each value it finds. Ordinary code does the maths, so the same loan always gives the same answer. Six loan cases match a separate calculation. That checks the maths, not whether the app works for real borrowers.</p>
+        <p>I set the requirements, the scope and the limits on AI, and tested each version. The code was written with AI coding tools.</p>
+        <p class="links"><a class="btn" href="https://floaty-ibow.vercel.app/#/mau" target="_blank" rel="noopener">Open Floaty with sample data<span class="sr"> (opens in a new tab)</span></a><a href="/work/floaty/">Read the Floaty case study</a><a href="https://github.com/hqanhpham-dot/floaty" target="_blank" rel="noopener">Code<span class="sr"> for Floaty on GitHub (opens in a new tab)</span></a></p>
+      </div>
+      <figure>
+        <div class="pair">
+          <img src="/img/fl-loan.webp" alt="Floaty, a sample home loan: the promotional rate ends on 15 January 2027 and the first payment after it is estimated at 19.4 million dong" width="560" height="1106" loading="lazy" decoding="async" />
+          <img src="/img/fl-scenario.webp" alt="Floaty, rate scenarios: the monthly payment during the promotion, at 12% and at 14%" width="560" height="1106" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>One sample loan, and what happens to it at two different rates.</figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <section class="band" id="documents">
+    <div class="wrap">
+      <div class="doc-intro">
+        <h2 class="h-sec">BA documentation</h2>
+        <p>Client documents stay private, so these samples come from Kip, my personal project. Here is one requirement, followed from the user story to the test that checks it.</p>
+        <p><a href="/ba-documentation/">Open the BRD, user stories, use case, business rules and traceability matrix</a></p>
+      </div>
+      <dl class="thread">
+        <div><dt>User story</dt><dd class="big">As {story.as}, I want {story.want}, so that {story.so}.</dd></div>
+        <div><dt>Acceptance criterion</dt><dd>Given {story.ac[0][0]}, when {story.ac[0][1]}, then {story.ac[0][2]}.</dd></div>
+        <div><dt>Business rule</dt><dd>{rule[1]}</dd></div>
+        <div><dt>Test</dt><dd>{test[3]}. <a href={repo + test[4]} target="_blank" rel="noopener">See the test file<span class="sr"> on GitHub (opens in a new tab)</span></a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block wrap more" id="more-work">
+    <h2>More projects and research</h2>
+    <div>
+      {moreWork.map((m) => (
+        <article>
+          <h3>{m.href ? <a href={m.href}>{m.title}</a> : m.title}</h3>
+          <p class="note">{m.note}</p>
+          <p>{m.text}</p>
+        </article>
+      ))}
+      <ul class="side" id="side-projects">
+        {sideWork.map((m) => <li>{m.href ? <a href={m.href}>{m.title}</a> : <span>{m.title}</span>}. {m.text}</li>)}
       </ul>
     </div>
   </section>
 
-  <section class="block wrap" id="contact">
-    <div class="contact">
-      <h2>Contact</h2>
-      <p class="muted">I am looking for Business Analyst, Product Analyst, Associate Product Manager or technology consulting roles, and graduate programmes. Payments, finance and CRM are the areas I know best, and I am open to other industries. {profile.based}</p>
-      <div class="cta">
-        <a class="btn" href={`mailto:${profile.email}`}>{profile.email}</a>
-        <a class="btn line" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a>
-        <a class="btn line" href={profile.cv} target="_blank" rel="noopener">View CV<span class="sr"> (PDF, opens in a new tab)</span></a>
-        <a class="btn ghost" href={profile.cv} download>Download CV</a>
+  <section class="block wrap" id="about">
+    <h2 class="h-sec">About</h2>
+    <div class="about">
+      <div class="about-text">
+        <p>I came to business analysis through finance. At ATNS I helped close the books every month, and a lot of that week was typing, matching and checking. When the company set out to build a platform for that work, I was one of its users and also wrote its requirements.</p>
+        <p>I am early in my career, and business analysis is the work I want to get very good at. I also have a long-term interest in product management. Kip and Floaty are where I practise it.</p>
+        {posts.length > 0 && <p>I keep a small <a href="/journal/">journal</a>. The latest entry is {posts.slice(0, 1).map((p) => <a href={`/journal/${p.id}/`}>{p.data.title}</a>)}.</p>}
       </div>
+      <dl class="cv-facts">
+        <div><dt>Education</dt><dd>{education.title}<br />{education.where}<br />{education.when}. {education.note}</dd></div>
+        {skills.map((s) => <div><dt>{s.name}</dt><dd>{s.items}</dd></div>)}
+        <div><dt>Certificates</dt><dd>{certificates.map((c) => <span>{c}</span>)}</dd></div>
+        <div><dt>University</dt><dd>Youth Union Secretary since 2023, coordinating a class group of 28 students</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block wrap contact" id="contact">
+    <h2 class="h-sec">Contact</h2>
+    <div>
+      <p>I am looking for Business Analyst, Product Analyst, Associate Product Manager and technology consulting roles, and for graduate programmes in banking and technology. {profile.based}</p>
+      <p class="mail"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+      <p class="links">
+        <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a>
+        <a href={profile.cv} target="_blank" rel="noopener">View CV<span class="sr"> (PDF, opens in a new tab)</span></a>
+        <a href={profile.cv} download>Download CV</a>
+      </p>
     </div>
   </section>
 </Base>
 
 <style>
-  .hero { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(32px, 6vw, 80px); align-items: end; padding-top: clamp(32px, 5vw, 72px); }
-  .who { font-size: 15px; color: var(--mute); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 2px 14px; }
-  .who .role-line { color: var(--ink); font-weight: 600; }
-  .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem); line-height: 1.05; letter-spacing: -0.025em; max-width: 18ch; }
-  .intro { font-size: clamp(1.0625rem, 1rem + .4vw, 1.25rem); line-height: 1.55; color: var(--ink-2); max-width: 36em; margin: 22px 0 0; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-  .btn.ghost { background: transparent; color: var(--navy); border-color: transparent; text-decoration: underline; text-underline-offset: .25em; padding: 0 8px; }
-  .btn.ghost:hover { color: var(--burgundy); background: transparent; border-color: transparent; }
-  .btn.sm { min-height: 44px; padding: 0 16px; }
-  .glance { margin: 0; border-top: 1px solid var(--ink); font-size: 14.5px; }
-  .glance div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .glance dt { color: var(--mute); }
-  .glance dd { margin: 0; color: var(--ink-2); }
+  p, li, dd, td { color: var(--ink-2); }
+  h3 { font-family: var(--serif); }
+  h3 a { color: var(--ink); text-decoration: none; }
+  h3 a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; }
 
-  .tl { list-style: none; margin: 0; padding: 0; }
-  .tl > li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; border-top: 1px solid var(--line); }
-  .tl > li:last-child { border-bottom: 1px solid var(--line); }
-  .when { font-family: var(--serif); font-size: 17px; color: var(--mute); margin: 0; padding: 22px 0; }
-  .job { padding: 20px 0 26px; max-width: 48em; }
-  .org { font-family: var(--serif); font-size: 24px; line-height: 1.2; font-weight: 500; }
-  .role { font-size: 15.5px; color: var(--ink-2); margin: 4px 0 0; font-weight: 500; }
-  .role.was { font-weight: 400; color: var(--mute); }
-  .ctx { font-size: 14px; color: var(--faint); margin: 4px 0 10px; }
-  .job ul, .detail ul { margin: 0 0 10px; padding-left: 18px; color: var(--ink-2); font-size: 16px; }
-  .job li, .detail li { margin: 6px 0; }
-  .extra summary { cursor: pointer; width: fit-content; font-size: 14.5px; color: var(--navy); padding: 8px 0; }
-  .extra summary:hover { color: var(--burgundy); }
-  .extra ul { margin-top: 4px; }
-  .job .more { display: inline-block; margin-top: 6px; }
-  .tools { font-size: 14px; color: var(--mute); margin: 0 0 10px; }
-  .sub-h { font-family: var(--serif); font-size: 22px; margin: 36px 0 14px; }
-  .role-row summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) 28px; gap: 2px 24px; padding: 18px 0; align-items: start; }
-  .role-row summary::-webkit-details-marker { display: none; }
-  .old .org { font-size: 20px; }
-  .old .when { padding: 18px 0; font-size: 16px; }
-  .role-row .role { grid-column: 1; grid-row: 2; font-size: 15px; color: var(--mute); font-weight: 400; }
-  .sum { grid-column: 2; grid-row: 1 / span 2; color: var(--ink-2); font-size: 15.5px; }
-  .chev { grid-column: 3; grid-row: 1; width: 28px; height: 28px; border: 1px solid var(--line-2); border-radius: 50%; position: relative; }
-  .chev::before, .chev::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; background: var(--ink); transform: translate(-50%, -50%); }
-  .chev::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .25s ease; }
-  details[open] .chev::after { transform: translate(-50%, -50%) rotate(0deg); }
-  .role-row summary:hover .org { color: var(--burgundy); }
-  .detail { padding: 0 52px 18px 0; max-width: 46em; }
+  /* The headline runs wide; the introduction starts further in, on the line the rest of the page hangs from. */
+  .hero { padding-top: clamp(40px, 7vw, 104px); }
+  .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.25rem, 1.35rem + 3.7vw, 4.25rem); line-height: 1.06; letter-spacing: -0.025em; max-width: 24ch; }
+  .hero-text { margin: clamp(24px, 4vw, 52px) 0 0 var(--hang); max-width: 37em; font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem); }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 
-  .cases { border-top: 1px solid var(--line); }
-  .case { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; padding: clamp(32px, 4vw, 56px) 0; border-bottom: 1px solid var(--line); }
-  .case.flip .case-text { order: 2; }
-  .kind { font-size: 14px; color: var(--mute); margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
-  .case h3 { font-family: var(--serif); font-size: var(--step-3); letter-spacing: -0.015em; margin-bottom: 14px; }
-  .case h3 a { color: var(--ink); text-decoration: none; }
-  .case h3 a:hover { color: var(--burgundy); }
-  .brief { margin: 0 0 20px; font-size: 15.5px; }
-  .brief div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding: 9px 0; border-top: 1px solid var(--line); }
-  .brief dt { color: var(--mute); font-size: 14px; padding-top: 1px; }
-  .brief dd { margin: 0; color: var(--ink-2); }
-  .links { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
-  .more, .live { font-size: 15px; font-weight: 500; text-decoration: none; padding: 4px 0; }
-  .more { color: var(--navy); border-bottom: 1px solid currentColor; }
-  .live { color: var(--burgundy); }
-  .more:hover, .live:hover { color: var(--ink); }
-  .case-pic { border-radius: 6px; overflow: hidden; }
+  .wrap { --hang: 25%; }
+  .outcomes { display: grid; grid-template-columns: var(--hang) minmax(0, 1fr); }
+  .outcomes h2, .more h2 { font-family: var(--serif); font-size: 21px; line-height: 1.3; padding-right: 24px; }
+  .outcomes ul { list-style: none; margin: 0; padding: 0; }
+  .outcomes li { padding-bottom: 26px; }
+  .say { font-family: var(--serif); font-size: clamp(1.375rem, 1.2rem + .7vw, 1.75rem); line-height: 1.28; color: var(--ink); max-width: 27em; margin: 0 0 6px; text-wrap: pretty; }
+  .how { font-size: 15.5px; max-width: 42em; margin: 0; }
+  .caveat { grid-column: 2; font-size: 14px; color: var(--mute); margin: 0; }
 
-  .week { background: var(--navy); color: #dfe5ee; padding: clamp(22px, 3vw, 36px); }
-  .wk-row { display: grid; grid-template-columns: 54px repeat(5, minmax(0, 1fr)); gap: 6px; align-items: center; font-size: 13px; }
-  .wk-row + .wk-row { margin-top: 10px; }
-  .wk-row i { height: 52px; border-radius: 3px; background: rgba(255, 255, 255, .1); font-style: normal; font-size: 12px; padding: 6px 7px; display: flex; align-items: flex-end; white-space: nowrap; }
-  .wk-row i.full { background: #e9e4d8; color: var(--navy); }
-  .wk-row i.part { background: linear-gradient(90deg, var(--burgundy) 0 12%, rgba(255, 255, 255, .1) 12%); padding-left: 18%; }
-  .wk-big { font-family: var(--serif); font-size: clamp(28px, 3.2vw, 42px); color: #fff; margin: 22px 0 0; line-height: 1; }
-  .wk-cap { font-size: 13px; margin: 8px 0 0; color: #b9c4d4; }
+  .tl { list-style: none; margin: clamp(24px, 4vw, 44px) 0 0; padding: 0; }
+  .tl > li { display: grid; grid-template-columns: var(--hang) minmax(0, 1fr); border-top: 1px solid var(--line); padding: 26px 0 28px; }
+  .when { font-size: 15px; color: var(--mute); margin: 6px 0 0; }
+  .job > p { max-width: 42em; margin-bottom: .8em; }
+  .job h3 { font-size: 28px; color: var(--ink); }
+  .job .role { font-weight: 500; font-size: 15.5px; color: var(--ink); margin: 6px 0 0; }
+  .job .role.was { font-weight: 400; color: var(--mute); }
+  .job .role + p:not(.role) { margin-top: 14px; }
+  .job > p:last-child { margin-bottom: 0; }
+  .sides { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 40px; margin: 4px 0 16px; }
+  .sides h4 { font-size: 15.5px; font-weight: 600; margin-bottom: 6px; }
+  .sides ul { margin: 0; padding-left: 17px; font-size: 15.5px; line-height: 1.55; }
+  .sides li { margin: 6px 0; }
+  .older { border-top: 1px solid var(--line); padding-top: 24px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px 32px; }
+  .older h3 { grid-column: 1 / -1; font-size: 21px; margin-bottom: 10px; }
+  .old { grid-column: span 4; font-size: 15px; line-height: 1.55; }
+  .old h4 { font-size: 16px; font-weight: 600; line-height: 1.3; }
+  .old .role { font-size: 14px; color: var(--mute); margin: 3px 0 8px; }
 
-  .samples { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
-  .samples li { border-top: 1px solid var(--line); }
-  .samples a { display: grid; gap: 3px; padding: 16px 0 20px; text-decoration: none; color: var(--ink); }
-  .samples .s-type { font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--burgundy); font-weight: 600; }
-  .samples .s-title { font-family: var(--serif); font-size: 21px; line-height: 1.25; }
-  .samples .s-what { font-size: 14.5px; color: var(--ink-2); }
-  .samples a:hover .s-title { color: var(--burgundy); }
-  .all { margin: 14px 0 0; }
+  #work article { margin-top: clamp(40px, 6vw, 76px); }
+  #work h2 + article { margin-top: clamp(24px, 3vw, 40px); }
+  .p-text .status { margin: 0 0 8px; color: var(--mute); }
+  .p-text h3 { font-size: clamp(1.75rem, 1.4rem + 1.3vw, 2.375rem); font-weight: 400; letter-spacing: -0.015em; margin-bottom: 14px; }
+  .p-text p { max-width: 38em; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; margin: 20px 0 0; }
+  figure { margin: 0; }
+  figcaption, caption { font-size: 14px; color: var(--mute); text-align: left; line-height: 1.5; }
+  figcaption { margin-top: 10px; }
 
-  .other details { border-top: 1px solid var(--line); }
-  .other details:last-child { border-bottom: 1px solid var(--line); }
-  .other summary { cursor: pointer; padding: 13px 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 16px; gap: 2px 20px; align-items: baseline; list-style: none; }
-  .other summary::-webkit-details-marker { display: none; }
-  .other summary::after { content: '+'; color: var(--mute); grid-column: 3; grid-row: 1; }
-  .other details[open] summary::after { content: '-'; }
-  .o-t { font-weight: 500; font-size: 16px; }
-  .other summary:hover .o-t { color: var(--burgundy); }
-  .o-n { color: var(--faint); font-size: 14px; }
-  .other p { margin: 0 0 16px; max-width: 44em; color: var(--ink-2); font-size: 15.5px; }
+  .p-ifp { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 32px clamp(32px, 5vw, 72px); align-items: end; }
+  .p-ifp table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.45; margin-bottom: 20px; }
+  .p-ifp caption { padding-bottom: 12px; }
+  .p-ifp th { text-align: left; font-weight: 500; vertical-align: top; padding: 13px 16px 13px 0; }
+  .p-ifp thead th { font-size: 14px; color: var(--mute); padding: 6px 16px 6px 0; border-bottom: 1px solid var(--ink); }
+  .p-ifp td { vertical-align: top; padding: 13px 16px 13px 0; }
+  .p-ifp td:last-child { padding-right: 0; }
+  .p-ifp tbody tr + tr > * { border-top: 1px solid var(--line); }
+  .p-ifp tbody tr:last-child td:last-child { color: var(--accent); font-weight: 500; }
 
-  .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); }
-  .pull { font-family: var(--serif); font-style: italic; font-size: 1.375rem; line-height: 1.35; color: var(--ink) !important; }
-  .about-text p { color: var(--ink-2); font-size: 16px; }
-  .about-text .jr { font-size: 14.5px; color: var(--mute); margin: 0; }
-  .skills { margin: 0; font-size: 15.5px; }
-  .skills div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 11px 0; border-top: 1px solid var(--line); }
-  .skills dt { font-weight: 500; font-size: 15px; }
-  .skills dd { margin: 0; color: var(--ink-2); }
-  .skills dd span { display: block; font-size: 13.5px; color: var(--mute); }
+  .p-kip { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 26px clamp(32px, 5vw, 72px); }
+  .p-kip figure { grid-column: 1 / -1; }
+  .screen { border: 1px solid var(--line-2); overflow: hidden; aspect-ratio: 1600 / 1000; }
+  .screen img { width: 100%; }
+  .p-kip .second { padding-top: 30px; }
 
-  .edu { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); margin-top: clamp(32px, 5vw, 56px); }
-  .degree h3 { font-family: var(--serif); font-size: 24px; margin-bottom: 8px; }
-  .degree p { margin: 0 0 4px; }
-  .muted { color: var(--mute); }
-  .awards { list-style: none; margin: 0; padding: 0; }
-  .awards li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
-  .awards strong { font-weight: 500; }
-  .awards span { color: var(--mute); display: block; font-size: 14px; }
+  .p-floaty { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 6vw, 88px); align-items: center; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .pair img { width: 100%; border: 1px solid var(--line-2); border-radius: 12px; }
 
-  .contact { border-top: 1px solid var(--ink); padding-top: clamp(28px, 4vw, 48px); }
-  .contact h2 { font-family: var(--serif); font-weight: 400; font-size: var(--step-3); letter-spacing: -0.015em; margin-bottom: 16px; }
-  .contact .muted { max-width: 40em; margin: 0; }
+  .band { background: var(--alt); margin-top: clamp(64px, 9vw, 120px); padding: clamp(44px, 6vw, 84px) 0; scroll-margin-top: 60px; }
+  .band .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 28px clamp(32px, 6vw, 88px); }
+  .doc-intro h2 { margin-bottom: 18px; }
+  .thread { margin: 0; }
+  .thread div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 20px; padding: 15px 0; border-top: 1px solid var(--line-2); }
+  .thread div:first-child { border-top: 0; padding-top: 6px; }
+  .thread dt { font-size: 14px; color: var(--mute-band); padding-top: 3px; }
+  .thread dd { margin: 0; }
+  .thread .big { font-family: var(--serif); font-size: 23px; line-height: 1.35; color: var(--ink); }
+  .band { --mute-band: #5f625a; }
 
-  @media (max-width: 860px) {
-    .hero, .case, .about, .edu { grid-template-columns: minmax(0, 1fr); }
-    .case.flip .case-text { order: 0; }
-    .tl > li { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .when { padding: 16px 0 0; font-size: 15px; }
-    .old .when { padding: 14px 0 0; font-size: 14.5px; }
-    .job { padding: 4px 0 18px; }
-    .role-row summary { grid-template-columns: minmax(0, 1fr) 28px; padding: 2px 0 14px; }
-    .sum { display: none; }
-    .role-row .chev { grid-column: 2; }
-    .detail { padding-right: 0; }
-    .other summary { grid-template-columns: minmax(0, 1fr) 16px; }
-    .other summary::after { grid-column: 2; }
-    .o-n { grid-column: 1; grid-row: 2; }
+  .more { display: grid; grid-template-columns: var(--hang) minmax(0, 1fr); }
+  .more article { padding-bottom: 22px; max-width: 44em; }
+  .more h3 { font-size: 23px; }
+  .more p { margin: 0; font-size: 16px; }
+  .more .note { font-size: 14px; color: var(--mute); margin: 3px 0 6px; }
+  .side { list-style: none; margin: 4px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); font-size: 15px; max-width: 48em; scroll-margin-top: 90px; }
+  .side li { margin: 0 0 8px; }
+  .side span, .side a { color: var(--ink); font-weight: 500; }
+
+  .about { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 32px clamp(32px, 6vw, 88px); margin-top: 24px; }
+  .about-text { font-size: 1.125rem; }
+  .cv-facts { margin: 0; font-size: 15px; line-height: 1.5; }
+  .cv-facts div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 0 0 14px; }
+  .cv-facts dt { color: var(--mute); }
+  .cv-facts dd { margin: 0; }
+  .cv-facts dd span { display: block; margin-bottom: 3px; }
+
+  .contact { display: grid; grid-template-columns: var(--hang) minmax(0, 1fr); }
+  .contact p { max-width: 40em; }
+  .contact .mail { font-family: var(--serif); font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.5rem); line-height: 1.2; margin: 22px 0 0; overflow-wrap: anywhere; }
+
+  @media (max-width: 960px) {
+    .wrap { --hang: 18%; }
+    .contact h2 { margin-bottom: 14px; }
+    .older { grid-template-columns: minmax(0, 1fr); }
+    .old { grid-column: 1; margin-bottom: 8px; }
+    .p-ifp, .band .wrap, .about, .contact { grid-template-columns: minmax(0, 1fr); }
   }
-  @media (max-width: 560px) {
-    .samples { grid-template-columns: minmax(0, 1fr); }
-    /* Phones: shorter page. The section intros and "used in" lines repeat what the content below them says. */
-    section:not(#documents) > .sec-head p, .skills dd span { display: none; }
-    section.block { padding-top: 44px; }
-    .hero .cta { gap: 8px; }
-    .hero .cta .btn { padding: 0 14px; }
-    .job ul, .detail ul { font-size: 15.5px; }
-    .brief div { grid-template-columns: 82px minmax(0, 1fr); gap: 10px; }
-    .samples a { padding: 12px 0 14px; }
+  @media (max-width: 720px) {
+    .wrap { --hang: 0; }
+    .outcomes, .more, .contact, .tl > li, .sides, .p-kip, .p-floaty { grid-template-columns: minmax(0, 1fr); }
+    .outcomes h2, .more h2 { margin-bottom: 16px; }
+    .outcomes li { padding-bottom: 20px; }
+    .caveat { grid-column: 1; }
+    .when { margin: 0 0 4px; font-size: 14.5px; }
+    .p-kip .second { padding-top: 0; }
+    .p-kip { gap: 2px; }
+    .p-kip figure { margin-bottom: 16px; }
+    /* A phone shows the case list at a readable size instead of the whole screen, tiny. */
+    .screen { aspect-ratio: 1 / 1; }
+    .screen img { width: 215%; max-width: none; margin-left: -40%; }
+    .thread div { grid-template-columns: minmax(0, 1fr); }
+    .cta .btn { padding: 0 15px; }
   }
 </style>

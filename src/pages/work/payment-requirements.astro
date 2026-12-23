@@ -36,29 +36,27 @@ const confirmed = [
   title="Payment platform: asking about the exceptions first"
   seoTitle="Payment platform requirements at SmartOSC"
   description="How a business analyst at SmartOSC clarified failed payments, transaction statuses, alerts and reconciliation with a client, and turned the answers into requirements."
-  lede="At SmartOSC I work on requirements for a payment SaaS platform built on Azure. A payment that goes through is easy to describe. This page is about the harder question: what should happen when one fails or does not match?"
+  lede="At SmartOSC I work on requirements for a payment SaaS platform that covers payment monitoring, transaction classification, reconciliation, exception handling and alerts. A payment that goes through is easy to describe. This page is about the harder question: what should happen when one fails or does not match?"
   facts={[
     { k: 'My role', v: 'Business Analyst, with senior colleagues reviewing my documents' },
     { k: 'When', v: 'October 2026 to now' },
     { k: 'Worked with', v: 'Client representatives and the project team' },
     { k: 'Type', v: 'Client project. The client is not named here' },
   ]}
-  back={{ href: '/#experience', label: 'Experience' }}
+  back={{ href: '/#experience', label: 'experience' }}
   current="experience"
   toc={toc}
   status={{ label: 'Client project, requirements work', tone: 'demo' }}
-  summary={{
-    problem: 'The client needs to classify incoming and outgoing payments, catch problems early and make reconciliation easier.',
-    part: 'I support the workshops, ask the client about business rules, and write the requirements documents. Senior colleagues review them.',
-    decision: 'Ask the client about failed payments, statuses, alerts and mismatches, instead of filling the gaps with my own guesses.',
-    evidence: 'The client confirmed four points about failed payments, and I used them in the requirements and diagrams.',
-    limits: 'The work is ongoing, so there are no business results to report. I cannot show client documents.',
-  }}
   next={{ href: '/ba-documentation/', title: 'BA documentation' }}
 >
+  <Fragment slot="brief">
+    <p>I support the client workshops, ask about business rules and write the requirements documents. Senior colleagues review them.</p>
+    <p>Four of my questions were about what happens outside the normal flow: failed payments, statuses, alerts and mismatches. I could have filled those gaps with my own guesses. I asked the client instead, and used the answers on failed payments in the requirements and diagrams.</p>
+    <p>The work is still going on, so there are no business results to report, and I cannot show client documents.</p>
+  </Fragment>
   <section id="context">
     <h2>The platform</h2>
-    <p>The client’s platform is meant to classify payments coming in and going out, help the team spot problems early, send alerts and support reconciliation.</p>
+    <p>The client’s platform is built on Azure. It is meant to classify payments coming in and going out, help the team spot problems early, send alerts and support reconciliation.</p>
     <p>The table explains how these parts work on payment platforms in general. It is not the client’s design.</p>
     <div class="tablewrap fit"><table>
       <thead><tr><th>Part</th><th>What happens there</th></tr></thead>
