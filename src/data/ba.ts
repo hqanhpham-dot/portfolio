@@ -72,5 +72,5 @@ export const trace = [
   ['Honour withdrawals consistently', 'US-04', 'BR-07', 'Closing as “withdrawn” is blocked when the customer never asked', 'supabase/tests/lifecycle.test.ts'],
   ['Give hard cases an owner', 'US-05', 'BR-08', 'Only a lead records the resolution', 'supabase/tests/escalation.test.ts'],
   ['Keep a trustworthy history', '', 'BR-09', 'Update and delete are blocked, even for an administrator', 'supabase/tests/rls.test.ts'],
-  ['Never give false hope', '', 'BR-10', 'Banned phrases are refused by the server, including text typed by staff', 'supabase/tests/rls.test.ts'],
+  ['Do not promise a freeze or a refund', '', 'BR-10', 'Banned phrases are refused by the server, including text typed by staff', 'supabase/tests/rls.test.ts'],
 ];

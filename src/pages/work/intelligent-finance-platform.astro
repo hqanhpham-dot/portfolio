@@ -43,7 +43,7 @@ const decisions = [
 >
   <Fragment slot="brief">
     <p>I was one of the platform’s users as well as the person writing its requirements. My product work was the PRDs, the user stories, the roadmap with engineering and support for testing. Engineering built the platform.</p>
-    <p>The close now takes 2-3 hours, review included. That comes from the platform and the whole team, not from me alone. Separately, I rebuilt the management reports, and preparing them went from about a day to two hours. All of these times are working estimates, not audited figures.</p>
+    <p>The close now takes 2-3 hours, review included. The platform and the whole team made that possible. Separately, I rebuilt the management reports, and preparing them went from about a day to two hours. All of these times are working estimates, not audited figures.</p>
     <p>I cannot show screens or company data, so the diagrams here are simplified.</p>
   </Fragment>
   <section id="context">
@@ -68,7 +68,7 @@ const decisions = [
         <tr><td><strong>Priorities</strong></td><td>I worked on the roadmap and feature priorities with the engineering team</td></tr>
         <tr><td><strong>Reporting</strong></td><td>I redesigned the management reports in Power BI</td></tr>
         <tr><td><strong>Testing</strong></td><td>I supported testing and delivery from the finance users’ side</td></tr>
-        <tr><td><strong>Build</strong></td><td>The engineering team, not me, built the platform and its AI agents</td></tr>
+        <tr><td><strong>Build</strong></td><td>The engineering team built the platform and its AI agents</td></tr>
       </tbody>
     </table></div>
     <p class="note">I did not design the technical architecture.</p>
@@ -76,7 +76,7 @@ const decisions = [
 
   <section id="analysis">
     <h2>From problem to requirement</h2>
-    <p>Each slow step in the close became something the platform had to do. The table shows the main ones, in simplified form.</p>
+    <p>The table shows the main slow steps and what the platform had to do about them, in simplified form.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>What was slow</th><th>What the platform had to do</th><th>Part of the platform</th></tr></thead>
       <tbody>{analysis.map((d) => <tr><td><strong>{d[0]}</strong></td><td>{d[1]}</td><td>{d[2]}</td></tr>)}</tbody>
@@ -132,7 +132,7 @@ const decisions = [
       <li><strong>Month-end close:</strong> from about a week to 2-3 hours, review included. This comes from the platform and the whole team.</li>
       <li><strong>Management reports:</strong> from about a day to two hours. This comes from the Power BI redesign, not from the platform.</li>
     </ul>
-    <p>Both are estimates from doing the work each month. Nobody ran a formal time study, and the figures have not been audited. The AI does not close the books by itself: a person checks every close before the P&amp;L.</p>
+    <p>Both are estimates from doing the work each month, without a formal time study or an audit. A person still checks every close before the P&amp;L.</p>
   </section>
 
   <section id="lessons">
