@@ -1,5 +1,5 @@
 // All profile content in one place. Edit here to update the site.
-// Every fact below comes from the owner's CV or her own answers; do not add unverified claims.
+// Every fact below comes from the owner's CV or their own answers; do not add unverified claims.
 
 export const profile = {
   name: 'Phạm Hoàng Quỳnh Anh',
@@ -12,67 +12,86 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/quynh-anh-pham-945923161',
   cv: '/cv/Pham-Hoang-Quynh-Anh-CV.pdf',
   description:
-    'Quỳnh Anh is an early-career business analyst in Hanoi. She works on fintech requirements and finance processes, and has built two working fintech demos, Kip and Floaty.',
-  availability: 'Graduating from Foreign Trade University in December 2026 and available full-time from February 2027. Looking for Business Analyst, Product Analyst, Associate Product Manager or graduate programme roles. Based in Hanoi and open to relocating, including to Ho Chi Minh City.',
+    'Business analyst in Hanoi: payment platform requirements at SmartOSC, product ownership of an AI finance platform. Case studies, BA documents and live demos.',
+  availability: 'Available from February 2027. Based in Hanoi, open to relocating.',
 };
 
 export type Job = {
   org: string;
   context: string;
+  /** Current or main title first. Earlier titles at the same company follow, with their dates. */
   role: string;
+  earlier?: string;
   start: string;
   end: string;
   summary: string;
-  did: string[];
+  /** Always visible on the home page for featured roles. */
+  key: string[];
+  /** Behind "More about this role". */
+  more?: string[];
   tools?: string;
+  featured?: boolean;
+  link?: { href: string; label: string };
 };
 
 export const jobs: Job[] = [
   {
     org: 'SmartOSC',
-    context: 'Digital commerce and technology consultancy, full-time',
+    context: 'Digital commerce and technology consultancy',
     role: 'Business Analyst',
     start: 'Oct 2026',
     end: 'Now',
-    summary: 'Requirements for a global client’s fintech platform, and presales for new projects.',
-    did: [
-      'Support discovery workshops and stakeholder interviews for a global client’s fintech platform, then map as-is and to-be processes and the gaps between them.',
-      'Write user stories, acceptance criteria and Figma wireframes, prioritise the backlog for Scrum sprints and support QA during UAT.',
-      'Prepare work breakdown structures and effort estimates, maintain a requirements traceability matrix and manage change requests.',
-      'Support presales with proposals and effort estimates, including an AI agent solution on Microsoft Azure for a council client.',
+    summary: 'Requirements for a client’s payment platform and an AI conversational agent, plus presales documents.',
+    key: [
+      'Support client discovery workshops for an Azure-based payment platform, clarifying the business rules for payment-in and payment-out flows, transaction statuses, failed payments, alerts and reconciliation.',
+      'Write the BRD, SRS, user stories, use cases and process flows for the flows in scope, reviewed by senior colleagues.',
+      'Draw use case, sequence and swimlane activity diagrams that show business processes and system interactions to business and technical readers.',
+      'Also gather requirements for an AI conversational agent for a local government client, and prepare presales documents for a council proposal with the solution architecture team.',
     ],
-    tools: 'Discovery workshops, as-is and to-be process maps, user stories, acceptance criteria, Figma, WBS, traceability matrix, Scrum',
-  },
-  {
-    org: 'PwC Vietnam',
-    context: 'Salesforce CRM rollout for a leading Vietnamese bank',
-    role: 'Salesforce Consulting Intern',
-    start: 'Aug 2026',
-    end: 'Oct 2026',
-    summary: 'Functional analysis and PMO work on a bank’s CRM release.',
-    did: [
-      'Wrote 6 user stories, the BRD and the handover document for the Opportunity and Lead Management module.',
-      'Supported PMO coordination and project tracking, with weekly and monthly status reports.',
-      'Supported retesting of 12 UAT defects raised by the client’s testers, working with development, QA, architecture and DevOps.',
+    more: [
+      'Communicate directly with clients, and help the project team understand the requirements through written documentation.',
     ],
-    tools: 'Salesforce, BRD, UAT, release tracking',
+    tools: 'BRD, SRS, user stories, use cases, UML diagrams, Miro, draw.io, Google Slides',
+    featured: true,
+    link: { href: '/work/payment-requirements/', label: 'How I clarified the payment rules' },
   },
   {
     org: 'ATNS InfoTech',
-    context: 'Technology services company, remote role',
-    role: 'Business Development and Product Owner',
+    context: 'Technology services company, remote',
+    role: 'Business Development and Product Owner, contractor',
+    earlier: 'Junior Financial Controller and Product Owner, Oct 2025 to Sep 2026',
     start: 'Oct 2025',
     end: 'Now',
-    summary: 'Business development and product ownership since October 2026; Junior Financial Controller from October 2025 to September 2026.',
-    did: [
-      'Now: write business plans and support go-to-market work for Qatar and Germany; in Qatar, generated 2 new leads through pitching, client meetings and outreach.',
-      'Now: Product Owner of the Intelligent Finance Platform, an internal product with 7 AI agents; set priorities with the engineering team and check new features against the live close.',
-      'As Financial Controller: cut month-end close from about a week to 2-3 hours with the platform, after turning the finance team’s pain points into PRDs, user stories and a prioritised roadmap.',
-      'As Financial Controller: prepared budgets, forecasts and cash flow reports, plus quarterly and annual reports for management. Accountants handled payments; my side was finance and reporting.',
-      'As Financial Controller: reported on receivables, payables and payroll, compiled data for the external tax provider, worked with auditors and wrote SOPs for the finance and accounting team.',
-      'Reduced management report preparation from a day to about 2 hours with Power BI dashboards connected to the monthly P&L.',
+    summary: 'Product Owner of an internal AI finance platform, after a year as the controller who used it.',
+    key: [
+      'Turned the finance team’s pain points into PRDs, user stories and a prioritised roadmap for an internal platform of 7 AI agents, which the engineering team builds.',
+      'Helped cut the month-end close from about a week to 2-3 hours (working-time estimate) with the platform and the engineering team, keeping a human review on every close.',
+      'Redesigned management reports in Power BI around the questions leaders needed answered, cutting preparation from about a day to 2 hours.',
     ],
-    tools: 'Budgeting, forecasting, cash flow, PRD, backlog and roadmap, Power BI, Excel',
+    more: [
+      'Worked on Zoho integration requirements, and supported ERP requirements gathering and sign-off with the Finance, Operations, PMO and Technology teams.',
+      'As Financial Controller: budgets, forecasts, a six-month cash plan, plan-versus-actual analysis, and monthly, quarterly and annual reports.',
+      'As Financial Controller: documented finance SOPs after an audit.',
+      'In business development: support client discovery, outreach and pitching for 2 leads in Qatar.',
+    ],
+    tools: 'PRD, user stories, roadmap, Jira, Power BI, Excel',
+    featured: true,
+    link: { href: '/work/intelligent-finance-platform/', label: 'Read the platform case study' },
+  },
+  {
+    org: 'PwC Vietnam',
+    context: 'Salesforce CRM rollout for a banking client',
+    role: 'Salesforce Consulting Intern',
+    start: 'Aug 2026',
+    end: 'Oct 2026',
+    summary: 'Requirements, UAT and PMO support on a bank’s CRM rollout.',
+    key: [
+      'Wrote the BRD, the handover document and 6 user stories for the Opportunity and Lead Management module.',
+      'Supported retesting of 12 UAT defects with development, QA, architecture and DevOps.',
+    ],
+    more: ['Supported PMO coordination and project tracking.'],
+    tools: 'BRD, user stories, UAT; Salesforce as project context',
+    featured: true,
   },
   {
     org: 'AVT Consulting and Technology',
@@ -80,11 +99,11 @@ export const jobs: Job[] = [
     role: 'Project Management Intern',
     start: 'Jul 2025',
     end: 'Oct 2025',
-    summary: 'Requirements and sprint coordination for an AI product, joining mid-project.',
-    did: [
-      'Defined customer journeys and functional and non-functional requirements (PRD, BRD, SRS).',
-      'Coordinated sprint planning across business, tech and design for 3 of the project’s 5 Scrum sprints.',
-      'Co-organised 2 product demo sessions at Startup Showcase Expo 2025 x VINASA for 60+ attendees.',
+    summary: 'Requirement documents and Scrum support for an AI product.',
+    key: [
+      'Prepared and maintained PRD, BRD and SRS documents, covering functional and non-functional requirements.',
+      'Hosted daily stand-ups and took part in 3 of the project’s 5 sprints, working with business, technology and design teams.',
+      'Co-supported 2 product demos at Startup Showcase Expo 2025 x VINASA for 60+ attendees.',
     ],
     tools: 'PRD, BRD, SRS, Scrum, Jira',
   },
@@ -94,10 +113,10 @@ export const jobs: Job[] = [
     role: 'AI Quality Assurance Analyst Intern',
     start: 'Jun 2025',
     end: 'Feb 2026',
-    summary: 'Quality checks on AI training data.',
-    did: [
-      'Flagged mislabelled samples in AI model training data for retraining during UAT.',
-      'Contributed to redesigning annotation and data-mapping pipelines.',
+    summary: 'Quality checks on AI training data and model outputs.',
+    key: [
+      'Checked AI model outputs against functional requirements, and flagged mislabelled or inconsistent samples for retraining.',
+      'Supported UAT and data validation, and contributed to annotation specifications and data-mapping documents.',
     ],
   },
   {
@@ -106,44 +125,38 @@ export const jobs: Job[] = [
     role: 'Sales and Marketing Associate',
     start: 'Jul 2024',
     end: 'Feb 2025',
-    summary: 'Customer segmentation and paid social for a B2B service.',
-    did: [
-      'Segmented the market into 3 customer groups and improved Instagram ad targeting through A/B testing.',
-      'Evaluated campaign ROI and turned it into growth actions: newsletters, promotions, outreach, a referral programme and partnerships.',
+    summary: 'Sales and social media for a photo editing service.',
+    key: [
+      'Worked on direct sales, newsletters and paid ads while the company’s Instagram grew from just over 600 to more than 1,000 followers.',
     ],
   },
 ];
 
 export const skills = [
   {
-    name: 'Business and product thinking',
-    items: 'Problem framing, user research, PRDs, user stories and acceptance criteria, roadmaps, journey maps',
-    where: 'Product Owner of the ATNS finance platform; Kip and Floaty; the H4TF product case',
+    name: 'Business analysis',
+    items: 'Requirements discovery, BRD, SRS, user stories, use cases, UML diagrams, process flows, UAT support',
+    where: 'SmartOSC, PwC, ATNS, AVT',
   },
   {
-    name: 'Business analysis and delivery',
-    items: 'BRD, FRD, SRS, use cases, BPMN process flows, UAT, Agile Scrum, Jira, Confluence, Salesforce',
-    where: 'Bank CRM release at PwC; fintech requirements at SmartOSC',
+    name: 'Product',
+    items: 'PRDs, roadmap and prioritisation, problem framing, scope decisions, testing support',
+    where: 'ATNS platform, Kip, Floaty',
   },
   {
-    name: 'Data and analytics',
-    items: 'SQL, Python (pandas), R for panel econometrics and time series, Power BI, Excel, simple simulation',
-    where: 'Reset readiness SQL analysis; graduation thesis; Power BI reporting at ATNS; the loan maths in Floaty',
+    name: 'Data',
+    items: 'SQL, Power BI, Excel, Python (pandas), R',
+    where: 'ATNS reporting, Reset readiness, thesis',
   },
   {
-    name: 'Finance and strategy',
-    items: 'Budgeting, forecasting, cash flow, month-end close, quarterly and annual reporting, receivables and payables, audit and tax support, SOPs, business plans',
-    where: 'Financial Controller, then business development, at ATNS',
+    name: 'Domain',
+    items: 'Payments and reconciliation, month-end close, budgeting and forecasting, CRM, AI output quality',
+    where: 'SmartOSC, ATNS, PwC, Tbrain.AI',
   },
   {
-    name: 'AI and automation',
-    items: 'AI agents in finance workflows, Gemini API, prompt design, n8n workflow automation',
-    where: 'ATNS platform; contract reading in Floaty; Shotlist; AI QA at Tbrain.AI',
-  },
-  {
-    name: 'Shipping and quality',
-    items: 'Acceptance criteria turned into automated checks, accessibility (WCAG AA, axe), release checks, free-tier hosting (Vercel, Supabase, Cloudflare Pages)',
-    where: 'Kip and Floaty (working demos); release checks against the real close at ATNS',
+    name: 'Tools',
+    items: 'Jira, Miro, draw.io, Figma, Google Slides',
+    where: 'Client and team documentation',
   },
 ];
 
@@ -158,10 +171,11 @@ export const education = [
 
 export const awards = [
   { title: 'Semi-finalist, H4TF Product Management Season 3', note: 'Home Credit Vietnam × AIESEC, team leader, 2026' },
-  { title: 'Consolation Prize, FTU Student Scientific Research', note: 'Economic uncertainty and food security in Vietnam, 2026' },
+  { title: 'DataCamp SQL Associate and Python Developer Associate', note: '2026' },
+  { title: 'Business Analysis Foundation, Hai Lua', note: '2025' },
   { title: 'Product Management Essentials, Coursera', note: '2024' },
-  { title: 'DataCamp SQL Associate', note: '2026' },
-  { title: 'Youth Union Secretary, FTU', note: 'Leading a 28-person class team for 3 years' },
+  { title: 'Consolation Prize, FTU Student Scientific Research', note: 'Economic uncertainty and food security in Vietnam, 2026' },
+  { title: 'Youth Union Secretary, FTU', note: 'Coordinating a class group of 28 students, since 2023' },
 ];
 
 export type Status = { label: string; tone: 'shipped' | 'demo' | 'proto' };
@@ -171,50 +185,40 @@ export type Work = {
   title: string;
   kind: string;
   status: Status;
-  myRole: string;
   when: string;
-  lead: string;
-  points: string[];
-  tags: string[];
+  problem: string;
+  myPart: string;
+  decision: string;
+  evidence: string;
   live?: { href: string; label: string };
   code?: string;
   shots?: { desktop?: string; phone?: string; alt: string };
-  figure?: { src: string; w: number; h: number; alt: string };
 };
 
-// Order = order on the home page. The work product comes first: it is the only one with real users and results.
-// Kip second (the most complete personal project), Floaty third, then the SQL analysis built on Floaty's question.
+// Order = order on the home page. The work product comes first: it is the only one in real use.
 export const work: Work[] = [
   {
     slug: 'intelligent-finance-platform',
     title: 'Intelligent Finance Platform',
     kind: 'Work product at ATNS InfoTech',
     status: { label: 'In use internally', tone: 'shipped' },
-    myRole: 'Product Owner (and Financial Controller until September 2026); the engineering team builds it',
     when: 'October 2025 to now',
-    lead: 'An internal platform with 7 AI agents for invoices, bank reconciliation and expense checks. I am its Product Owner, and as Financial Controller until September 2026 I also used it every month.',
-    points: [
-      'Month-end close from about a week to 2-3 hours',
-      'Management reports from a day to about 2 hours',
-      'About 94% of AI outputs correct, so a person still reviews each close',
-    ],
-    tags: ['AI', 'Finance', 'Product ownership'],
+    problem: 'Month-end close took about a week of manual entry and checking, so management saw the numbers late.',
+    myPart: 'Product Owner: requirements, user stories and roadmap. The engineering team builds the platform and its 7 AI agents.',
+    decision: 'Keep a person reviewing every close, because the AI is right about 94% of the time on common tasks, not always.',
+    evidence: 'Close time from about a week to 2-3 hours, a working-time estimate that includes the review.',
   },
   {
     slug: 'kip',
     title: 'Kip',
     kind: 'Personal project',
     status: { label: 'Working demo, simulated banks', tone: 'demo' },
-    myRole: 'Solo: research, requirements, product decisions and delivery',
     when: 'December 2026',
-    lead: 'A demo for people in Vietnam who have just sent money to a scammer. They file one structured report to their own bank and can follow its progress, while bank staff handle the same case in a separate view. The design follows the Vietnam Banks Association’s reporting process.',
-    points: [
-      'Turned the banking association’s reporting process (Decision 71) into an 8-state case lifecycle with clear owners',
-      'Customer app and bank console share one append-only case history',
-      'Two product reviews of the first build found eight P0 gaps; all eight are fixed',
-    ],
-    tags: ['Fintech', 'B2B2C', 'Working product'],
-    live: { href: 'https://kip-navy.vercel.app', label: 'Try the live demo' },
+    problem: 'People who have just sent money to a scammer report late or incompletely, and then hear nothing from the bank.',
+    myPart: 'Solo project: research, requirements, product decisions and reviews.',
+    decision: 'Design for the victim’s own bank, not an e-wallet, after reading the banking association’s Decision 71.',
+    evidence: 'A live demo, 8 case states and 10 transitions checked in the database, and public code and tests.',
+    live: { href: 'https://kip-navy.vercel.app', label: 'Open the live demo' },
     code: 'https://github.com/hqanhpham-dot/kip',
     shots: { desktop: '/img/kip-queue.webp', phone: '/img/kip-case.webp', alt: 'Kip: the bank console’s case queue, with the customer’s case timeline on a phone' },
   },
@@ -223,95 +227,51 @@ export const work: Work[] = [
     title: 'Floaty',
     kind: 'Personal project',
     status: { label: 'Public working app, no tracked users yet', tone: 'demo' },
-    myRole: 'Solo: product decisions, requirements, design and build',
     when: 'December 2026',
-    lead: 'Many home and car loans in Vietnam start with a low promotional rate and then float. Floaty estimates what a borrower will pay after the promotion ends, and compares keeping the loan, paying part of it early, or refinancing.',
-    points: [
-      'Loan maths is plain code, checked against an independently written reference in 6 cases',
-      'AI only reads contract images; every field it suggests waits for the user to confirm it',
-      'No account or bank connection; loan data stays in the browser. AI reading is limited to built-in sample contracts, so no real contract leaves the phone',
-    ],
-    tags: ['Fintech', 'Consumer', 'Working product'],
-    live: { href: 'https://floaty-ibow.vercel.app/#/mau', label: 'Try it with sample data' },
+    problem: 'Borrowers cannot easily see what they will pay once a promotional loan rate ends.',
+    myPart: 'Solo project: requirements, scope, product decisions and reviews.',
+    decision: 'Let AI only read the contract. The user confirms every field, and ordinary code does all the loan maths.',
+    evidence: 'A live app, 196 unit tests, and 6 loan cases checked against an independent calculation.',
+    live: { href: 'https://floaty-ibow.vercel.app/#/mau', label: 'Open it with sample data' },
     code: 'https://github.com/hqanhpham-dot/floaty',
     shots: { phone: '/img/fl-loan.webp', alt: 'Floaty on a phone: a sample home loan showing the payment after the promo period ends' },
-  },
-  {
-    slug: 'reset-readiness',
-    title: 'Reset readiness',
-    kind: 'Personal project, SQL analysis',
-    status: { label: 'Analysis on synthetic data', tone: 'proto' },
-    myRole: 'Solo: question, synthetic data design, SQL, analysis and recommendation',
-    when: 'December 2026',
-    lead: 'The lender’s side of Floaty. On a synthetic book of 40,000 home loans, I used SQL to size the wave of loans leaving their promo rate, find who will struggle, rank who to call first, and read a randomised pilot of an early warning.',
-    points: [
-      'In the pilot, late payments of 30+ days fell from 3.66% to 2.57%, but customers leaving rose from 6.97% to 9.29%',
-      'On stated cost assumptions, warning everyone loses about 147m ₫ per 1,000 customers',
-      'Recommends pairing the warning with a retention step and a three-arm test',
-    ],
-    tags: ['SQL', 'Experiment', 'Lending'],
-    code: 'https://github.com/hqanhpham-dot/floaty/tree/main/analytics',
-    figure: { src: '/img/rr-experiment.svg', w: 520, h: 354, alt: 'Chart from the pilot: late payments fall with the warning, while customers refinancing out rise' },
   },
 ];
 
 export const moreWork = [
-  { title: '9 to 5: Office Survival', note: 'Playable browser game, side project, 2026', text: 'A comedy game about a first day at work, with inbox, invoice, reconciliation and presentation mini-games and 12 endings. Tested with automated playthroughs; not yet with real players.', href: '/work/office-survival/' },
-  { title: 'Shotlist', note: 'Prototype, not hosted, one day, 2026', text: 'Turns a product brief into three video ad concepts, nine hooks to test and checked prompts for video models.', href: '/work/shotlist/' },
-  { title: 'Home Credit Vietnam product case', note: 'AIESEC H4TF, team leader, semi-finalist, 2026', text: 'Reframed a lending complaint as a decision-confidence problem through user research, then designed a Customer, System, AI and Human workflow in BPMN with a 5-phase rollout plan.' },
-  { title: 'Determinants of Vietnam’s pharmaceutical imports', note: 'Graduation thesis in progress, FTU', text: 'A gravity-model panel of 649 observations across 59 exporting countries, estimated with PPML and fixed effects and tested with 13 robustness checks in R.' },
-  { title: 'Economic uncertainty and food security in Vietnam', note: 'Student research, consolation prize, 2026', text: 'A monthly 2008-2023 series with a PCA-based digitalisation index, estimated with ARDL models.' },
-  { title: 'Retail fulfilment BI analysis', note: 'Independent project', text: 'Found a warehouse-level fulfilment anomaly through SQL root-cause analysis of a synthetic 6,000-order dataset across 4 regions and 3 warehouses.' },
+  { title: 'Reset readiness', note: 'SQL analysis on synthetic data, 2026', text: 'The lender’s side of Floaty: 10 SQL queries on 40,000 synthetic home loans to find who may struggle when promo rates end, and whether an early warning is worth sending.', href: '/work/reset-readiness/' },
+  { title: 'Home Credit Vietnam product case', note: 'H4TF, team leader, semi-finalist, 2026', text: 'With the team, reframed a digital lending complaint as a problem of decision confidence, and designed a Customer, System, AI and Human workflow with a five-phase rollout roadmap.' },
+  { title: '9 to 5: Office Survival', note: 'Playable browser game, side project, 2026', text: 'A comedy game about a first day at work, with inbox, invoice, reconciliation and presentation mini-games and 12 endings.', href: '/work/office-survival/' },
+  { title: 'Shotlist', note: 'Prototype, not hosted, 2026', text: 'Turns a product brief into three video ad concepts, nine hooks to test and checked prompts for video models.', href: '/work/shotlist/' },
+  { title: 'Vietnam’s pharmaceutical imports', note: 'Graduation thesis in progress, FTU', text: 'What drives Vietnam’s pharmaceutical imports, studied with a gravity model in R.' },
+  { title: 'Economic uncertainty and food security in Vietnam', note: 'Student research, consolation prize, 2026', text: 'A time-series study with ARDL models.' },
+  { title: 'Retail fulfilment analysis', note: 'Independent project, synthetic data', text: 'Located a warehouse-level fulfilment anomaly in about 6,000 synthetic orders with Python, SQL and Excel.' },
 ] as { title: string; note: string; text: string; href?: string }[];
 
-// Artifacts on the case-study pages, listed on the home page for BA and product hiring managers.
+// Documents shown on the home page. All of them come from Kip, a personal project, so nothing here is a client document.
 export const samples = [
-  { type: 'BPMN', title: 'Reporting a scam transfer, across four parties', what: 'Victim, Kip, the victim’s bank and the receiving bank, following Decision 71.', href: '/work/kip/#process' },
-  { type: 'State model', title: 'Kip case lifecycle and who may change it', what: '8 states, 10 transitions, each owned by one role and enforced in the database.', href: '/work/kip/#lifecycle' },
-  { type: 'Business rules', title: 'Permissions and rules in Kip', what: 'What a customer, staff member, team lead and support can see and do.', href: '/work/kip/#rules' },
-  { type: 'Before / after', title: 'Month-end close at ATNS', what: 'Manual steps before, AI agents plus a human review gate after.', href: '/work/intelligent-finance-platform/#before-after' },
-  { type: 'Data flow', title: 'Where AI stops and plain calculation starts in Floaty', what: 'What stays in the browser, what is sent to the AI service, and what the user must confirm.', href: '/work/floaty/#architecture' },
-  { type: 'SQL analysis', title: 'Who to call first when promo rates end', what: 'A scored priority list built with window functions and a running balance total.', href: '/work/reset-readiness/#priority' },
-  { type: 'Experiment readout', title: 'A warning that cut late payments but pushed customers out', what: 'A randomised pilot with a guardrail metric, a power check and a value model.', href: '/work/reset-readiness/#experiment' },
-  { type: 'Prioritisation', title: 'Review findings ranked P0 to P2', what: 'Gaps found in my own builds, why each was ranked, and what shipped.', href: '/work/kip/#reviews' },
+  { type: 'BRD excerpt', title: 'Business need, scope and measures', what: 'Why the product exists, what is in and out, and what is still an assumption.', href: '/ba-documentation/#brd' },
+  { type: 'User stories', title: 'Five stories with acceptance criteria', what: 'Given, When, Then, including what happens when the user has no answer.', href: '/ba-documentation/#stories' },
+  { type: 'Use case and flow', title: 'Asking a customer for missing details', what: 'Main flow, alternatives and exceptions, with a swimlane diagram.', href: '/ba-documentation/#use-case' },
+  { type: 'Traceability', title: 'From requirement to rule to test', what: 'Ten requirements, each linked to the automated test that checks it.', href: '/ba-documentation/#traceability' },
 ];
 
-// Each BA skill with the evidence for it. "At work" comes from the CV; "On this site" links to artifacts.
+// Each BA skill with the evidence for it, shown on the BA documentation page.
 export const competencies = [
-  { skill: 'Requirement elicitation', work: 'Finance team pain points into PRDs at ATNS; a global client’s requirements at SmartOSC', site: 'Kip and Floaty problem framing from regulation and press cases' },
-  { skill: 'BRD, FRD, SRS', work: 'BRD for a bank’s CRM module at PwC; PRD, BRD and SRS at AVT', site: 'Kip business rules and permissions' },
-  { skill: 'User stories and acceptance criteria', work: 'User stories at PwC and SmartOSC', site: 'Kip and Floaty: business rules written down, then kept as automated tests' },
-  { skill: 'Process modelling (BPMN)', work: 'Process flows at SmartOSC; 4-lane BPMN in the H4TF case', site: 'Kip reporting process; ATNS before and after' },
-  { skill: 'Stakeholder management', work: 'Weekly and monthly status reports as PMO; working with development, QA, architecture and DevOps on UAT retesting at PwC', site: 'Kip stakeholder map' },
-  { skill: 'UAT and release checks', work: 'Supported retesting of 12 UAT defects at PwC; each ATNS feature checked against a live close', site: 'Test evidence on the Kip and Floaty pages' },
-  { skill: 'SQL and data analysis', work: 'Power BI reporting on the monthly P&L at ATNS; DataCamp SQL Associate', site: 'Reset readiness: 10 SQL queries, a randomised pilot readout and a value model; KPI definitions in Kip' },
-  { skill: 'Agile delivery', work: 'Scrum at SmartOSC and AVT; backlog and roadmap at ATNS', site: 'Review rounds and release order in Kip and Floaty' },
+  { skill: 'Requirements discovery', work: 'Client workshops on payment rules at SmartOSC; finance team pain points at ATNS', site: 'The payment questions; Kip’s problem framing', href: '/work/payment-requirements/#questions' },
+  { skill: 'BRD, SRS, PRD', work: 'BRD and SRS at SmartOSC; BRD at PwC; PRDs at ATNS; all three at AVT', site: 'BRD excerpt for Kip', href: '/ba-documentation/#brd' },
+  { skill: 'User stories', work: 'SmartOSC, ATNS, and 6 stories at PwC', site: 'Five stories with acceptance criteria', href: '/ba-documentation/#stories' },
+  { skill: 'Process and system diagrams', work: 'Use case, sequence and swimlane activity diagrams at SmartOSC', site: 'Kip’s reporting process across four parties', href: '/work/kip/#process' },
+  { skill: 'Stakeholder work', work: 'Clients at SmartOSC; Finance, Operations, PMO and Technology teams at ATNS', site: 'Kip’s stakeholder map', href: '/work/kip/#stakeholders' },
+  { skill: 'UAT support', work: 'Retesting of 12 UAT defects at PwC; testing support at ATNS', site: 'Traceability matrix', href: '/ba-documentation/#traceability' },
+  { skill: 'Prioritisation', work: 'Roadmap and feature priorities with engineering at ATNS', site: 'Review findings ranked P0 to P2 in Kip', href: '/work/kip/#reviews' },
+  { skill: 'Data analysis', work: 'Power BI and Excel reporting at ATNS', site: 'Reset readiness in SQL', href: '/work/reset-readiness/' },
 ];
 
 // How I work: one method, each step backed by something on this site.
 export const method = [
-  {
-    n: '01',
-    title: 'Start from the rules and the data',
-    text: 'Before designing Kip, I read the banking association’s scam-reporting process. It showed that the report goes through the victim’s own bank, which changed who the product is for.',
-    proof: { label: 'Kip: the problem', href: '/work/kip/#problem' },
-  },
-  {
-    n: '02',
-    title: 'Keep the scope small',
-    text: 'Floaty has no account, no bank connection and no lending features. Leaving these out kept privacy, running cost and regulatory questions simple.',
-    proof: { label: 'Floaty: scope', href: '/work/floaty/#scope' },
-  },
-  {
-    n: '03',
-    title: 'Test with real work',
-    text: 'At ATNS, each feature is checked against an actual month-end close before release, not only against test data. Both personal projects run as working demos.',
-    proof: { label: 'ATNS: approach', href: '/work/intelligent-finance-platform/#approach' },
-  },
-  {
-    n: '04',
-    title: 'Review the first version',
-    text: 'After a first version, I list the problems a user would run into and fix the most important ones first. In Kip, this found a KPI that was counting the wrong cases.',
-    proof: { label: 'Kip: PM reviews', href: '/work/kip/#reviews' },
-  },
+  { title: 'Start from the rules and the data', text: 'Reading the banking association’s process showed that a scam report goes through the victim’s own bank. That changed who Kip is for.', proof: { label: 'Kip: the problem', href: '/work/kip/#problem' } },
+  { title: 'Ask about the exceptions early', text: 'On the payment platform, I asked how failed and mismatched payments should be handled before writing the requirements for them.', proof: { label: 'The payment questions', href: '/work/payment-requirements/#questions' } },
+  { title: 'Keep the scope small', text: 'Floaty has no account, no bank connection and no lending features, which kept privacy, cost and regulation simple.', proof: { label: 'Floaty: scope', href: '/work/floaty/#scope' } },
+  { title: 'Review the first version', text: 'I list the problems a user would run into and fix the most important first. In Kip, this found a KPI that was counting the wrong cases.', proof: { label: 'Kip: reviews', href: '/work/kip/#reviews' } },
 ];

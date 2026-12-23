@@ -82,9 +82,16 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; line-height: 1.1; text-wrap: balan
 .sec-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: end; border-top: 1px solid var(--ink); padding-top: 18px; margin-bottom: clamp(28px, 4vw, 48px); }
 .sec-head h2 { font-family: var(--serif); font-size: var(--step-3); letter-spacing: -0.015em; }
 .sec-head p { margin: 0; color: var(--mute); max-width: 34em; justify-self: end; }
-section.block { padding-top: clamp(64px, 9vw, 120px); }
+section.block { padding-top: clamp(52px, 8vw, 104px); scroll-margin-top: 20px; }
 
 .tag { display: inline-block; font-size: 12.5px; color: var(--mute); border: 1px solid var(--line-2); border-radius: 99px; padding: 1px 10px; margin: 0 6px 6px 0; }
+
+/* What is real: in use, working demo, prototype. Used on the home page, case studies and diagrams. */
+.status-chip { display: inline-block; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; font-weight: 600; color: var(--ink-2); border: 1px solid var(--line-2); border-radius: 3px; padding: 2px 8px; background: var(--paper); }
+.status-chip.shipped { color: #2f5233; border-color: #9fb59c; }
+.status-chip.demo { color: var(--navy); border-color: #a9b6c9; }
+.status-chip.proto { color: var(--mute); }
+.status-chip.proposed { color: var(--burgundy); border-color: #d2a9b1; }
 
 @media (max-width: 760px) {
   .sec-head { grid-template-columns: minmax(0, 1fr); }

@@ -8,7 +8,9 @@ const year = new Date().getFullYear();
     <ul>
       <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
       <li><a href={profile.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
-      <li><a href={profile.cv} download>CV (PDF)</a></li>
+      <li><a href="https://github.com/hqanhpham-dot" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href={profile.cv} target="_blank" rel="noopener">CV (PDF)</a></li>
+      <li><a href="/ba-documentation/">BA documents</a></li>
       <li><a href="/journal/">Journal</a></li>
     </ul>
     <p class="small">© {year} {profile.nameAscii}. Built with Astro, hosted on Cloudflare Pages.</p>

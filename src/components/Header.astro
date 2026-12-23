@@ -3,10 +3,10 @@ import { profile } from '../data/site';
 interface Props { current?: string }
 const { current = '' } = Astro.props;
 const links = [
-  { href: '/#work', label: 'Work', key: 'work' },
-  { href: '/#about', label: 'About', key: 'about' },
   { href: '/#experience', label: 'Experience', key: 'experience' },
-  { href: '/journal/', label: 'Journal', key: 'journal' },
+  { href: '/#work', label: 'Projects', key: 'work' },
+  { href: '/ba-documentation/', label: 'BA documents', key: 'documents' },
+  { href: '/#about', label: 'About', key: 'about' },
   { href: '/#contact', label: 'Contact', key: 'contact' },
 ];
 ---
@@ -23,7 +23,7 @@ const links = [
           <li><a href={l.href} data-key={l.key} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a></li>
         ))}
       </ul>
-      <a class="cv" href={profile.cv} download>Download CV</a>
+      <a class="cv" href={profile.cv} target="_blank" rel="noopener">View CV<span class="sr"> (PDF, opens in a new tab)</span></a>
     </nav>
   </div>
 </header>
@@ -48,7 +48,7 @@ const links = [
   .menu-btn[aria-expanded='true'] .lines i:first-child { transform: translateY(3.75px) rotate(45deg); }
   .menu-btn[aria-expanded='true'] .lines i:last-child { transform: translateY(-3.75px) rotate(-45deg); }
 
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
     .menu-btn { display: block; }
     .nav { position: fixed; inset: 68px 0 auto 0; background: var(--ivory); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--gutter) 24px; display: none; }
     .nav.open { display: flex; }
