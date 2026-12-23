@@ -152,13 +152,13 @@ const rounds = [
     </ol>
     <div class="phones2">
       <figure><img src="/img/fl-compare.webp" alt="Keep, prepay or refinance: the comparison form pre-filled with the recorded 12% rate" width="560" height="1106" loading="lazy" decoding="async" /><figcaption>Keep, prepay or refinance, pre-filled with the rate the user recorded</figcaption></figure>
-      <figure><img src="/img/fl-month.webp" alt="Monthly check-in screen" width="560" height="1106" loading="lazy" decoding="async" /><figcaption>A monthly check-in turns a one-off calculation into a habit</figcaption></figure>
+      <figure><img src="/img/fl-month.webp" alt="Monthly check-in screen" width="560" height="1106" loading="lazy" decoding="async" /><figcaption>The monthly check-in, where the user records what they paid</figcaption></figure>
     </div>
   </section>
 
   <section id="ai">
     <h2>What AI does, what code does</h2>
-    <p>AI is used for one task it is good at, reading a messy document, and kept away from the numbers.</p>
+    <p>AI has one task, which is reading the contract. The table shows who does what at each step.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Task</th><th>AI</th><th>Plain code and the user</th></tr></thead>
       <tbody>{split.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
@@ -290,11 +290,7 @@ const rounds = [
 
   <section id="lessons">
     <h2>Lessons</h2>
-    <div class="pairs">
-      <div><h3>Say when a number is not known</h3><p>With money, “not known yet” is safer than a precise number that may be wrong.</p></div>
-      <div><h3>Keep rules consistent across screens</h3><p>The most serious bug came from two screens applying different rules.</p></div>
-      <div><h3>A narrow scope helps</h3><p>Keeping Floaty as a calculator and organiser made privacy, cost and regulation easier to manage.</p></div>
-    </div>
+    <p>The most serious bug came from two screens applying different rules to the same loan. Leaving out accounts, lending and referrals made privacy and regulation much easier to handle.</p>
     <p class="note">Sources for the borrower stories: Báo Đầu Tư (29 Nov 2026), CafeF (8 and 28 Oct 2026), Tiền Phong (8 Oct 2026). Code: <a href="https://github.com/hqanhpham-dot/floaty" target="_blank" rel="noopener">github.com/hqanhpham-dot/floaty</a>.</p>
   </section>
 </CaseStudy>

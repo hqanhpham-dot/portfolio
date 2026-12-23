@@ -11,14 +11,12 @@ Then I read what the largest e-wallet in Vietnam says about its own fraud work. 
 
 ## A different question
 
-So I asked a different question: what happens **after** the money has left?
+So I asked what happens **after** the money has left.
 
-The answer, from the reports I read, was uncomfortable. A victim calls a hotline, is told to go to the police, waits for a document, and only then does the bank-to-bank request start. Meanwhile the money moves through several accounts within hours. Nobody tells the victim where their case stands, and that silence is exactly where "recovery" scammers step in.
+From the reports I read, a victim calls a hotline, is told to go to the police, waits for a document, and only then does the bank-to-bank request start. Meanwhile the money moves through several accounts within hours. Nobody tells the victim where their case stands, and "recovery" scammers take advantage of that.
 
 That question eventually became [Kip](/work/kip/): a way for a victim to get a complete report to their own bank fast, and to see who is acting on it.
 
 ## What I'm taking from it
 
-- **Check the market before you fall for your own idea.** An hour of reading would have saved me a day of building.
-- **A working prototype is not the same as a good bet.** The first project was more finished than the second for a while. It still was not worth finishing.
-- **The interesting problems are often at the handoffs** between people and institutions, not inside a single screen.
+An hour of reading would have saved me a day of building. For a while the first project was more finished than the second, and it still was not worth finishing.

@@ -1,7 +1,7 @@
 ---
 import CaseStudy from '../layouts/CaseStudy.astro';
 import Flow from '../components/Flow.astro';
-import { competencies, method } from '../data/site';
+import { competencies } from '../data/site';
 import { repo, stories, rules, trace } from '../data/ba';
 const toc = [
   { id: 'overview', label: 'How they fit together', group: 'Sample documents' },
@@ -11,8 +11,7 @@ const toc = [
   { id: 'business-rules', label: 'Business rules' },
   { id: 'traceability', label: 'Traceability matrix' },
   { id: 'more', label: 'More diagrams and tables' },
-  { id: 'skills', label: 'Where each skill was used', group: 'How I work' },
-  { id: 'method', label: 'How I approach a problem' },
+  { id: 'skills', label: 'Where each skill was used', group: 'My experience' },
 ];
 
 // What each document is for, in the order a BA would usually need them.
@@ -29,7 +28,7 @@ const guide = [
   title="BA documentation"
   seoTitle="BA documentation: BRD, user stories, use case, traceability"
   description="Sample business analysis documents: a BRD excerpt, user stories with acceptance criteria, a use case with a swimlane flow, business rules and a traceability matrix."
-  lede="Five sample documents about one product. Together they take a business need all the way to the test that checks it."
+  lede="Five sample documents about one product. They follow the requirements from the business need to the tests."
   facts={[
     { k: 'Based on', v: 'Kip, my personal project: a scam-report demo with simulated banks' },
     { k: 'How they were made', v: 'Written after the demo was working, from its rules and tests, with AI help' },
@@ -63,7 +62,7 @@ const guide = [
 
   <section id="brd">
     <h2>BRD excerpt</h2>
-    <p class="use"><strong>Purpose:</strong> to agree on the problem and the limits before anyone discusses screens. I mark each statement as verified or assumed, so nobody mistakes a guess for a fact.</p>
+    <p class="use"><strong>Purpose:</strong> to agree on the problem and the limits before anyone discusses screens. I mark each statement as verified or assumed.</p>
     <h3>Business need</h3>
     <p>After a scam transfer, the victim’s own bank needs a complete report before it can send a request to the receiving bank. Reports often arrive with details missing, and each missing detail can mean another round of questions.</p>
     <h3>Objectives</h3>
@@ -110,7 +109,7 @@ const guide = [
 
   <section id="use-case">
     <h2>Use case and flow</h2>
-    <p class="use"><strong>Purpose:</strong> to show the conversation between people and the system step by step. A user story says what is needed. This shows the order, the handoffs and the exits.</p>
+    <p class="use"><strong>Purpose:</strong> to show the conversation between people and the system step by step. It adds the order of the steps, and what happens when something goes wrong.</p>
     <div class="tablewrap fit"><table class="uc">
       <tbody>
         <tr><th scope="row">Use case</th><td>UC-02, Request missing information</td></tr>
@@ -193,13 +192,6 @@ const guide = [
       <thead><tr><th>Skill</th><th>At work</th><th>On this site</th></tr></thead>
       <tbody>{competencies.map((c) => <tr><td><strong>{c.skill}</strong></td><td>{c.work}</td><td><a href={c.href}>{c.site}</a></td></tr>)}</tbody>
     </table></div>
-  </section>
-
-  <section id="method">
-    <h2>How I approach a problem</h2>
-    <div class="pairs">
-      {method.map((m) => <div><h3>{m.title}</h3><p>{m.text} <a href={m.proof.href}>{m.proof.label}</a></p></div>)}
-    </div>
   </section>
 </CaseStudy>
 
