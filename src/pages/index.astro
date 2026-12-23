@@ -213,9 +213,11 @@ const test = trace.find((t) => t[2] === 'BR-01')!;
     <h2 class="h-sec">About</h2>
     <div class="about">
       <div class="about-text">
-        <p>I study International Economics and came to business analysis through finance. At ATNS I helped close the books every month, and a lot of that week was typing, matching and checking. When the company set out to build a platform for that work, I was one of its users and also wrote its requirements. That kind of work is what I do now at SmartOSC, for payments.</p>
-        <p>On Kip, Floaty and 9 to 5 I make the product decisions myself, including what to leave out. Business analysis is the work I want to keep getting better at, and I have a long-term interest in product management.</p>
-        {posts.length > 0 && <p>I keep a small <a href="/journal/">journal</a>. The latest entry is {posts.slice(0, 1).map((p) => <a href={`/journal/${p.id}/`}>{p.data.title}</a>)}.</p>}
+        <p>I study International Economics and came to business analysis through finance. At ATNS I worked in finance and accounting and helped close the books every month. A lot of that week was typing, matching and checking one record against another.</p>
+        <p>When the company started building a platform for that work, I was one of the people who would use it. I also helped turn what the finance team needed into requirements for the engineers. That is how I got interested in business analysis.</p>
+        <p>Now I work on a payment platform at SmartOSC. Many of my questions there are about what should happen when something goes wrong, such as a payment that fails or two records that don't match.</p>
+        <p>Outside work I build Kip, Floaty and 9 to 5. For those I decide what to build, what comes first and what to leave out. Business analysis is the work I want to keep getting better at, and I have a long-term interest in product management.</p>
+        {posts.length > 0 && <p>I also keep a small <a href="/journal/">journal</a> about projects, ideas and decisions. The latest entry is {posts.slice(0, 1).map((p) => <a href={`/journal/${p.id}/`}>{p.data.title}</a>)}.</p>}
       </div>
       <dl class="cv-facts">
         <div><dt>Education</dt><dd>{education.title}<br />{education.where}<br />{education.when}. {education.note}</dd></div>
