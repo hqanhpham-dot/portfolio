@@ -3,7 +3,7 @@ import CaseStudy from '../../layouts/CaseStudy.astro';
 
 const toc = [
   { id: 'question', label: 'The business question' },
-  { id: 'data', label: 'Data and honesty note' },
+  { id: 'data', label: 'About the data' },
   { id: 'method', label: 'Method' },
   { id: 'wave', label: '1. Size of the wave' },
   { id: 'jump', label: '2. Who struggles' },
@@ -44,14 +44,15 @@ select priority, loan_id, round(100 * jump, 1) as jump_pct,
 from ranked order by priority;`;
 ---
 <CaseStudy
+  ogImage="/og/reset-readiness.png"
   title="Reset readiness: who struggles when promo rates end, and does a warning help?"
   seoTitle="Reset readiness SQL case study"
   description="A SQL analysis on a synthetic book of 40,000 Vietnamese home loans: the reset wave, payment shock, a priority list, a randomised warning pilot and its business value."
   lede="Floaty helps one borrower see what happens when their promo rate ends. This analysis asks the same question from the lender’s side: when thousands of loans leave their promo rate, who will struggle, and does warning them early actually help the customer and the bank?"
   facts={[
-    { k: 'My role', v: 'Solo: framing the question, designing the synthetic data, SQL, analysis and recommendation' },
+    { k: 'My role', v: 'The question, the synthetic data design, SQL, analysis and recommendation' },
     { k: 'When', v: 'December 2026' },
-    { k: 'Status', v: 'Analysis on synthetic data. No real bank or customer data' },
+    { k: 'Type', v: 'Personal project on synthetic data. No real bank or customer data' },
     { k: 'Tools', v: 'SQL (SQLite), Python standard library for data and charts' },
   ]}
   image="/img/rr-reset-wave.svg"
@@ -61,18 +62,18 @@ from ranked order by priority;`;
   caption="The reset wave in the synthetic book: 8,018 loans leave their promo rate in the next 12 months, with the largest payment jumps in the first two."
   code="https://github.com/hqanhpham-dot/floaty/tree/main/analytics"
   prev={{ href: '/work/floaty/', title: 'Floaty' }}
-  next={{ href: '/work/office-survival/', title: '9 to 5: Office Survival' }}
+  next={{ href: '/work/payment-requirements/', title: 'Payment platform requirements' }}
   toc={toc}
   status={{ label: 'Analysis on synthetic data', tone: 'proto' }}
 >
   <section id="question">
     <h2>The business question</h2>
-    <p>A retail lending team plans a “30 days before your rate changes” message, like the one in Floaty. Before sending it to everyone, the team needs to know whether it reduces late payments, whether it has side effects, and who should get a phone call instead of an app message.</p>
+    <p>Imagine a retail lending team that plans a “30 days before your rate changes” message, like the one in Floaty. Before sending it to everyone, they need to know whether it reduces late payments, whether it has side effects, and who should get a phone call instead of an app message.</p>
     <p class="pullq">Does an early warning help borrowers through the reset, and is it worth it for the bank?</p>
   </section>
 
   <section id="data">
-    <h2>Data and honesty note</h2>
+    <h2>About the data</h2>
     <p><strong>All data is synthetic.</strong> A script with a fixed seed builds a fictional book of 40,000 home loans in five tables: loans, monthly payments, the base rate, the warning experiment and in-app events. The shape follows how Vietnamese home loans are usually sold: a fixed promo rate for 6 to 36 months, then a base rate plus a margin, reset every three months, sometimes with a floor.</p>
     <p>Every effect in the data, including the effect of the warning, is an assumption written into the script. The SQL recovers what the script put in. The work shows the method and the reasoning, not facts about any real bank.</p>
   </section>
@@ -103,12 +104,12 @@ from ranked order by priority;`;
     <h2>3. Who to call first</h2>
     <p>For the 2,498 loans resetting in the next 90 days, each loan gets a simple score from 0 to 1: 45% payment jump, 35% repayments as a share of income after the reset, 20% recent late months. The weights are a starting assumption that a risk team could change. With an assumed capacity of 150 calls a week, the top 600 get a call. They average a +22% jump and 52% of income, against +13% and 38% for everyone else.</p>
     <p>A running total of balance shows how much of the book each extra call covers, which helps the team argue for more call capacity or less.</p>
-    <pre class="sql"><code>{sqlExcerpt}</code></pre>
+    <pre class="sql" tabindex="0" role="region" aria-label="SQL excerpt, scrollable"><code>{sqlExcerpt}</code></pre>
   </section>
 
   <section id="experiment">
     <h2>4. Did the warning work?</h2>
-    <p>Loans resetting from January to September 2026 were split at random, half with the warning and half without.</p>
+    <p>In the synthetic data, loans resetting from January to September 2026 were split at random, half with the warning and half without.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Measure</th><th>No warning</th><th>Warning</th><th>Test</th><th>Result</th></tr></thead>
       <tbody>{pilot.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{r[4]}</td></tr>)}</tbody>
@@ -120,11 +121,7 @@ from ranked order by priority;`;
   <section id="value">
     <h2>5. Is it worth it?</h2>
     <p>I assumed 25 million ₫ of cost for each loan that reaches 30 days late and 18 million ₫ of lost margin for each customer who leaves. Both are placeholders for finance to replace.</p>
-    <div class="figures">
-      <div><b>274m ₫</b><span>saved in collections per 1,000 warned customers</span></div>
-      <div><b>419m ₫</b><span>lost through customers who leave, per 1,000</span></div>
-      <div><b>11.7m ₫</b><span>the cost of a lost customer at which the warning breaks even</span></div>
-    </div>
+    <p>For every 1,000 customers warned, the bank would save about 274 million ₫ in collections and lose about 419 million ₫ through customers who leave. The warning breaks even only if a lost customer costs less than 11.7 million ₫.</p>
     <p>On these assumptions, warning everyone loses about 147 million ₫ per 1,000 customers. Splitting by payment jump did not change the answer: the warning cut late payments most in the high-jump group, but exits rose there too. The break-even figure tells finance which number matters most.</p>
   </section>
 
@@ -158,7 +155,7 @@ from ranked order by priority;`;
     <h2>Lessons</h2>
     <div class="pairs">
       <div><h3>Always add a guardrail metric</h3><p>Measured on late payments alone, the warning looks like a clear win. The refinancing guardrail changed the recommendation.</p></div>
-      <div><h3>Put the money on the table</h3><p>A short value model with stated assumptions turned two percentages into a decision, and showed which assumption to check first.</p></div>
+      <div><h3>Turn percentages into money</h3><p>A short cost model turned two percentages into a decision, and showed which assumption to check first.</p></div>
       <div><h3>Keep the scoring explainable</h3><p>A three-part score with written weights is easier for an operations team to trust and adjust than a model they cannot see into.</p></div>
     </div>
     <p class="note">Code, SQL and data generator: <a href="https://github.com/hqanhpham-dot/floaty/tree/main/analytics" target="_blank" rel="noopener">github.com/hqanhpham-dot/floaty/tree/main/analytics</a>. Running <code>python3 run_all.py</code> rebuilds the database and every result.</p>
@@ -167,8 +164,8 @@ from ranked order by priority;`;
 
 <style>
   .chart { margin: 24px 0; }
-  .chart img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+  .chart img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
   .chart.narrow img { max-width: 560px; }
-  .sql { overflow-x: auto; background: var(--paper, #f6f2ec); border: 1px solid var(--line); border-radius: 4px; padding: 16px 18px; font-size: 13.5px; line-height: 1.5; }
+  .sql { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; font-size: 13.5px; line-height: 1.5; }
   .sql code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 </style>

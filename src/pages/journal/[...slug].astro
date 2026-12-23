@@ -13,7 +13,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
 <Base title={post.data.title} description={post.data.description} type="article" current="journal">
   <div class="progress" aria-hidden="true"><i id="bar"></i></div>
   <article class="wrap post">
-    <a class="back" href="/journal/">Journal</a>
+    <a class="back" href="/journal/">Back to journal</a>
     <h1>{post.data.title}</h1>
     <p class="meta"><time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>{post.data.tags.map((t) => <a class="tag" href={`/journal/tag/${t}/`}>{t}</a>)}</p>
     <div class="prose"><Content /></div>
@@ -23,10 +23,9 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
 
 <style>
   .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 30; }
-  .progress i { display: block; height: 100%; width: 0; background: var(--burgundy); }
+  .progress i { display: block; height: 100%; width: 0; background: var(--accent); }
   .post { padding-top: clamp(40px, 7vw, 96px); max-width: calc(720px + 2 * var(--gutter)); }
   .back { font-size: 14px; color: var(--mute); text-decoration: none; }
-  .back::before { content: '← '; }
   h1 { font-family: var(--serif); font-weight: 400; font-size: var(--step-3); letter-spacing: -0.02em; line-height: 1.1; margin-top: 22px; }
   .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--mute); font-size: 14px; margin: 18px 0 36px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
   .meta .tag { margin: 0; text-decoration: none; }
@@ -36,7 +35,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   .prose :global(strong) { color: var(--ink); font-weight: 600; }
   .prose :global(ul) { padding-left: 22px; }
   .prose :global(li) { margin: 8px 0; }
-  .prose :global(blockquote) { margin: 24px 0; padding-left: 20px; border-left: 2px solid var(--burgundy); font-family: var(--serif); font-style: italic; font-size: 21px; }
+  .prose :global(blockquote) { margin: 24px 0; padding-left: 20px; border-left: 2px solid var(--accent); font-family: var(--serif); font-style: italic; font-size: 21px; }
   .end { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); }
 </style>
 

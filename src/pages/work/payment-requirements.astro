@@ -1,0 +1,124 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+const toc = [
+  { id: 'context', label: 'The platform' },
+  { id: 'role', label: 'What I do' },
+  { id: 'questions', label: 'Questions I asked' },
+  { id: 'example', label: 'A worked example' },
+  { id: 'limits', label: 'What I cannot show' },
+];
+
+const questions = [
+  ['How should the system handle failed payments?', 'Someone has to notice the failure, find out why and decide what happens next. If the requirements only cover the normal flow, nobody owns that.'],
+  ['How should Pending, Completed and Failed be told apart?', 'Alerts and reconciliation both depend on the status. If two teams read “pending” differently, both go wrong.'],
+  ['When should an alert be triggered, and who should receive it?', 'An alert with no owner gets ignored. Too many alerts hide the important ones.'],
+  ['How should mismatches be handled during reconciliation?', 'Without an agreed path, each person handles a mismatch in their own way.'],
+];
+
+// General knowledge about payment platforms. Keep it free of anything specific to the client.
+const domain = [
+  ['Payments in and out', 'Money comes in from customers and goes out as refunds or payments to suppliers. Each transaction has to be recognised and put in the right group'],
+  ['Status', 'A payment can be waiting, finished or failed, and other teams act on that status'],
+  ['Triage and alerts', 'Most payments need no attention. The platform has to bring forward the few that do, and tell the right person'],
+  ['Reconciliation', 'The payment records are compared with another source, such as the bank’s. Anything that does not match has to be explained'],
+];
+
+// A made-up example. It must stay general: nothing here may come from the client's answers or documents.
+const requirements = [
+  ['FR-1', 'Compare each completed payment with the bank statement, using amount, currency, reference and date.', 'Given the same amount, currency and reference, when the dates are within the agreed number of days, then the two records are matched.'],
+  ['FR-2', 'List every payment without a match, and say why: missing at the bank, missing in the platform, or a different amount.', 'Given two records with the same reference and different amounts, when the comparison runs, then the list shows both amounts and the difference.'],
+  ['FR-3', 'Let a finance user match two records by hand, with a note.', 'Given an unmatched payment, when the user tries to match it without a note, then the system refuses.'],
+  ['FR-4', 'Keep a history of how each item was resolved.', 'Given a resolved item, when someone opens it later, then they see who resolved it, when, and the note.'],
+];
+
+const open = [
+  ['How many days apart can two records be and still match?', 'Too few creates false alarms. Too many can hide a real problem.'],
+  ['What if the bank takes a fee from the amount?', 'The amounts will never be equal, so the rule needs an agreed tolerance or a separate fee line.'],
+  ['What if one bank transfer covers several payments?', 'A one-to-one rule would report all of them as missing.'],
+  ['What if two payments have the same amount and date, and no reference?', 'The system should not guess. A person has to choose.'],
+  ['Who owns an item that nobody has resolved?', 'Without an owner, the list only grows.'],
+];
+
+---
+<CaseStudy
+  ogImage="/og/payment-requirements.png"
+  title="Payment platform: asking about the exceptions first"
+  seoTitle="Payment platform requirements at SmartOSC"
+  description="How a business analyst at SmartOSC asks about failed payments, statuses, alerts and reconciliation, with a worked example of reconciliation requirements."
+  lede="At SmartOSC I work on requirements for a payment SaaS platform that covers payment monitoring, transaction classification, reconciliation, exception handling and alerts. A payment that goes through is easy to describe. This page is about the harder question: what should happen when one fails or does not match?"
+  facts={[
+    { k: 'My role', v: 'Business Analyst, with senior colleagues reviewing my documents' },
+    { k: 'When', v: 'October 2026 to now' },
+    { k: 'Worked with', v: 'Client representatives and the project team' },
+    { k: 'Type', v: 'Client project. The client is not named here' },
+  ]}
+  back={{ href: '/#experience', label: 'experience' }}
+  current="experience"
+  toc={toc}
+  status={{ label: 'Client project, requirements work', tone: 'demo' }}
+  next={{ href: '/ba-documentation/', title: 'BA documentation' }}
+>
+  <Fragment slot="brief">
+    <p>I support the client workshops, ask about business rules and write the requirements documents. Senior colleagues review them.</p>
+    <p>Four of my questions were about what happens outside the normal flow: failed payments, statuses, alerts and mismatches. I could have filled those gaps with my own guesses. I asked the client instead.</p>
+    <p>The work is still going on, so there are no business results to report. The client’s answers and documents stay private, so this page ends with a general example of how such requirements are written.</p>
+  </Fragment>
+  <section id="context">
+    <h2>The platform</h2>
+    <p>The client’s platform is built on Azure. It is meant to classify payments coming in and going out, help the team spot problems early, send alerts and support reconciliation.</p>
+    <p>The table explains how these parts work on payment platforms in general. It is not the client’s design.</p>
+    <div class="tablewrap fit"><table>
+      <thead><tr><th>Part</th><th>What happens there</th></tr></thead>
+      <tbody>{domain.map((q) => <tr><td><strong>{q[0]}</strong></td><td>{q[1]}</td></tr>)}</tbody>
+    </table></div>
+  </section>
+
+  <section id="role">
+    <h2>What I do</h2>
+    <div class="tablewrap fit"><table>
+      <thead><tr><th>Area</th><th>What I do</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Discovery</strong></td><td>Support the discovery workshops, and ask the client about business rules</td></tr>
+        <tr><td><strong>Requirements</strong></td><td>Write the BRD, SRS, user stories, use cases and process flows. Senior colleagues review and correct them</td></tr>
+        <tr><td><strong>Diagrams</strong></td><td>Draw use case diagrams (who uses what), sequence diagrams (how the parts of the system talk to each other) and swimlane diagrams (who does each step), in Miro, Google Slides and draw.io</td></tr>
+        <tr><td><strong>Communication</strong></td><td>Clarify requirements directly with the client, and help the team understand them</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="questions">
+    <h2>Questions I asked</h2>
+    <p>The right column is my own reasoning about payment systems in general, not the client’s words.</p>
+    <div class="tablewrap fit"><table>
+      <thead><tr><th>Question to the client</th><th>Why it matters</th></tr></thead>
+      <tbody>{questions.map((q) => <tr><td><strong>{q[0]}</strong></td><td>{q[1]}</td></tr>)}</tbody>
+    </table></div>
+  </section>
+
+  <section id="example">
+    <h2>A worked example</h2>
+    <p>I cannot show the client’s requirements, so this example was made for this page. It covers one common case on any payment platform: a payment that does not match the bank statement.</p>
+    <p class="pullq">As a finance officer, I want to see every payment that has no match in the bank statement, so that I can explain it before the books close.</p>
+    <h3>Requirements and how to check them</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>ID</th><th>Requirement</th><th>Acceptance criterion</th></tr></thead>
+      <tbody>{requirements.map((q) => <tr><td class="id"><strong>{q[0]}</strong></td><td>{q[1]}</td><td>{q[2]}</td></tr>)}</tbody>
+    </table></div>
+    <p>Two rules apply to all four. Only users with a finance role can resolve an item, and nobody can edit the history afterwards.</p>
+    <h3>What to settle before anyone builds it</h3>
+    <p>The four requirements look complete until someone asks about the exceptions. These are the questions to take back to the business.</p>
+    <div class="tablewrap fit"><table>
+      <thead><tr><th>Question</th><th>Why the answer changes the requirement</th></tr></thead>
+      <tbody>{open.map((q) => <tr><td><strong>{q[0]}</strong></td><td>{q[1]}</td></tr>)}</tbody>
+    </table></div>
+  </section>
+
+  <section id="limits">
+    <h2>What I cannot show</h2>
+    <p>I leave out the client’s name, documents and system design. I also leave out how the client answered my questions. To see how I structure this kind of document, open the <a href="/ba-documentation/">BA documentation</a>, which uses my own project.</p>
+  </section>
+</CaseStudy>
+
+<style>
+  td.id { white-space: nowrap; }
+</style>

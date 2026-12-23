@@ -27,15 +27,16 @@ const found = [
 ];
 ---
 <CaseStudy
+  ogImage="/og/office-survival.png"
   title="9 to 5: Office Survival, a comedy game about a first day at work"
   seoTitle="9 to 5: Office Survival"
-  description="A small browser game: survive one day as a new junior associate, with four office mini-games and 12 endings. Built and tested as a side project."
+  description="A small browser game: survive one day as a new junior associate, with four office mini-games and 12 endings. A tested side project."
   lede="A short browser game about the first day in an office job: emails, invoices, a bank reconciliation, a meeting that should have been an email, and a manager who needs something “real quick”. One run takes 12 to 18 minutes and ends in one of 12 endings."
   facts={[
-    { k: 'My role', v: 'Solo: concept, writing, game design, build and testing' },
+    { k: 'My role', v: 'Concept, writing, game design and testing' },
     { k: 'When', v: 'December 2026' },
-    { k: 'Status', v: 'Playable in the browser; tested in desktop Chromium and phone emulation, not yet with real players' },
-    { k: 'Made with', v: 'Phaser 3, TypeScript, Vite. Free static hosting' },
+    { k: 'Type', v: 'Side project. Playable in the browser; tested in desktop Chromium and phone emulation, not yet with real players' },
+    { k: 'Made with', v: 'Phaser 3 and TypeScript, with AI coding help' },
   ]}
   image="/img/g-title.webp"
   imageW={1280}
@@ -43,14 +44,14 @@ const found = [
   imageAlt="Title screen of 9 to 5: Office Survival over a top-down cartoon office"
   caption="Title screen. All art is drawn in code from simple shapes; there are no image or audio files."
   live={{ href: 'https://nine-to-five-office-survival.vercel.app/', label: 'Play it in the browser' }}
-  prev={{ href: '/work/reset-readiness/', title: 'Reset readiness' }}
-  next={{ href: '/work/kip/', title: 'Kip' }}
+  back={{ href: '/#side-projects', label: 'side projects' }}
+  next={{ href: '/work/shotlist/', title: 'Shotlist' }}
   toc={toc}
   status={{ label: 'Playable prototype', tone: 'proto' }}
 >
   <section id="idea">
     <h2>The idea</h2>
-    <p>Most of my work is about finance processes and the people who run them. This game is the lighter side of that: the same inbox triage, invoice checks and month-end pressure, turned into jokes that people who have worked in an office will recognise. The humour is aimed at office life, never at a group of people.</p>
+    <p>Most of my work is about finance processes and the people who run them. This game is the lighter side of that: the same inbox triage, invoice checks and month-end pressure, turned into jokes that people who have worked in an office will recognise.</p>
   </section>
 
   <section id="design">
@@ -111,6 +112,6 @@ const found = [
 
 <style>
   .shot { margin: 24px 0; }
-  .shot img { width: 100%; height: auto; border-radius: 4px; }
+  .shot img { width: 100%; height: auto; border-radius: var(--radius); }
   .shot figcaption { font-size: 14px; color: var(--mute); margin-top: 8px; }
 </style>
