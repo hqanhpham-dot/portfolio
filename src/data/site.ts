@@ -66,7 +66,7 @@ export const jobs: Job[] = [
     earlier: 'Junior Financial Controller and Product Owner, Oct 2025 to Sep 2026',
     start: 'Oct 2025',
     end: 'Now',
-    text: ['I joined in finance. When the company began building an internal platform for the work my team did by hand, I moved into product work and wrote its requirements as one of its users.'],
+    text: ['I joined in finance. When the company began building an internal platform for the work my team did by hand, I moved into product work.'],
     sides: [
       {
         title: 'Finance work',
