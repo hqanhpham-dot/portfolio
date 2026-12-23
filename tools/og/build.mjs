@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const cards = {
-  'og.png': ['I turn finance and fintech problems into clear requirements and working products.', 'Fintech, finance and enterprise technology'],
+  'og.png': ['I turn finance problems into requirements a team can build from.', 'Fintech, finance and enterprise technology'],
   'og/payment-requirements.png': ['Payment platform: asking about the exceptions first', 'Requirements work at SmartOSC'],
   'og/ba-documentation.png': ['BRD, user stories, use case and traceability', 'BA documentation samples'],
   'og/intelligent-finance-platform.png': ['Month-end close, from about a week to 2-3 hours', 'Intelligent Finance Platform, ATNS InfoTech'],

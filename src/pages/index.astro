@@ -14,8 +14,8 @@ const earlier = jobs.filter((j) => !j.featured);
   <section class="hero wrap">
     <div class="hero-text">
       <p class="who"><span class="role-line">{profile.role}</span><span class="field">Fintech, finance and enterprise technology</span></p>
-      <h1>I turn finance and fintech problems into clear requirements and working products.</h1>
-      <p class="intro">Business analysis is my foundation: I write requirements for a payment platform at SmartOSC. Product is where I am growing, as Product Owner of an internal AI finance platform at ATNS and through two fintech demos you can open.</p>
+      <h1>I turn finance problems into requirements a team can build from.</h1>
+      <p class="intro">I am a Business Analyst at SmartOSC, working on requirements for a payment platform. At ATNS InfoTech I closed the books every month and, as Product Owner, helped shape the AI platform that made the close faster. There are also two fintech projects here that you can open and try.</p>
       <div class="cta">
         <a class="btn" href={profile.cv} target="_blank" rel="noopener">View CV<span class="sr"> (PDF, opens in a new tab)</span></a>
         <a class="btn line" href="#work">See projects</a>
@@ -32,7 +32,7 @@ const earlier = jobs.filter((j) => !j.featured);
   </section>
 
   <section class="block wrap" id="experience">
-    <div class="sec-head"><h2>Experience</h2><p>Client requirements, product ownership and enterprise delivery.</p></div>
+    <div class="sec-head"><h2>Experience</h2><p>A client’s payment platform, an internal finance product and a bank’s Salesforce rollout.</p></div>
     <ol class="tl">
       {main.map((j) => (
         <li>
@@ -47,7 +47,7 @@ const earlier = jobs.filter((j) => !j.featured);
               <details class="extra">
                 <summary>More about this role<span class="sr">: {j.org}</span></summary>
                 {j.more && <ul>{j.more.map((d) => <li>{d}</li>)}</ul>}
-                {j.tools && <p class="tools">Documents and tools: {j.tools}</p>}
+                {j.tools && <p class="tools">Tools: {j.tools}</p>}
               </details>
             )}
             {j.link && <a class="more" href={j.link.href}>{j.link.label}</a>}
@@ -70,7 +70,7 @@ const earlier = jobs.filter((j) => !j.featured);
             <div class="detail">
               <p class="ctx">{j.context}</p>
               <ul>{j.key.map((d) => <li>{d}</li>)}</ul>
-              {j.tools && <p class="tools">Documents and tools: {j.tools}</p>}
+              {j.tools && <p class="tools">Tools: {j.tools}</p>}
             </div>
           </details>
         </li>
@@ -79,7 +79,7 @@ const earlier = jobs.filter((j) => !j.featured);
   </section>
 
   <section class="block wrap" id="work">
-    <div class="sec-head"><h2>Projects</h2><p>One product from work and two personal projects. Each label says what is real: in use, or a working demo.</p></div>
+    <div class="sec-head"><h2>Projects</h2><p>One internal product from work and two personal projects. The label shows whether it is in use or a demo.</p></div>
     <div class="cases">
       {work.map((w, i) => (
         <article class={`case ${i % 2 ? 'flip' : ''}`}>
@@ -116,7 +116,7 @@ const earlier = jobs.filter((j) => !j.featured);
   </section>
 
   <section class="block wrap" id="documents">
-    <div class="sec-head"><h2>BA documentation</h2><p>Sample documents written from the rules of Kip, my personal project. Client documents stay private.</p></div>
+    <div class="sec-head"><h2>BA documentation</h2><p>Client documents stay private, so these samples use Kip, my own project.</p></div>
     <ul class="samples">
       {samples.map((x) => (
         <li>
@@ -132,7 +132,7 @@ const earlier = jobs.filter((j) => !j.featured);
   </section>
 
   <section class="block wrap" id="more-work">
-    <div class="sec-head"><h2>More projects and research</h2><p>Data analysis, a product competition, side projects and academic work.</p></div>
+    <div class="sec-head"><h2>More projects and research</h2><p>Data analysis, a product competition, side projects and university research.</p></div>
     <div class="other">
       {moreWork.map((m) => (
         <details>
@@ -144,17 +144,17 @@ const earlier = jobs.filter((j) => !j.featured);
   </section>
 
   <section class="block wrap" id="about">
-    <div class="sec-head"><h2>About</h2><p>How economics and finance led me to business analysis and product work.</p></div>
+    <div class="sec-head"><h2>About</h2><p>From economics to closing the books, and then to business analysis.</p></div>
     <div class="about">
       <div class="about-text">
-        <p class="pull">I came to this work through finance: first by studying where numbers come from, then by closing the books every month.</p>
-        <p>Running the month-end close at ATNS showed me how much of a business still lives in manual checks and spreadsheets. As Product Owner of the platform that now supports that close, I learned the other half: turning a pain I knew from the inside into requirements an engineering team can build.</p>
-        <p>I am early in my career. Business analysis is the craft I am building on, and product management in financial services is where I want to grow over time.</p>
+        <p class="pull">I started in finance: first studying economics, then closing the books every month.</p>
+        <p>Doing the month-end close at ATNS showed me how much of it was typing, matching and checking. As Product Owner of the platform for that same work, I could write requirements from the user’s side, because I was one of the users.</p>
+        <p>I am early in my career. Business analysis is what I do now and want to get very good at. In the long run I want to manage products in banking or fintech.</p>
         {posts.length > 0 && <p class="jr">From the <a href="/journal/">journal</a>: {posts.map((p) => <a href={`/journal/${p.id}/`}>{p.data.title}</a>)}</p>}
       </div>
       <dl class="skills">
         {skills.map((s) => (
-          <div><dt>{s.name}</dt><dd>{s.items}<span>Used at or in: {s.where}</span></dd></div>
+          <div><dt>{s.name}</dt><dd>{s.items}<span>Used in: {s.where}</span></dd></div>
         ))}
       </dl>
     </div>
