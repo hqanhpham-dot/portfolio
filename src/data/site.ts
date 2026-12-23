@@ -168,11 +168,3 @@ export const competencies = [
   { skill: 'Prioritisation', work: 'Roadmap and feature priorities with engineering at ATNS', site: 'Review findings ranked P0 to P2 in Kip', href: '/work/kip/#reviews' },
   { skill: 'Data analysis', work: 'Power BI and Excel reporting at ATNS', site: 'Reset readiness in SQL', href: '/work/reset-readiness/' },
 ];
-
-// How I work: one method, each step backed by something on this site.
-export const method = [
-  { title: 'Read the rules first', text: 'The banking association’s process says a scam report goes through the victim’s own bank. Reading it changed who Kip is for.', proof: { label: 'Kip: the problem', href: '/work/kip/#problem' } },
-  { title: 'Ask about the exceptions early', text: 'On the payment platform, I asked the client how failed and mismatched payments should be handled. The answers shaped the exception scenarios I wrote.', proof: { label: 'The payment questions', href: '/work/payment-requirements/#questions' } },
-  { title: 'Keep the scope small', text: 'Floaty has no account, no bank connection and no lending features. That kept privacy, cost and regulation simple.', proof: { label: 'Floaty: scope', href: '/work/floaty/#scope' } },
-  { title: 'Review the first version', text: 'I go through the first version as a user would, list what goes wrong and fix the worst first. In Kip, this caught a KPI that counted the wrong cases.', proof: { label: 'Kip: reviews', href: '/work/kip/#reviews' } },
-];
