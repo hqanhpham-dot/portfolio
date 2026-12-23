@@ -318,6 +318,11 @@ const earlier = jobs.filter((j) => !j.featured);
   }
   @media (max-width: 560px) {
     .samples { grid-template-columns: minmax(0, 1fr); }
+    /* Phones: shorter page. The section intros and "used in" lines repeat what the content below them says. */
+    section:not(#documents) > .sec-head p, .skills dd span { display: none; }
+    section.block { padding-top: 44px; }
+    .hero .cta { gap: 8px; }
+    .hero .cta .btn { padding: 0 14px; }
     .job ul, .detail ul { font-size: 15.5px; }
     .brief div { grid-template-columns: 82px minmax(0, 1fr); gap: 10px; }
     .samples a { padding: 12px 0 14px; }
