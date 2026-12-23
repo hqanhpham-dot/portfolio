@@ -1,75 +1,66 @@
 ---
 import CaseStudy from '../../layouts/CaseStudy.astro';
 const toc = [
-  { id: 'context', label: 'Context' },
-  { id: 'role', label: 'My role' },
+  { id: 'context', label: 'The problem' },
+  { id: 'role', label: 'What I do' },
   { id: 'questions', label: 'Questions I asked' },
   { id: 'failed', label: 'What the client confirmed' },
-  { id: 'documents', label: 'Documents I write' },
-  { id: 'limits', label: 'What I leave out' },
+  { id: 'limits', label: 'What I cannot show' },
 ];
 
 const questions = [
-  ['How should the system handle failed payments?', 'A failed payment is not the end of the process. Someone has to know about it, understand it and decide what happens next.'],
-  ['How should Pending, Completed and Failed be told apart?', 'Every later rule depends on the status. If two teams read a status differently, alerts and reconciliation go wrong too.'],
-  ['When should an alert be triggered, and who should receive it?', 'An alert without a clear owner is easy to ignore, and too many alerts hide the important ones.'],
-  ['How should mismatches be handled during reconciliation?', 'Records that do not match need an agreed path, or they are left to individual judgement.'],
+  ['How should the system handle failed payments?', 'Someone has to notice the failure, find out why and decide what happens next. If the requirements only cover the normal flow, nobody owns that.'],
+  ['How should Pending, Completed and Failed be told apart?', 'Alerts and reconciliation both depend on the status. If two teams read “pending” differently, both go wrong.'],
+  ['When should an alert be triggered, and who should receive it?', 'An alert with no owner gets ignored. Too many alerts hide the important ones.'],
+  ['How should mismatches be handled during reconciliation?', 'Without an agreed path, each person handles a mismatch in their own way.'],
 ];
 
 const confirmed = [
-  ['A failed transaction must be properly identified', 'Failure needs its own scenario, separate from the normal flow'],
-  ['A retry is needed where it applies', 'Retry is a conditional path, not a rule for every failure'],
-  ['Alerts are triggered when payment issues occur', 'The alert belongs to the expected behaviour of the exception'],
-  ['Error reasons are kept', 'The reason has to stay available for investigation and reconciliation'],
+  ['A failed transaction must be properly identified', 'Failed payments get their own scenario, separate from the normal flow'],
+  ['A retry is needed where it applies', 'Retry is written as a condition, not as something that always happens'],
+  ['Alerts are triggered when payment issues occur', 'The alert is part of the expected behaviour, not an extra'],
+  ['Error reasons are kept', 'The error reason is information people need later, for investigation and reconciliation'],
 ];
 
-const documents = [
-  ['BRD', 'The business need, scope and rules'],
-  ['SRS', 'What the system has to do, in enough detail for the project team'],
-  ['User stories and use cases', 'Who does what and why, including the exception paths'],
-  ['Use case diagrams', 'Who interacts with the system, and for what'],
-  ['Sequence diagrams', 'The order of messages between the components in a flow'],
-  ['Activity diagrams with swimlanes', 'Who is responsible for each step of a process'],
-];
 ---
 <CaseStudy
   ogImage="/og/payment-requirements.png"
   title="Payment platform: asking about the exceptions first"
   seoTitle="Payment platform requirements at SmartOSC"
   description="How a business analyst at SmartOSC clarified failed payments, transaction statuses, alerts and reconciliation with a client, and turned the answers into requirements."
-  lede="At SmartOSC I work on requirements for a client’s Azure-based payment platform. The normal payment flow is the easy part to describe. This page shows how I worked on the harder part: what should happen when a payment fails or does not match."
+  lede="At SmartOSC I work on requirements for a client’s Azure-based payment platform. The normal payment is easy to describe. This page is about the harder question: what should happen when a payment fails or does not match?"
   facts={[
     { k: 'My role', v: 'Business Analyst, with senior colleagues reviewing my documents' },
     { k: 'When', v: 'October 2026 to now' },
     { k: 'Worked with', v: 'Client representatives and the project team' },
-    { k: 'Note', v: 'Client work. The client is not named, and no client document is shown.' },
+    { k: 'Type', v: 'Client project. The client is not named here' },
   ]}
   back={{ href: '/#experience', label: 'Experience' }}
   current="experience"
   toc={toc}
-  status={{ label: 'Client work, details limited', tone: 'demo' }}
+  status={{ label: 'Client project, requirements work', tone: 'demo' }}
   summary={{
-    problem: 'The client needs to classify incoming and outgoing payments, find issues early and support reconciliation.',
-    part: 'I support the discovery workshops, ask the client about business rules, and write the BRD, SRS, user stories, use cases and flows. Senior colleagues review them.',
-    decision: 'Clarify the exceptions with the client before writing them down: failed payments, statuses, alerts and mismatches.',
-    evidence: 'Four rules for failed payments confirmed by the client, then used in the requirements and diagrams.',
-    limits: 'This is requirements work. I make no claim about what has been built, or about business results.',
+    problem: 'The client needs to classify incoming and outgoing payments, catch problems early and make reconciliation easier.',
+    part: 'I support the workshops, ask the client about business rules, and write the requirements documents. Senior colleagues review them.',
+    decision: 'Ask the client about failed payments, statuses, alerts and mismatches, instead of filling the gaps with my own guesses.',
+    evidence: 'The client confirmed four points about failed payments, and I used them in the requirements and diagrams.',
+    limits: 'The work is ongoing, so there are no business results to report. I cannot show client documents.',
   }}
   next={{ href: '/ba-documentation/', title: 'BA documentation' }}
 >
   <section id="context">
-    <h2>Context</h2>
-    <p>The platform covers payment-in and payment-out transactions: classifying them, sorting out the ones that need attention, monitoring, alerts and support for reconciliation. Business readers have to recognise their process in the requirements, and technical readers have to know exactly what is expected.</p>
+    <h2>The problem</h2>
+    <p>The platform handles money coming in and going out. It has to classify each transaction, bring forward the ones that need attention, send alerts and support reconciliation, which means checking that the records agree.</p>
   </section>
 
   <section id="role">
-    <h2>My role</h2>
+    <h2>What I do</h2>
     <div class="tablewrap fit"><table>
       <thead><tr><th>Area</th><th>What I do</th></tr></thead>
       <tbody>
         <tr><td><strong>Discovery</strong></td><td>Support the discovery workshops, and ask the client about business rules</td></tr>
-        <tr><td><strong>Requirements</strong></td><td>Write the BRD, SRS, user stories, use cases and process flows for the flows in scope. Senior colleagues review and correct them</td></tr>
-        <tr><td><strong>Diagrams</strong></td><td>Draw the use case, sequence and activity diagrams in Miro, Google Slides and draw.io</td></tr>
+        <tr><td><strong>Requirements</strong></td><td>Write the BRD, SRS, user stories, use cases and process flows. Senior colleagues review and correct them</td></tr>
+        <tr><td><strong>Diagrams</strong></td><td>Draw use case diagrams (who uses what), sequence diagrams (how the parts of the system talk to each other) and swimlane diagrams (who does each step), in Miro, Google Slides and draw.io</td></tr>
         <tr><td><strong>Communication</strong></td><td>Clarify requirements directly with the client, and help the team understand them</td></tr>
       </tbody>
     </table></div>
@@ -77,7 +68,7 @@ const documents = [
 
   <section id="questions">
     <h2>Questions I asked</h2>
-    <p>These are four questions I asked the client. The right column explains why each one matters for a payment system in general.</p>
+    <p>The right column is my own reasoning about payment systems in general, not the client’s words.</p>
     <div class="tablewrap fit"><table>
       <thead><tr><th>Question to the client</th><th>Why it matters</th></tr></thead>
       <tbody>{questions.map((q) => <tr><td><strong>{q[0]}</strong></td><td>{q[1]}</td></tr>)}</tbody>
@@ -86,24 +77,15 @@ const documents = [
 
   <section id="failed">
     <h2>What the client confirmed</h2>
-    <p>On failed payments, the client confirmed four points. I used them to describe the expected behaviour and the exception scenarios more clearly in the requirements and diagrams.</p>
+    <p>The client confirmed four points about failed payments. They made it possible to describe the expected behaviour and the exceptions more clearly.</p>
     <div class="tablewrap fit"><table>
-      <thead><tr><th>Confirmed by the client</th><th>What it means when writing requirements</th></tr></thead>
+      <thead><tr><th>Confirmed by the client</th><th>How that shapes a requirement</th></tr></thead>
       <tbody>{confirmed.map((q) => <tr><td><strong>{q[0]}</strong></td><td>{q[1]}</td></tr>)}</tbody>
     </table></div>
   </section>
 
-  <section id="documents">
-    <h2>Documents I write</h2>
-    <div class="tablewrap fit"><table>
-      <thead><tr><th>Document</th><th>What it is for</th></tr></thead>
-      <tbody>{documents.map((q) => <tr><td><strong>{q[0]}</strong></td><td>{q[1]}</td></tr>)}</tbody>
-    </table></div>
-    <p>Client documents stay private. To see how I structure this kind of work, open the <a href="/ba-documentation/">BA documentation</a>, which uses my own project instead.</p>
-  </section>
-
   <section id="limits">
-    <h2>What I leave out</h2>
-    <p>I do not name the client or show its architecture, documents or internal rules. The questions about statuses, alert recipients and mismatches are listed above without the client’s answers. I am happy to talk about how I approached them in an interview, within the same limits.</p>
+    <h2>What I cannot show</h2>
+    <p>I leave out the client’s name, documents and system design. This page shows the client’s answers on failed payments only. To see how I structure this kind of document, open the <a href="/ba-documentation/">BA documentation</a>, which uses my own project.</p>
   </section>
 </CaseStudy>

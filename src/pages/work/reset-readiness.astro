@@ -3,7 +3,7 @@ import CaseStudy from '../../layouts/CaseStudy.astro';
 
 const toc = [
   { id: 'question', label: 'The business question' },
-  { id: 'data', label: 'Data and honesty note' },
+  { id: 'data', label: 'About the data' },
   { id: 'method', label: 'Method' },
   { id: 'wave', label: '1. Size of the wave' },
   { id: 'jump', label: '2. Who struggles' },
@@ -50,9 +50,9 @@ from ranked order by priority;`;
   description="A SQL analysis on a synthetic book of 40,000 Vietnamese home loans: the reset wave, payment shock, a priority list, a randomised warning pilot and its business value."
   lede="Floaty helps one borrower see what happens when their promo rate ends. This analysis asks the same question from the lender’s side: when thousands of loans leave their promo rate, who will struggle, and does warning them early actually help the customer and the bank?"
   facts={[
-    { k: 'My role', v: 'Solo project: framing the question, designing the synthetic data, SQL, analysis and recommendation' },
+    { k: 'My role', v: 'The question, the synthetic data design, SQL, analysis and recommendation' },
     { k: 'When', v: 'December 2026' },
-    { k: 'Status', v: 'Analysis on synthetic data. No real bank or customer data' },
+    { k: 'Type', v: 'Personal project on synthetic data. No real bank or customer data' },
     { k: 'Tools', v: 'SQL (SQLite), Python standard library for data and charts' },
   ]}
   image="/img/rr-reset-wave.svg"
@@ -68,12 +68,12 @@ from ranked order by priority;`;
 >
   <section id="question">
     <h2>The business question</h2>
-    <p>A retail lending team plans a “30 days before your rate changes” message, like the one in Floaty. Before sending it to everyone, the team needs to know whether it reduces late payments, whether it has side effects, and who should get a phone call instead of an app message.</p>
+    <p>Imagine a retail lending team that plans a “30 days before your rate changes” message, like the one in Floaty. Before sending it to everyone, they need to know whether it reduces late payments, whether it has side effects, and who should get a phone call instead of an app message.</p>
     <p class="pullq">Does an early warning help borrowers through the reset, and is it worth it for the bank?</p>
   </section>
 
   <section id="data">
-    <h2>Data and honesty note</h2>
+    <h2>About the data</h2>
     <p><strong>All data is synthetic.</strong> A script with a fixed seed builds a fictional book of 40,000 home loans in five tables: loans, monthly payments, the base rate, the warning experiment and in-app events. The shape follows how Vietnamese home loans are usually sold: a fixed promo rate for 6 to 36 months, then a base rate plus a margin, reset every three months, sometimes with a floor.</p>
     <p>Every effect in the data, including the effect of the warning, is an assumption written into the script. The SQL recovers what the script put in. The work shows the method and the reasoning, not facts about any real bank.</p>
   </section>
@@ -109,7 +109,7 @@ from ranked order by priority;`;
 
   <section id="experiment">
     <h2>4. Did the warning work?</h2>
-    <p>Loans resetting from January to September 2026 were split at random, half with the warning and half without.</p>
+    <p>In the synthetic data, loans resetting from January to September 2026 were split at random, half with the warning and half without.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Measure</th><th>No warning</th><th>Warning</th><th>Test</th><th>Result</th></tr></thead>
       <tbody>{pilot.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{r[4]}</td></tr>)}</tbody>
@@ -159,7 +159,7 @@ from ranked order by priority;`;
     <h2>Lessons</h2>
     <div class="pairs">
       <div><h3>Always add a guardrail metric</h3><p>Measured on late payments alone, the warning looks like a clear win. The refinancing guardrail changed the recommendation.</p></div>
-      <div><h3>Put the money on the table</h3><p>A short value model with stated assumptions turned two percentages into a decision, and showed which assumption to check first.</p></div>
+      <div><h3>Turn percentages into money</h3><p>A short cost model turned two percentages into a decision, and showed which assumption to check first.</p></div>
       <div><h3>Keep the scoring explainable</h3><p>A three-part score with written weights is easier for an operations team to trust and adjust than a model they cannot see into.</p></div>
     </div>
     <p class="note">Code, SQL and data generator: <a href="https://github.com/hqanhpham-dot/floaty/tree/main/analytics" target="_blank" rel="noopener">github.com/hqanhpham-dot/floaty/tree/main/analytics</a>. Running <code>python3 run_all.py</code> rebuilds the database and every result.</p>

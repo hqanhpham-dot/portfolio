@@ -3,9 +3,7 @@ import CaseStudy from '../../layouts/CaseStudy.astro';
 const toc = [
   { id: 'context', label: 'Context' },
   { id: 'problem', label: 'Problem' },
-  { id: 'challenge', label: 'Business challenge' },
-  { id: 'role', label: 'My role' },
-  { id: 'approach', label: 'Approach' },
+  { id: 'approach', label: 'Decisions' },
   { id: 'solution', label: 'Solution' },
   { id: 'results', label: 'Results and measures' },
   { id: 'lessons', label: 'Lessons' },
@@ -18,9 +16,9 @@ const toc = [
   description="An AI tool that turns a product brief into video ad concepts, hooks to test, a timed storyboard and checked prompts for video models."
   lede="AI video models have made shooting cheap, but deciding what to shoot is still hard. Shotlist turns a product brief into three ad concepts, nine hooks to test, a timed storyboard and prompts for video models, and checks every AI output before you use it."
   facts={[
-    { k: 'My role', v: 'Solo project: product decisions, prompt design and checks' },
+    { k: 'My role', v: 'Product decisions, prompt design and checks' },
     { k: 'When', v: 'December 2026, one day' },
-    { k: 'Status', v: 'Prototype; not hosted, no real users' },
+    { k: 'Type', v: 'Personal project. Prototype, not hosted, no real users' },
     { k: 'Made with', v: 'Gemini API, HTML and JavaScript, a serverless function' },
   ]}
   image="/img/shotlist.jpg"
@@ -45,16 +43,8 @@ const toc = [
       <li><strong>No testing.</strong> People rarely prepare several hooks to compare.</li>
     </ul>
   </section>
-  <section id="challenge">
-    <h2>Business challenge</h2>
-    <p>Video generation is expensive in time and credits. The value is in making every generation count: a plan that is ready to shoot, prompts that keep the product consistent, and hooks that can be tested against each other.</p>
-  </section>
-  <section id="role">
-    <h2>My role</h2>
-    <p>A solo project made in one day: I made the product decisions and designed the prompts and the checks.</p>
-  </section>
   <section id="approach">
-    <h2>Approach</h2>
+    <h2>Decisions</h2>
     <div class="tablewrap"><table>
       <thead><tr><th>Decision</th><th>Why</th></tr></thead>
       <tbody>
@@ -81,6 +71,6 @@ const toc = [
   </section>
   <section id="lessons">
     <h2>Lessons</h2>
-    <p>Most of the quality came from structure around the model, not from the model itself: a fixed output format, deterministic checks and a refusal to invent facts. Those are the same habits I would bring to any AI feature in a finance or banking product.</p>
+    <p>Most of the quality came from structure around the model, not from the model itself: a fixed output format, deterministic checks and a refusal to invent facts.</p>
   </section>
 </CaseStudy>

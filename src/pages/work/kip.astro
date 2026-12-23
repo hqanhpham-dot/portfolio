@@ -32,7 +32,7 @@ const decisions = [
   ['Wait thresholds are the bank’s own setting, not a legal deadline', 'No common deadline exists for the later steps', 'No red “overdue by law” banner, only internal reminders'],
   ['Block phrases such as “has been frozen” or “will be refunded” in the app and the database', 'A demo must never promise a freeze or a refund', 'Staff have to word updates more carefully'],
   ['Case states enforced in the database, not only in the app', 'No route bug or direct API call can skip a step', 'Changing the flow needs a database migration'],
-  ['Free tier only (Vercel Hobby, Supabase Free)', 'A portfolio product should cost nothing to keep running', 'Supabase pauses idle projects; email limits are low'],
+  ['Free hosting only', 'A personal project should cost nothing to keep running', 'Supabase pauses idle projects; email limits are low'],
   ['Keep the site out of search engines', 'A real victim must find their bank, not a demo', 'Less organic traffic to the portfolio'],
 ];
 
@@ -64,7 +64,7 @@ const stakeholders = [
   ['Scam victim', 'Get a complete report to their bank quickly; know what happens next', 'Uses Kip or not', 'The customer view'],
   ['Relative filing on their behalf', 'Help a parent or partner who is in shock', 'Uses Kip or not', 'Supported; the bank must reach the account owner before accepting'],
   ['Victim’s bank: fraud and support staff', 'Complete reports, fewer repeat calls, a clear queue', 'High: decides whether a third-party intake is accepted', 'Simulated bank console'],
-  ['Team lead at the bank', 'Stuck cases, escalations, honest KPIs', 'Medium: sets wait thresholds and process', 'Lead role in the console'],
+  ['Team lead at the bank', 'Stuck cases, escalations, KPIs they can trust', 'Medium: sets wait thresholds and process', 'Lead role in the console'],
   ['Receiving bank', 'A correct Form 01 request; acts on the receiving account', 'High for the outcome, but outside Kip', 'Recorded by hand as an event'],
   ['Banking association and State Bank', 'The rules: Decision 71 and the SIMO fraud database', 'Sets the process Kip must follow', 'Not integrated; rules taken from public documents'],
   ['Police', 'Criminal case, which runs separately from the bank process', 'Can be asked for documents', '“Police document received” is a recorded event'],
@@ -75,7 +75,7 @@ const backlog = [
   ['P0', 'Early close from the interbank and response states', 'Every state needs an exit for the same business reasons', 'Shipped'],
   ['P0', '“Ask for more” shows earlier requests and answers, and suggests missing Form 01 fields', 'Each repeat round costs the customer time while money may still move', 'Shipped'],
   ['P0', 'Call card on the emergency page; the form asks whether the customer already called', 'Links the phone report to the written case', 'Shipped'],
-  ['P0', 'KPI fixes: declines excluded from first-time complete; cases currently in each stage', 'Honest metrics; stuck stages become visible', 'Shipped'],
+  ['P0', 'KPI fixes: declines excluded from first-time complete; cases currently in each stage', 'The numbers can be trusted, and stuck stages become visible', 'Shipped'],
   ['P1', 'Escalation to a team lead with an audit trail', 'Hard cases need an owner above the case handler', 'Shipped'],
   ['P1', 'Workload per staff member', 'Fair distribution of cases', 'Not built: low value with one staff user per demo bank'],
   ['P1', 'A recorded “no response from the receiving bank” exit', 'Cases with no answer need an honest ending', 'Not built: the wording needs business confirmation'],
@@ -99,13 +99,13 @@ const reviews = [
 <CaseStudy
   title="Kip: helping scam victims report to their bank"
   seoTitle="Kip: scam report case management"
-  description="Kip is a working B2B2C fintech demo: scam victims in Vietnam file one structured case and follow their bank’s handling, while bank staff work the same case in a console."
-  lede="In the hours after a scam transfer, the money may still be traceable, but victims are often stressed and their reports are incomplete. Kip is a demo that helps a victim send a complete report to their own bank, and shows both the customer and the bank what the next step is."
+  description="Kip is a working demo for scam victims in Vietnam: they send one complete report to their bank and follow it, while bank staff handle the same case in a console."
+  lede="Right after a scam transfer, every hour counts, and victims are stressed and forget details. Kip is a demo that helps a victim send one complete report to their own bank, and shows both sides what happens next."
   facts={[
-    { k: 'My role', v: 'Solo project: research, requirements, product decisions and reviews' },
+    { k: 'My role', v: 'Research, requirements, product decisions and reviews' },
     { k: 'When', v: 'December 2026' },
-    { k: 'Status', v: 'Working demo in Vietnamese and English; bank handling and email are simulated; no real users' },
-    { k: 'Stack', v: 'Next.js, Supabase (Postgres), Vercel. Free tier only' },
+    { k: 'Type', v: 'Personal project. Working demo with simulated banks and email, no real users' },
+    { k: 'Built with', v: 'Next.js, Supabase (Postgres), Vercel' },
   ]}
   live={{ href: 'https://kip-navy.vercel.app', label: 'Try the live demo' }}
   code="https://github.com/hqanhpham-dot/kip"
@@ -115,11 +115,11 @@ const reviews = [
   status={{ label: 'Working demo, simulated banks', tone: 'demo' }}
   ogImage="/og/kip.png"
   summary={{
-    problem: 'Scam victims in Vietnam often report late or incompletely, then hear nothing about their case.',
-    part: 'Solo project: I researched the banking association’s process, wrote the rules, made the product decisions and reviewed the result.',
-    decision: 'Design for the victim’s own bank. Decision 71 showed that this bank, not an e-wallet, sends the request to the receiving bank.',
-    evidence: 'A live demo in two languages, 8 states and 10 transitions checked in the database, and public code with automated tests.',
-    limits: 'Every bank and email is simulated. No real users, no interviews yet, and no recovery results.',
+    problem: 'Scam victims in Vietnam often report late or leave details out, then hear nothing about their case.',
+    part: 'I read the banking association’s process and 13 press cases, wrote the business rules, made the product decisions and reviewed the result twice.',
+    decision: 'Design for the victim’s own bank, not an e-wallet. The rules say that bank contacts the one that received the money.',
+    evidence: 'A live demo in two languages where a customer and bank staff work on the same case, with public code and tests.',
+    limits: 'No bank is involved, nobody has used it for a real case, and I have not interviewed victims or bank staff yet.',
   }}
 >
   <Showcase slot="hero" desktop="/img/kip-queue.webp" phone="/img/kip-case.webp" alt="Kip: the bank console’s queue sorted by who must act, and the customer’s case timeline on a phone" eager />
@@ -132,18 +132,18 @@ const reviews = [
       <div><b>1.9M+</b><span>transfers stopped or cancelled after a warning</span></div>
       <div><b>8,000 bn ₫+</b><span>still lost to online scams in 2025</span></div>
     </div>
-    <p>Kip does not freeze accounts, hold money or connect to a real bank. It focuses on a smaller step: helping the victim’s bank receive a complete report sooner.</p>
+    <p>Those warnings help before the money leaves. Kip looks at what happens after.</p>
   </section>
 
   <section id="problem">
     <h2>Problem</h2>
-    <p>The process after a scam transfer is defined by the Vietnam Banks Association’s Decision 71/QĐ-HHNH. I read it before designing anything, and it changed the product:</p>
+    <p>The process after a scam transfer is defined by the Vietnam Banks Association’s Decision 71/QĐ-HHNH. Reading it changed the product:</p>
     <ul>
       <li>The victim reports to <strong>their own bank</strong>, which sends a request (Form 01, “Mẫu 01”) to the bank that received the money.</li>
       <li>Online intake is allowed. No paper form is required.</li>
       <li>The later steps have <strong>no common deadline</strong> across banks.</li>
     </ul>
-    <p>My first concept assumed an e-wallet could send that interbank request itself. The handbook says the victim’s bank does. So the aim is not to recover money directly. It is to get a complete report to the right bank quickly, and to make clear who acts next.</p>
+    <p>My first concept assumed an e-wallet could send that request itself. The rules say the victim’s bank does. So I changed the goal: get a complete report to the right bank quickly, and make clear who acts next. Kip does not try to recover the money itself.</p>
     <p class="pullq">Each missing account number or transaction code can mean another round of questions while the money keeps moving.</p>
   </section>
 
@@ -174,7 +174,7 @@ const reviews = [
 
   <section id="stakeholders">
     <h2>Stakeholders</h2>
-    <p>Who has a stake in a scam report, and how much each one can help or block a product like Kip. This is my own analysis from the regulation and press reports; I have not yet discussed it with any bank.</p>
+    <p>Who can help or block a product like Kip. This is my own reading of the rules and press reports. I have not discussed it with a bank.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Stakeholder</th><th>What they need</th><th>Influence on adoption</th><th>In the demo</th></tr></thead>
       <tbody>{stakeholders.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>)}</tbody>
@@ -235,7 +235,7 @@ const reviews = [
 
   <section id="solution">
     <h2>Solution</h2>
-    <p>Each case has one history that both the customer and the bank can see, so neither side needs to ask for updates.</p>
+    <p>I assumed both sides need the same thing most: to know whose turn it is. So each case has one history that the customer and the bank both see.</p>
     <div class="phones3">
       <figure><img src="/img/kip-khan.webp" alt="Emergency page: call your bank first, then save evidence, then file on Kip" width="560" height="1212" loading="lazy" decoding="async" /><figcaption>Emergency page: three steps in order, each showing its real status</figcaption></figure>
       <figure><img src="/img/kip-case.webp" alt="Case page with timestamped milestones and the next one waiting on the bank" width="560" height="1212" loading="lazy" decoding="async" /><figcaption>Case page: real timestamps from the log, and who acts next</figcaption></figure>
@@ -393,33 +393,33 @@ const reviews = [
 
   <section id="reviews">
     <h2>Product reviews</h2>
-    <p>After the first working version, I reviewed Kip twice from a product manager’s point of view: I listed the problems a customer or a bank would run into, then ranked the fixes by impact. The reviews found eight issues, and all eight are fixed in the current demo.</p>
+    <p>After the first working version, I reviewed Kip twice. I listed the problems a customer or bank staff would run into, then ranked the fixes by impact. I found eight. All eight are fixed in the current demo.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Gap found</th><th>Impact</th><th>Fix shipped</th></tr></thead>
       <tbody>{reviews.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
     </table></div>
     <h3>How the fixes were ranked</h3>
-    <p>P0 = needed for the demo to be honest and usable, built in that round. P1 = valuable, but only once there are real banks or more staff. P2 = depends on something outside the project, such as an official holiday calendar or real integrations.</p>
+    <p>P0 = the demo is wrong or unusable without it, so it was built in that round. P1 = valuable, but only once there are real banks or more staff. P2 = depends on something outside the project, such as an official holiday calendar or real integrations.</p>
     <details class="fold"><summary>Show the ranked backlog, including what was not built</summary>
     <div class="tablewrap"><table>
       <thead><tr><th>Priority</th><th>Proposal</th><th>Business reason</th><th>Status</th></tr></thead>
       <tbody>{backlog.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>)}</tbody>
     </table></div>
     </details>
-    <p>A third pass looked at the screens as a business analyst would: the emergency steps now show their order and status, the filing form went from five crowded steps to six short ones, and progress bars were replaced by milestones with real times.</p>
+    <p>A third pass was about the screens. The emergency steps now show their order and status, the form went from five crowded steps to six short ones, and progress bars became milestones with real times.</p>
   </section>
 
   <section id="outcome">
     <h2>Outcome and next steps</h2>
-    <p>The demo works end to end: a victim can file a case, and a simulated bank team can review, escalate and close it, with every step recorded. It has not been used by real victims or banks, so there are no adoption or recovery results yet.</p>
-    <h3>Still a hypothesis</h3>
+    <p>The demo works from start to finish: a victim files a case, and a simulated bank team reviews, escalates and closes it. No real victim or bank has used it, so I cannot say yet whether it helps.</p>
+    <h3>What I still do not know</h3>
     <ul>
-      <li>That victims will file in the app in the first hour instead of only calling.</li>
-      <li>That banks would accept a structured case from a third-party app as their online intake.</li>
-      <li>That “needs internal lookup” fields really are cheap for the bank to fill.</li>
+      <li>Will victims file online in the first hour, or only call?</li>
+      <li>Would a bank accept a report from an app it does not own?</li>
+      <li>Is it really easy for bank staff to look up a missing transaction code?</li>
     </ul>
     <h3>How I would measure it</h3>
-    <p>North star: share of cases that reach the bank complete the first time. Inputs: time from transfer to filed case, and time to first bank review. Guardrails: false reports and repeat requests per case.</p>
+    <p>Main measure: the share of cases that reach the bank complete the first time. I would also watch the time from transfer to report and the time to first review, and make sure false reports and repeat requests do not rise.</p>
     <h3>Next steps, in order</h3>
     <p>Five interviews with scam victims and two with bank call-centre staff; a usability test of the filing flow on low-end Android phones; then a conversation with one bank’s fraud team about the intake format.</p>
   </section>
@@ -431,9 +431,9 @@ const reviews = [
       <li><strong>Bank acceptance.</strong> Decision 71 allows online intake, but each bank chooses its own channels. A bank would have to accept a structured report from a third-party app, or run Kip’s flow inside its own app.</li>
       <li><strong>Integration.</strong> In the demo, staff record the Form 01 step by hand. A real version needs a link to the bank’s case or fraud system, and a way to send Form 01 that the receiving bank accepts.</li>
       <li><strong>Identity and data.</strong> Kip checks an email address, not a person. A bank would need its own customer authentication and a data-protection agreement.</li>
-      <li><strong>Trust.</strong> Scam victims are, reasonably, wary of new apps. This is why Kip shows only sourced official numbers, marks every simulated step, and promises nothing it cannot do.</li>
+      <li><strong>Trust.</strong> Someone who has just been scammed has good reason to distrust a new app. Kip shows only official numbers with their source, and never promises that money will come back.</li>
     </ul>
-    <p>The most realistic path is probably as a feature inside a bank’s or e-wallet’s own app, using Kip’s process and rules rather than a separate brand. That is an assumption to test with a bank’s fraud team.</p>
+    <p>I think the most realistic version is a feature inside a bank’s or e-wallet’s own app, not a separate product. A bank’s fraud team would be the first people to ask.</p>
   </section>
 
   <section id="demo">
@@ -452,9 +452,9 @@ const reviews = [
   <section id="lessons">
     <h2>Lessons</h2>
     <div class="pairs">
-      <div><h3>Read the regulations early</h3><p>One document changed who the customer is. Without it, I would have designed for a step that an e-wallet cannot take.</p></div>
+      <div><h3>Read the regulations early</h3><p>One document changed who the customer is. Without it, I would have designed a step that an e-wallet cannot take.</p></div>
       <div><h3>Check how each metric is counted</h3><p>One KPI counted declined cases as complete, which made results look better than they were.</p></div>
-      <div><h3>Handoffs matter</h3><p>Much of the value came from showing both sides who acts next, more than from any single screen.</p></div>
+      <div><h3>Handoffs matter</h3><p>The most useful thing Kip shows is who acts next. That mattered more than any single screen.</p></div>
     </div>
     <p class="note">Sources: <a href="https://cafef.vn/hon-19-trieu-luot-khach-hang-dung-giao-dich-sau-canh-bao-gian-lan-18826100811053583.chn" target="_blank" rel="noopener">CafeF on SIMO</a>, <a href="https://vnba.org.vn/vi/hiep-hoi-ngan-hang-viet-nam-gop-y-du-thao-ke-hoach-phoi-hop-lien-nganh-cong-an---ngan-hang-phong--chong-lua-dao-truc-tuyen-21690.htm" target="_blank" rel="noopener">Vietnam Banks Association</a>, <a href="https://24hmoney.vn/news/giao-dich-nghi-lua-dao-sap-duoc-xu-ly-than-toc-hang-loat-ngan-hang-lon-tham-gia-co-che-phoi-hop-moi-c4a2658441.html" target="_blank" rel="noopener">24HMoney on the handbook</a>, <a href="https://baolaocai.vn/bi-lua-dao-189-ty-dong-nguoi-phu-nu-mat-tiep-125-ty-khi-nho-lay-lai-tien-post888849.html" target="_blank" rel="noopener">Báo Lào Cai</a>.</p>
   </section>

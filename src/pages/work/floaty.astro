@@ -43,33 +43,33 @@ const failures = [
 
 const priorities = [
   ['P0', 'One rule for the post-promo rate on every screen', 'The moment the promo ends is when users need Floaty most; screens must agree', 'Shipped'],
-  ['P0', 'Fix the AI model name and add a fallback model', 'The most distinctive feature must work on the live site and stay free', 'Shipped'],
+  ['P0', 'Fix the AI model name and add a fallback model', 'Contract reading had to work on the live site and stay free', 'Shipped'],
   ['P0', 'Readable loan summary on phones, correct first post-promo date', 'The summary is what a user takes to the bank', 'Shipped'],
   ['P0', 'Limit AI reading to the built-in sample contracts', 'On the free AI tier, the provider may use and review inputs, so real contracts should not be sent', 'Shipped'],
-  ['P1', 'Test with real borrowers on their own phones', 'Every persona is still a hypothesis from the press', 'Not done yet'],
+  ['P1', 'Test with real borrowers on their own phones', 'Everything I know about users comes from the press', 'Not done yet'],
   ['P1', 'A shared, free store for the AI rate limit', 'The current limit resets when the server restarts', 'Not built'],
   ['P2', 'Automatic base-rate updates per bank', 'Less typing for users', 'Not built: no free, stable public source'],
 ];
 
 const rounds = [
   ['MVP', 'Calculator, loan screens, AI contract reading', 'Prove the core question can be answered'],
-  ['Sprint 1', '8 calculation fixes: comparison start period, rates by effective date, empty fields no longer read as 0%', 'An audit found the tool could be confidently wrong'],
+  ['Sprint 1', '8 calculation fixes: comparison start period, rates by effective date, empty fields no longer read as 0%', 'My review found it could show a wrong number without any warning'],
   ['Sprints 2-3', 'Plainer copy, payment tracking, extra-principal simulator, printable report', 'Move from a one-off calculator to something used monthly'],
-  ['Audit 2 and launch', 'Overdue reminders, import checks, installable app, monthly check-in', 'Make it safe to rely on'],
-  ['PM review', 'Every screen uses the rate the user recorded for the promo end; a clear rule for which period a prepayment starts from', 'Two screens disagreed at the exact moment users need Floaty most'],
-  ['Privacy and trust audit', 'AI reading limited to sample contracts, a Vietnamese landing page, a terms page, a monthly backup reminder', 'A review of the free AI tier’s terms and Vietnam’s 2026 personal data law'],
+  ['Second review and launch', 'Overdue reminders, import checks, installable app, monthly check-in', 'Make it safe to rely on'],
+  ['Product review', 'Every screen uses the rate the user recorded for the promo end; a clear rule for which period a prepayment starts from', 'Two screens disagreed at the exact moment users need Floaty most'],
+  ['Privacy review', 'AI reading limited to sample contracts, a Vietnamese landing page, a terms page, a monthly backup reminder', 'A review of the free AI tier’s terms and Vietnam’s 2026 personal data law'],
 ];
 ---
 <CaseStudy
   title="Floaty: estimating loan payments after the promotional rate ends"
   seoTitle="Floaty: loan payments after the promo rate"
   description="Floaty is a free web app for Vietnamese home and car borrowers: what you will pay after the promo rate ends, and whether paying down or switching banks is worth it."
-  lede="Many home and car loans in Vietnam start with a low fixed rate for 6 to 24 months and then float. The information needed to estimate the new payment is in the contract, but it is spread across several clauses. Floaty brings it together in one place."
+  lede="Many home and car loans in Vietnam start with a low fixed rate for 6 to 24 months and then float. What you will pay after that depends on several clauses in different parts of the contract. Floaty puts them together and shows the new monthly payment."
   facts={[
-    { k: 'My role', v: 'Solo project: requirements, scope, product decisions and reviews' },
+    { k: 'My role', v: 'Requirements, scope, product decisions and reviews' },
     { k: 'When', v: 'December 2026' },
-    { k: 'Status', v: 'Public working app, free, installable on a phone. No usage data collected' },
-    { k: 'Stack', v: 'React, TypeScript, one Vercel function for AI. No database' },
+    { k: 'Type', v: 'Personal project. Public and free, with no usage data collected' },
+    { k: 'Built with', v: 'React, TypeScript, Gemini for reading contracts. No database' },
   ]}
   live={{ href: 'https://floaty-ibow.vercel.app/#/mau', label: 'Try it with sample data' }}
   code="https://github.com/hqanhpham-dot/floaty"
@@ -79,11 +79,11 @@ const rounds = [
   status={{ label: 'Public working app, no tracked users yet', tone: 'demo' }}
   ogImage="/og/floaty.png"
   summary={{
-    problem: 'Borrowers cannot easily see what they will pay after a promotional rate ends, because the terms are spread across the contract.',
-    part: 'Solo project: requirements, scope, product decisions and reviews.',
+    problem: 'Borrowers find it hard to work out what they will pay after a promotional rate ends, because the terms are spread across the contract.',
+    part: 'I wrote the requirements, decided what to leave out, made the product decisions and reviewed each version.',
     decision: 'AI only reads the contract and the user confirms each field. All loan maths is ordinary code, so the same input always gives the same answer.',
-    evidence: 'A live app, 196 unit tests, and 6 loan cases checked against an independently written calculation.',
-    limits: 'No tracked users or interviews yet. AI reading works only on built-in sample contracts, to protect real documents.',
+    evidence: 'A public app, 196 unit tests, and 6 loan cases checked against a separately written calculation.',
+    limits: 'I have not interviewed borrowers yet, and I do not track usage. AI reads only the built-in sample contracts, to protect real documents.',
   }}
 >
   <div slot="hero" class="fl-hero">
@@ -107,13 +107,13 @@ const rounds = [
 
   <section id="alternatives">
     <h2>Alternatives</h2>
-    <p>A short desk review of what a borrower can use today, not a market study:</p>
+    <p>What a borrower can use today, from a short search, not a market study:</p>
     <ul>
       <li><strong>Generic loan calculators</strong> usually take one fixed rate for the whole term, so they cannot show a promo period, a reset period, a floor or prepayment fees.</li>
       <li><strong>Asking the bank</strong> gives the official number, but only for the bank’s own offer, and only if the borrower knows which questions to ask.</li>
       <li><strong>A spreadsheet</strong> works for people who can build one; most borrowers cannot.</li>
     </ul>
-    <p>Floaty’s position is narrow on purpose: one borrower’s own contract, before the rate resets. How it could pay for itself is open. Options to test later include a free tool offered by a comparison site or a bank, but each has a conflict of interest that would need to be managed.</p>
+    <p>So Floaty covers one narrow case: your own contract, before the rate changes. I have not solved how it would pay for itself. A bank or a comparison site could offer it, but both would have a reason to steer the borrower.</p>
   </section>
 
   <section id="scope">
@@ -242,7 +242,7 @@ const rounds = [
       <thead><tr><th>Priority</th><th>Proposal</th><th>Reason</th><th>Status</th></tr></thead>
       <tbody>{priorities.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>)}</tbody>
     </table></div>
-    <p>One example from the PM review: a user who had already written down the bank’s new rate opened “Keep, prepay or refinance?” and got an empty field with an error, while the loan page showed the right post-promo payment. The fix was one shared rule applied to seven screens, plus a regression test on the sample data.</p>
+    <p>One example from the product review: a user who had already written down the bank’s new rate opened “Keep, prepay or refinance?” and got an empty field with an error, while the loan page showed the right post-promo payment. The fix was one shared rule applied to seven screens, plus a regression test on the sample data.</p>
   </section>
 
   <section id="measure">
@@ -281,7 +281,7 @@ const rounds = [
   <section id="lessons">
     <h2>Lessons</h2>
     <div class="pairs">
-      <div><h3>Show what is unknown</h3><p>In a money tool, showing “not known yet” is safer than showing a number that looks precise but may be wrong.</p></div>
+      <div><h3>Say when a number is not known</h3><p>With money, “not known yet” is safer than a precise number that may be wrong.</p></div>
       <div><h3>Keep rules consistent across screens</h3><p>The most serious bug came from two screens applying different rules.</p></div>
       <div><h3>A narrow scope helps</h3><p>Keeping Floaty as a calculator and organiser made privacy, cost and regulation easier to manage.</p></div>
     </div>
