@@ -1,0 +1,113 @@
+---
+import CaseStudy from '../../../layouts/CaseStudy.astro';
+const toc = [
+  { id: 'stats', label: 'Why four stats' },
+  { id: 'tension', label: 'One question, three prices' },
+  { id: 'chaos', label: 'How chaos reaches the ending' },
+  { id: 'changes', label: 'What I changed after testing' },
+  { id: 'next', label: 'What I would check next' },
+];
+// Numbers come from the game’s repository: src/game/core/state.ts, src/game/systems/chaos.ts, src/data/*.ts and QA.md.
+const stats = [
+  ['Energy', '80', 'Spent on mini-games, favours and extra work. Coffee, lunch and naps give some back', 'At 20 or below you walk more slowly. At 18 or below you can fall asleep at your desk'],
+  ['Performance', '30', 'Mostly mini-game scores. Scoring under half takes points away', 'Under 35 at five o’clock can get you fired, so you have to earn your way past the line'],
+  ['Reputation', '40', 'How you treat people: helping, listening, blaming, gossiping', 'Employee of the Month needs 58 as well as 68 performance'],
+  ['Chaos', '10', 'Gossip, reply-alls, odd answers and small acts of revenge', 'More office events, and some scenes that calm players may never see'],
+];
+const answers = [
+  ['“Sure, I’ll do both.”', '-14', '+7', '0', '0', '60 min'],
+  ['“I can, if the report moves to tomorrow morning.”', '-6', '+4', '+2', '0', '40 min'],
+  ['“Is this actually urgent, or Derek-urgent?”', '0', '0', '+1', '+3', 'None'],
+];
+// chance = 0.28 + chaos / 260, checked every 10 game minutes; no random event within 30 minutes of the last one.
+const pace = [10, 50, 85].map((c) => {
+  const p = 0.28 + c / 260;
+  return [String(c), `${Math.round(p * 100)}%`, `${Math.round(30 + 10 * (1 / p - 1))} minutes`];
+});
+const changes = [
+  ['Healthy Boundaries', 'Careful bots kept getting this “rare” ending, because one sensible answer to Derek was enough', 'One “no”, performance 55, energy 35', 'Two of four possible “no”s, no extra work accepted, performance 60, energy 45'],
+  ['Employee of the Month', 'A bot that spread a rumour and blamed two colleagues still won it', 'Performance 68, reputation 58', 'The same, with at most one mean move'],
+  ['Corporate Villain', 'That same run ended on chaos 42 and just missed the villain ending', 'Three mean moves, chaos 45', 'Three mean moves, chaos 35'],
+  ['Circle Back Next Quarter', 'The chaotic bot met the rule by accident', 'Four buzzwords', 'Four buzzwords, at least two said aloud and one on a slide'],
+];
+---
+<CaseStudy
+  ogImage="/og/office-survival.png"
+  title="Balancing 9 to 5"
+  seoTitle="Balancing 9 to 5: Office Survival"
+  description="How the four stats, the Chaos Engine and the ending rules work together in 9 to 5, and what I changed after testing."
+  lede="The game has four stats, 16 office events and 12 endings. This page explains why there are four stats, how chaos changes a run, and which rules I changed after testing."
+  facts={[
+    { k: 'Game', v: '9 to 5: Office Survival, a personal project' },
+    { k: 'Tested with', v: 'A test bot with one strategy per ending, and six informal players' },
+    { k: 'Not measured', v: 'How often real players reach each ending' },
+  ]}
+  live={{ href: 'https://nine-to-five-office-survival.vercel.app/', label: 'Play it in the browser' }}
+  code="https://github.com/hqanhpham-dot/9_to_5"
+  back={{ href: '/work/office-survival/', label: '9 to 5' }}
+  prev={{ href: '/work/office-survival/', title: '9 to 5: Office Survival' }}
+  next={{ href: '/work/kip/', title: 'Kip' }}
+  toc={toc}
+>
+  <Fragment slot="brief">
+    <p>A day in the game is a series of small trade-offs, and being good at the job is only one way to finish it.</p>
+    <p>This page gives away how some endings work.</p>
+  </Fragment>
+
+  <section id="stats">
+    <h2>Why four stats</h2>
+    <p>I wanted the game to have the different pressures people balance at work, so each stat stands for one of them and moves with the player’s decisions. Four felt like enough to create real trade-offs without being hard to keep track of.</p>
+    <p>The aim was for decisions to have consequences. I didn’t want one answer to always be the best, or the game to be about pushing every number as high as it goes.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Stat</th><th>Starts at</th><th>What moves it</th><th>What it does</th></tr></thead>
+      <tbody>{stats.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>)}</tbody>
+    </table></div>
+    <p>Chaos is the only one that is neither good nor bad. The other three have a direction most players will want. A high chaos score opens scenes and endings, and it can also get you fired.</p>
+  </section>
+
+  <section id="tension">
+    <h2>One question, three prices</h2>
+    <p>Here is one of those trade-offs. In one version of the 2 PM emergency, Derek has a “real quick” request and still wants his four o’clock report. You have three answers:</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Answer</th><th>Energy</th><th>Performance</th><th>Reputation</th><th>Chaos</th><th>Time</th></tr></thead>
+      <tbody>{answers.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+    </table></div>
+    <p>Saying yes gives the most performance and costs the most energy. It also counts later: accept the extra work, stay late, and the day can end as Corporate Machine. Either of the other answers counts as one of the “no”s that Healthy Boundaries needs.</p>
+  </section>
+
+  <section id="chaos">
+    <h2>How chaos reaches the ending</h2>
+    <p>The Chaos Engine checks every 10 game minutes whether something should happen. The higher your chaos, the more likely it is. After a random event it waits at least 30 game minutes, so a chaotic day gets busier without becoming a wall of interruptions.</p>
+    <div class="tablewrap fit"><table>
+      <thead><tr><th>Chaos</th><th>Chance at each check</th><th>Average gap between random events</th></tr></thead>
+      <tbody>{pace.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+    </table></div>
+    <p>The gaps are worked out from the rule, in game time, for the chapters where you can walk around. They are not measured from play.</p>
+    <p>Chaos then affects the ending in three ways:</p>
+    <ul>
+      <li><strong>Through the events themselves.</strong> An event brings a choice, and some choices are remembered. Sign the audit form without reading it and you are one step closer to Finance Jail.</li>
+      <li><strong>By opening scenes.</strong> At 30 chaos the CEO always walks into the meeting; below that it is a 45% chance. She can also stop by your desk from 40. CEO’s Favorite needs three good moments with her. From 45, the printer can become your 2 PM emergency.</li>
+      <li><strong>Directly, at five o’clock.</strong> Three mean moves and 35 chaos make you the Corporate Villain. At 85 you are fired, unless the rule for an earlier ending already matched.</li>
+    </ul>
+  </section>
+
+  <section id="changes">
+    <h2>What I changed after testing</h2>
+    <p>The test bot plays each kind of person: careful, lazy, chaotic and so on. When the wrong kind of player reached an ending, I changed that ending’s rule and left the story alone.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Ending</th><th>What went wrong</th><th>Rule before</th><th>Rule after</th></tr></thead>
+      <tbody>{changes.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>)}</tbody>
+    </table></div>
+    <p>The bot could not tell me whether the game was fun. Six people who tried it found an early version rather simple, so I added mini-games. That feedback is on <a href="/work/office-survival/#testing">the main page</a>.</p>
+  </section>
+
+  <section id="next">
+    <h2>What I would check next</h2>
+    <p>The bot shows that every ending can be reached. It does not show how often people reach each one. The game has no tracking, so I would start by asking players which ending they got on their first run.</p>
+    <ul>
+      <li>If most first runs share one ending, its rule is too loose or it sits too early in the order.</li>
+      <li>If hardly anyone passes 40 chaos, many players miss the scenes it opens, and chaos should probably rise faster.</li>
+      <li>If people run out of energy before lunch, the morning mini-games cost too much.</li>
+    </ul>
+  </section>
+</CaseStudy>
