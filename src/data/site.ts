@@ -56,6 +56,7 @@ export const jobs: Job[] = [
     text: [
       'I work on requirements for a client’s payment SaaS platform, built on Azure. It covers payment monitoring, transaction classification, reconciliation, exception handling and alerts.',
       'I support the client workshops and write the BRD, SRS, user stories, use cases and diagrams, which senior colleagues review. In the workshops I asked about failed payments, alerts and records that do not match.',
+      'I recently joined another project, a client’s new e-commerce platform for publications, events and training courses. I write the specification document for the client. The platform brings together checkout, card payment, member pricing and a CRM connection.',
       'I also gather requirements for an AI conversational agent for a public-sector client, and help the solution architects prepare proposals.',
     ],
     link: { href: '/work/payment-requirements/', label: 'The payment questions, and why I asked them' },
