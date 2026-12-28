@@ -39,7 +39,7 @@ const changes = [
   lede="The game has four stats, 16 office events and 12 endings. This page explains why there are four stats, how chaos changes a run, and which rules I changed after testing."
   facts={[
     { k: 'Game', v: '9 to 5: Office Survival, a personal project' },
-    { k: 'Tested with', v: 'A test bot with one strategy per ending, and six informal players' },
+    { k: 'Tested with', v: 'A test bot with one strategy per ending, and six informal players of an early version' },
     { k: 'Not measured', v: 'How often real players reach each ending' },
   ]}
   live={{ href: 'https://nine-to-five-office-survival.vercel.app/', label: 'Play it in the browser' }}
@@ -98,7 +98,7 @@ const changes = [
       <thead><tr><th>Ending</th><th>What went wrong</th><th>Rule before</th><th>Rule after</th></tr></thead>
       <tbody>{changes.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>)}</tbody>
     </table></div>
-    <p>The bot could not tell me whether the game was fun. Six people who tried it found an early version rather simple, so I added mini-games. That feedback is on <a href="/work/office-survival/#testing">the main page</a>.</p>
+    <p>The bot could not tell me whether the game was fun. Before the first release, six people tried an early version and found it rather simple, so I added mini-games. That feedback is on <a href="/work/office-survival/#testing">the main page</a>.</p>
   </section>
 
   <section id="next">
