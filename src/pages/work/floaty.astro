@@ -47,7 +47,7 @@ const priorities = [
   ['P0', 'Fix the AI model name and add a fallback model', 'Contract reading had to work on the live site and stay free', 'Shipped'],
   ['P0', 'Readable loan summary on phones, correct first post-promo date', 'The summary is what a user takes to the bank', 'Shipped'],
   ['P0', 'Limit AI reading to the built-in sample contracts', 'On the free AI tier, the provider may use and review inputs, so real contracts should not be sent', 'Shipped'],
-  ['P1', 'Test with real borrowers on their own phones', 'I have only talked to five borrowers by message, so I have not watched anyone use it', 'Not done yet'],
+  ['P1', 'Test with real borrowers on their own phones', 'Everything I know about users comes from the press', 'Not done yet'],
   ['P1', 'A shared, free store for the AI rate limit', 'The current limit resets when the server restarts', 'Not built'],
   ['P2', 'Automatic base-rate updates per bank', 'Less typing for users', 'Not built: no free, stable public source'],
 ];
@@ -83,7 +83,7 @@ const rounds = [
   <Fragment slot="brief">
     <p>I decided early that AI would only read the contract. The user confirms each value, and ordinary code calculates the payments, so the same loan always gives the same answer. Six loan cases match a separately written calculation.</p>
     <p>I set the requirements and the scope, including what to leave out, and tested each version. The code was written with AI coding tools.</p>
-    <p>I have talked to five borrowers by message, but have not watched anyone use Floaty yet. Usage is not tracked. The public demo reads only its own sample contracts, so nobody uploads a real one.</p>
+    <p>I have not interviewed borrowers yet, and usage is not tracked. The public demo reads only its own sample contracts, so nobody uploads a real one.</p>
   </Fragment>
   <div slot="hero" class="fl-hero">
     <Showcase phone="/img/fl-home.webp" alt="Floaty overview: next payment, payments in the next 30 days and estimated balance" eager />
@@ -116,16 +116,7 @@ const rounds = [
   <section id="users">
     <h2>Users</h2>
     <p>People in Vietnam with an existing home or car loan who are close to the end of the promo period.</p>
-    <p><strong>Assumed users, not research findings.</strong> Both personas come from press stories. I wrote them before I had talked to any borrower.</p>
-    <h3 id="feedback">What five borrowers told me</h3>
-    <p>On 28 and 29 December 2026 I messaged five people with home or car loans. Three things confused them:</p>
-    <ul>
-      <li>whether “loan amount” means the original loan or what they still owe today;</li>
-      <li>whether to enter the base rate or the total rate after the promo;</li>
-      <li>what to do when the bank has not told them the new rate.</li>
-    </ul>
-    <p>On 29 December I changed Floaty on all three points. The loan amount field now says it is the original amount. After the six numbers, the next screen shows how to add the base rate and margin, and gives a question to ask the bank if the rate is unknown. These screens are also in Vietnamese now.</p>
-    <p>These were conversations by message, not usability tests, and five people cannot speak for all borrowers. I have not checked whether the changes help. The next step is under <a href="#measure">Metrics and validation plan</a>.</p>
+    <p><strong>Assumed users, not research findings.</strong> Both personas come from press stories, not interviews, and that is the main open risk. The validation plan is under <a href="#measure">Metrics and validation plan</a>.</p>
   </section>
 
   <section id="alternatives">
@@ -273,7 +264,7 @@ const rounds = [
       <li><strong>Habit:</strong> monthly check-ins completed per active loan.</li>
       <li><strong>Trust:</strong> share of AI-read fields the user corrects.</li>
     </ul>
-    <h3>Validation plan (sessions not started)</h3>
+    <h3>Validation plan (proposed, not started)</h3>
     <ol>
       <li><strong>Recruit</strong> five borrowers whose promo ends within six months, through personal networks and borrower groups.</li>
       <li><strong>Ask them to</strong> enter their own loan, find the payment after the promo, and decide whether prepaying is worth it, on their own phones.</li>
@@ -291,7 +282,7 @@ const rounds = [
   <section id="open">
     <h2>Still open</h2>
     <ul>
-      <li><strong>Nobody has been observed using it.</strong> I have only exchanged messages with five borrowers. Next: five moderated sessions with borrowers whose promo ends within six months, on their own phones.</li>
+      <li><strong>No real users yet.</strong> Next: five moderated sessions with borrowers whose promo ends within six months, on their own phones.</li>
       <li><strong>Base rates are entered by hand.</strong> There is no free, stable public source, and I chose not to scrape or guess.</li>
       <li><strong>Contract reading is a demonstration only.</strong> It works on the sample contracts, takes about 10 to 30 seconds a page and can be unavailable when the free service is busy. Reading real contracts would need a paid AI tier with different data terms.</li>
     </ul>
