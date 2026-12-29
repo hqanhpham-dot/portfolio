@@ -71,7 +71,7 @@ const hasBrief = Astro.slots.has('brief');
 
 <style is:global>
   .cs-head { padding-top: clamp(28px, 5vw, 64px); }
-  .cs-head .back { font-size: 14px; color: var(--mute); text-decoration: none; }
+  .cs-head .back { display: inline-block; padding: 13px 0; margin: -13px 0; font-size: 14px; color: var(--mute); text-decoration: none; }
   .cs-head .back:hover { color: var(--accent); }
   .cs-head h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem); letter-spacing: -0.025em; line-height: 1.06; max-width: 22ch; margin-top: 22px; }
   .cs-head .lede { font-size: var(--step-1); line-height: 1.5; color: var(--ink-2); max-width: 36em; margin: 26px 0 0; }
@@ -98,7 +98,7 @@ const hasBrief = Astro.slots.has('brief');
 
   .cs-body { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); margin-top: clamp(48px, 7vw, 96px); }
   .toc { position: sticky; top: 92px; align-self: start; font-size: 14px; }
-  .toc summary { color: var(--mute); margin: 0 0 10px; cursor: pointer; width: fit-content; list-style: none; }
+  .toc summary { color: var(--mute); margin: 0 0 6px; padding: 4px 0; cursor: pointer; width: fit-content; list-style: none; }
   .toc summary::-webkit-details-marker { display: none; }
   .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
   .toc a { display: block; padding: 5px 0 5px 14px; color: var(--mute); text-decoration: none; margin-left: -1px; border-left: 1px solid transparent; }
@@ -118,6 +118,16 @@ const hasBrief = Astro.slots.has('brief');
   .pullq { font-family: var(--serif); font-size: var(--step-2); line-height: 1.35; color: var(--ink) !important; margin: 28px 0; max-width: 30em; }
   .tablewrap { position: relative; overflow-x: auto; margin: 20px 0; }
   .content table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14.5px; }
+  /* A table wider than the screen says so, and fades at the edge that has more to show. */
+  .tablewrap.scrolls {
+    background:
+      linear-gradient(to right, var(--bg) 40%, transparent) left / 32px 100% no-repeat local,
+      linear-gradient(to left, var(--bg) 40%, transparent) right / 32px 100% no-repeat local,
+      linear-gradient(to right, rgb(36 39 32 / .2), transparent) left / 14px 100% no-repeat scroll,
+      linear-gradient(to left, rgb(36 39 32 / .2), transparent) right / 14px 100% no-repeat scroll;
+  }
+  .tablewrap.scrolls::before { content: 'Swipe sideways to see the whole table'; position: sticky; left: 0; display: block; width: fit-content; font-size: 13px; color: var(--mute); padding-bottom: 6px; }
+  .content td a { display: inline-block; padding: 3px 0; }
   /* Two-column tables fit a phone, so they never need sideways scrolling. */
   .content .tablewrap.fit table { min-width: 0; }
   .content th { text-align: left; font-weight: 500; font-size: 13px; color: var(--mute); padding: 10px 14px 10px 0; border-bottom: 1px solid var(--ink); }
@@ -176,6 +186,8 @@ const hasBrief = Astro.slots.has('brief');
     const n = (used.get(name) ?? 0) + 1;
     used.set(name, n);
     el.setAttribute('aria-label', `Table: ${name}${n > 1 ? ` (${n})` : ''}`);
+    // Only tables that really overflow get the swipe hint, also after rotating the phone.
+    new ResizeObserver(() => el.classList.toggle('scrolls', el.scrollWidth > el.clientWidth + 1)).observe(el);
   });
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
   const io = new IntersectionObserver((entries) => {
