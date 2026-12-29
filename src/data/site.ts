@@ -63,8 +63,8 @@ export const jobs: Job[] = [
   },
   {
     org: 'ATNS InfoTech',
-    role: 'Business Development and Product Owner (contractor), since Oct 2026',
-    earlier: 'Junior Financial Controller and Product Owner, Oct 2025 to Sep 2026',
+    role: 'Business Development and Product Owner (part-time contractor), since Oct 2026',
+    earlier: 'Junior Financial Controller and Product Owner (part-time contractor), Oct 2025 to Sep 2026',
     start: 'Oct 2025',
     end: 'Now',
     text: ['I joined in finance. When the company began building an internal platform for the work my team did by hand, I moved into product work.'],
@@ -85,7 +85,7 @@ export const jobs: Job[] = [
         ],
       },
     ],
-    after: 'Since October 2026 I have continued as a contractor alongside my SmartOSC role, supporting client discovery, outreach and pitching for two leads in Qatar.',
+    after: 'Since October 2026 I have continued part-time alongside my SmartOSC role, supporting client discovery, outreach and pitching for two leads in Qatar.',
     link: { href: '/work/intelligent-finance-platform/', label: 'Case study: the finance platform' },
   },
   {
@@ -131,7 +131,7 @@ export const skills = [
 export const education = {
   title: 'Bachelor of International Economics',
   where: 'Foreign Trade University, Hanoi',
-  when: 'Sep 2023 - Dec 2026 (expected)',
+  when: 'Sep 2023 - Jan 2027 (expected)',
   note: 'GPA 3.66/4.0',
 };
 
