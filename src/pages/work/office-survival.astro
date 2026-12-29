@@ -37,6 +37,11 @@ const endings = [
   ['Professional Napper', 'Falling asleep twice'],
   ['The Eternal Intern', 'None of the others. You were fine'],
 ];
+const checks = [
+  ['Do people finish the day?', 'The chapter where each player stops', 'Shorten or simplify the chapter where most people leave'],
+  ['Do they come back?', 'How many start a second run', 'Make the hint about another ending clearer, or give the second run a faster start'],
+  ['Do they pass it on?', 'Whether players use “Copy my result” on the ending screen to send it to a colleague', 'Reword the copied text, or replace it with a picture of the ending'],
+];
 const found = [
   ['A secret ending caught almost every careful player', 'A sensible answer to the manager counted as saying no, and that ending was checked first', 'I tightened the rule, so the ordinary good ending can be reached again'],
   ['A required step could not be reached on foot', 'The projector’s use area sat inside the meeting table. The fast test bot skipped walking, so it never noticed', 'I moved the area, then checked that all 22 usable objects can be reached'],
@@ -177,7 +182,12 @@ const found = [
       <li><strong>Whether the balance feels right to people.</strong> Six players’ comments shaped an early version, but the ending rules were tuned later, from bot runs. I have no data on how long people play or whether they come back.</li>
       <li><strong>How it runs on real phones, Safari and Firefox.</strong> I tested in desktop Chromium and in phone emulation only.</li>
     </ul>
-    <p>Next I want to find out where people get stuck, which chapter they stop in, and whether they start a second run.</p>
+    <p>The game is meant for people who know office life and have a short break. For them, I would start with three questions:</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Question</th><th>What I would look at</th><th>What it would change</th></tr></thead>
+      <tbody>{checks.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
+    </table></div>
+    <p>The game has no tracking today, so the first answers would come from watching a few new players. I would settle the first question before trying to bring in more people.</p>
   </section>
 
   <section id="lessons">
