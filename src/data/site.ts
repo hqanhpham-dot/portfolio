@@ -137,8 +137,6 @@ export const education = {
 
 // Names as confirmed by the owner. Add a link only when there is a real credential page.
 export const certificates = [
-  { name: 'SQL Associate', from: 'DataCamp, 2026' },
-  { name: 'Python Developer Associate', from: 'DataCamp, 2026' },
   { name: 'Business Analysis Foundation', from: 'Hai Lua, 2025' },
   { name: 'Product Management Essentials', from: 'Coursera, 2024' },
 ];
