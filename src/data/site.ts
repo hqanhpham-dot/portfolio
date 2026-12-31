@@ -13,7 +13,7 @@ export const profile = {
   cv: '/cv/Pham-Hoang-Quynh-Anh-CV.pdf',
   description:
     'Business Analyst in Hanoi working across payments, finance operations and digital products. Work at SmartOSC, ATNS InfoTech and PwC Vietnam, BA documents, two fintech demos and a browser game.',
-  based: 'Based in Hanoi and open to relocating.',
+  based: 'I’m based in Hanoi.',
 };
 
 // The few results worth reading first. The times are working estimates, never call them audited.
